@@ -1,0 +1,25 @@
+# Build output and local state
+/dist/
+/node_modules/
+.vercel/
+.env
+.env.*
+*.log
+.DS_Store
+/.cache/
+/reports/
+/test-results/
+/playwright-report/
+# Local classroom material and builds with private media
+/private-media/
+/source/assets/
+/source/lib/nunito.woff2
+/source/lib/three.min.js
+/index.html
+*.pdf
+*.csv
+*.wav
+*.mp3
+*.webp
+*.zip
+*.xlsx
