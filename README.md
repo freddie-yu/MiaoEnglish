@@ -1,5 +1,7 @@
 # 小喵英语 / MiaoEnglish
 
+[进入 HTTPS 试用站](https://miaoenglish-web.vercel.app/) · [查看持续集成结果](https://github.com/freddie-yu/MiaoEnglish/actions/workflows/ci.yml)
+
 面向中文家庭的英语练习网站。两条路线各有 21 周、105 次主课、42 次可选生活实践，保留 3D 小岛、拆音拼写和隔日复习。为便于手机试用，网页版按需加载媒体。
 
 ## 试用和本地数据
@@ -26,7 +28,9 @@ npm test
 
 ## 发布
 
-默认分支为 master。Vercel 读取 vercel.json 执行与本地相同的构建检查，任一步失败会让本次构建退出。新功能先在其他分支试用，通过后合并到默认分支。GitHub 浏览器测试如单独启用，会独立报告结果。发布前请核对它的状态。查看站点的 version.json 可对照源码提交与构建指纹。
+默认分支为 master。每次推送和 PR 都会运行 GitHub Actions。Vercel 项目 miaoenglish-web 与仓库相连，其他分支生成预览，master 自动构建正式试用站。生产构建会向 GitHub 公开接口核对当前提交的 CI 结果，只有相同提交的测试成功才会放行。检查失败或超时会保留上个正常版本。无需把 Vercel 凭据放入仓库。
+
+GitHub 状态接口被限流、网络超时或测试失败时，先检查 Actions 和 Vercel 构建日志。修复后重新推送，或在该提交的 CI 成功后重新部署。查看 [version.json](https://miaoenglish-web.vercel.app/version.json) 可对照生产提交与构建指纹。
 
 需要回退时优先在 Git 中还原引起问题的提交并重新运行检查，保留已发布历史。请勿把密钥、浏览器状态、导出记录或教材放入公开仓库。
 

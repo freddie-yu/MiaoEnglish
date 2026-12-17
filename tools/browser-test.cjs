@@ -16,7 +16,7 @@ async function start(){
  const url=process.env.BASE_URL||'http://127.0.0.1:'+s.address().port+'/';
  let b;
  try{
-   b=await chromium.launch({executablePath,headless:true,args:['--disable-webgl']});
+   b=await chromium.launch({executablePath,headless:true,args:['--disable-webgl'],...(process.env.TEST_PROXY?{proxy:{server:process.env.TEST_PROXY}}:{})});
    const errors=[];
    for(const [width,height] of [[390,844],[1366,768]]){
     const p=await b.newPage({viewport:{width,height},reducedMotion:'reduce'});
@@ -39,6 +39,14 @@ async function start(){
       // Rejected files never reach the server or the classroom library.
       await p.setInputFiles('#local-files',{name:'01 sample.mp3',mimeType:'audio/mpeg',buffer:Buffer.from('unrecognized')});
       await p.waitForFunction(()=>document.querySelector('#import-result').textContent.includes('没有匹配'));
+      if(process.env.LOCAL_CLASSROOM){
+        await p.setInputFiles('#local-files',['tb1.mp3','text4.webp'].map(n=>path.join(process.env.LOCAL_CLASSROOM,n.startsWith('tb')?'audio':'images',n)));
+        await p.waitForFunction(()=>document.querySelector('#import-result').textContent.includes('已匹配 2 个文件。'));
+        await p.reload();await click('t-adult');await click('t-panel','teach');await click('t-previewNow');
+        await p.waitForFunction(()=>document.querySelector('.prepare-audio audio')?.src.startsWith('blob:'));
+        await click('t-pages');await p.waitForFunction(()=>document.querySelector('.reader-pane img')?.naturalWidth>0);
+        await p.keyboard.press('Escape')
+      }
     }
     await click('t-shelf');await p.selectOption('#term-select','10');await click('t-word');await click('t-single');await p.keyboard.type('neighbourhood');
     await p.locator('[data-act=typed-next]').waitFor();await click('typed-next');await p.locator('.term-reward').waitFor();
