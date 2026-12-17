@@ -1,0 +1,446 @@
+{
+  "1": {
+    "file": "tb1.mp3",
+    "source": "01 Starter/01 Starter-At school.mp3",
+    "seconds": 78,
+    "sha256": "8f651d6577e692aae7bad0f9c2d0c9c60b4f706012225f5fa6af2c0fa1def68f"
+  },
+  "2": {
+    "file": "tb2.mp3",
+    "source": "01 Starter/02 Starter-Study skills.mp3",
+    "seconds": 41,
+    "sha256": "809a64fe266e6cc46ac507898fd3ddbc97a47ee72281b3975dc22ebf8a42cde2"
+  },
+  "3": {
+    "file": "tb3.mp3",
+    "source": "01 Starter/03 Starter-Numbers.mp3",
+    "seconds": 85,
+    "sha256": "6f7d34d6a497920735972a23f22ec18461a26025cdf9a2dca8622bcfbcf18195"
+  },
+  "4": {
+    "file": "tb4.mp3",
+    "source": "01 Starter/04 Starter-Days of the week.mp3",
+    "seconds": 37,
+    "sha256": "714daa207b675acc04f007731e71b3dde1cb43d4f64d955f39a1f06441d787ec"
+  },
+  "5": {
+    "file": "tb5.mp3",
+    "source": "02 Unit 1/05 Unit 1 Big task.mp3",
+    "seconds": 14,
+    "sha256": "fe5f9fa7fe1afc9385a70bf6ab7f759cc3e8be3e2c0ae05dad5785c12ab5b500"
+  },
+  "6": {
+    "file": "tb6.mp3",
+    "source": "02 Unit 1/06 Unit 1 Topic words.mp3",
+    "seconds": 42,
+    "sha256": "060ed6740b292a057fb8147016e1d63a436711324690ca374a529fc308bbfffc"
+  },
+  "7": {
+    "file": "tb7.mp3",
+    "source": "02 Unit 1/07 Unit 1 Rhyme time.mp3",
+    "seconds": 96,
+    "sha256": "3ccb0721123a883f14a4a16c5c6a259ddf8f93d10c99d7dd94b72fd74abc39a6"
+  },
+  "8": {
+    "file": "tb8.mp3",
+    "source": "02 Unit 1/08 Unit 1 Talking time.mp3",
+    "seconds": 85,
+    "sha256": "34138c5e0181800c03c0a80af466bcb380a4204bba252e777240d99e8b740b23"
+  },
+  "9": {
+    "file": "tb9.mp3",
+    "source": "02 Unit 1/09 Unit 1 Reading time.mp3",
+    "seconds": 49,
+    "sha256": "e672acf2b839888b4a85a8b1d6f5e4da92b141a73402dd6f4122377ddd035ca1"
+  },
+  "10": {
+    "file": "tb10.mp3",
+    "source": "02 Unit 1/10 Unit 1 Sound.mp3",
+    "seconds": 15,
+    "sha256": "235f17a5f7d28f1458deeff1123c5d252924dc5c82e0c59e2649d4b2c4e527a2"
+  },
+  "11": {
+    "file": "tb11.mp3",
+    "source": "03 Unit 2/11 Unit 2 Big task.mp3",
+    "seconds": 13,
+    "sha256": "6b8854959ccd710489994a4907e74416d056d0cf0392e208492215c5d3116122"
+  },
+  "12": {
+    "file": "tb12.mp3",
+    "source": "03 Unit 2/12 Unit 2 Topic words.mp3",
+    "seconds": 27,
+    "sha256": "4132ccf38d48e334960c02baf61c2b41fe8c2fa46b7809ef032f417e0991d6c7"
+  },
+  "13": {
+    "file": "tb13.mp3",
+    "source": "03 Unit 2/13 Unit 2 Rhyme time.mp3",
+    "seconds": 88,
+    "sha256": "d30fced9e99db3e5a5dda7cdc69fd1f88a04981b1793046d5d9999aca6483c95"
+  },
+  "14": {
+    "file": "tb14.mp3",
+    "source": "03 Unit 2/14 Unit 2 Talking time.mp3",
+    "seconds": 76,
+    "sha256": "3ec8b14c72d761f92d7ac597ddaf282f8e7d4b1a9ab3250a9f52c246e4b213bb"
+  },
+  "15": {
+    "file": "tb15.mp3",
+    "source": "03 Unit 2/15 Unit 2 Story time.mp3",
+    "seconds": 81,
+    "sha256": "a00136a728714cc74efb4da5ad658d8673472b093427e3761c46af619a38cdfa"
+  },
+  "16": {
+    "file": "tb16.mp3",
+    "source": "03 Unit 2/16 Unit 2 Sound.mp3",
+    "seconds": 14,
+    "sha256": "0db5b50fe7823ddf4e407e3de9b92a7a1ca9e3a716318dd8229aaeb0066d8d52"
+  },
+  "17": {
+    "file": "tb17.mp3",
+    "source": "04 Unit 3/17 Unit 3 Big task.mp3",
+    "seconds": 14,
+    "sha256": "4bf781463c4956576c94901c11e7f79297c56c852ad0bd9407ae2826c17c7df8"
+  },
+  "18": {
+    "file": "tb18.mp3",
+    "source": "04 Unit 3/18 Unit 3 Topic words.mp3",
+    "seconds": 40,
+    "sha256": "705ae7127d0f2fa19398197bb46eac319c8e57501bd4043f4695c6449c226cd4"
+  },
+  "19": {
+    "file": "tb19.mp3",
+    "source": "04 Unit 3/19 Unit 3 Chant time.mp3",
+    "seconds": 106,
+    "sha256": "e067256c5183f01aa9cb9988edea072caac8d902205aa1d84c30100533a2ec15"
+  },
+  "20": {
+    "file": "tb20.mp3",
+    "source": "04 Unit 3/20 Unit 3 Talking time.mp3",
+    "seconds": 75,
+    "sha256": "b69b456c1618b5cfd2ff86fe4560893ef583a9b370ab03049b2ecc256e86791a"
+  },
+  "21": {
+    "file": "tb21.mp3",
+    "source": "04 Unit 3/21 Unit 3 Sound.mp3",
+    "seconds": 16,
+    "sha256": "263e76f3c37c45900390e5f3dcbe1032ff32b9c6d20a9859dc08c85fe7654751"
+  },
+  "22": {
+    "file": "tb22.mp3",
+    "source": "04 Unit 3/22 Unit 3 Reading time.mp3",
+    "seconds": 51,
+    "sha256": "85813b92d90f7b799a335276407cbdfc786d72ba119cc418a6f92acae4e40118"
+  },
+  "23": {
+    "file": "tb23.mp3",
+    "source": "05 Unit 4/23 Unit 4 Big task.mp3",
+    "seconds": 15,
+    "sha256": "c9ac3a2a01acf4c29990aafcba8e3ca866092705c032ce6b6916c95f282dc467"
+  },
+  "24": {
+    "file": "tb24.mp3",
+    "source": "05 Unit 4/24 Unit 4 Topic words.mp3",
+    "seconds": 38,
+    "sha256": "4b47890362b0aeb2e76faaed84d35e008d1832290313ae0070e3a6183e6cbf97"
+  },
+  "25": {
+    "file": "tb25.mp3",
+    "source": "05 Unit 4/25 Unit 4 Fun time.mp3",
+    "seconds": 87,
+    "sha256": "98095d255391e5ce2224e1c54dbc1813b54e64c3895f3d31089f4aca250c6636"
+  },
+  "26": {
+    "file": "tb26.mp3",
+    "source": "05 Unit 4/26 Unit 4 Talking time.mp3",
+    "seconds": 73,
+    "sha256": "38a53a23838ca19990d34b22d7bd0201169c859ade48576df2504ef96dde2b40"
+  },
+  "27": {
+    "file": "tb27.mp3",
+    "source": "05 Unit 4/27 Unit 4 Sound.mp3",
+    "seconds": 20,
+    "sha256": "0746987e2202174e88bd52e1d8cedd864ff55e81c1488ba6037ae20df72288a1"
+  },
+  "28": {
+    "file": "tb28.mp3",
+    "source": "05 Unit 4/28 Unit 4 Story time.mp3",
+    "seconds": 62,
+    "sha256": "e319f1a5e33e0bbbbbb9de047dad5c4912727b5b9212b4cb9db8c4151ccffcab"
+  },
+  "29": {
+    "file": "tb29.mp3",
+    "source": "06 Unit 5/29 Unit 5 Big task.mp3",
+    "seconds": 15,
+    "sha256": "f0bef195a3bfc0b0777983d5cfe7a5a2be92158854e3c33160ba4940841f01fb"
+  },
+  "30": {
+    "file": "tb30.mp3",
+    "source": "06 Unit 5/30 Unit 5 Topic words.mp3",
+    "seconds": 38,
+    "sha256": "c59838d1d342b3d9fc21ce820c09d840a96048e0c698b7a26ca23dd90fda1a99"
+  },
+  "31": {
+    "file": "tb31.mp3",
+    "source": "06 Unit 5/31 Unit 5 Chant time.mp3",
+    "seconds": 76,
+    "sha256": "a0cd814b96516635d143093f5de48a87285619189b28a41a2c8dadf80be37af3"
+  },
+  "32": {
+    "file": "tb32.mp3",
+    "source": "06 Unit 5/32 Unit 5 Talking time.mp3",
+    "seconds": 74,
+    "sha256": "a0df0d6bb8e7e1c073441c180f89fe62ced8c7027c625add5136ef4a649dd057"
+  },
+  "33": {
+    "file": "tb33.mp3",
+    "source": "06 Unit 5/33 Unit 5 Sound.mp3",
+    "seconds": 16,
+    "sha256": "2d87e9e18406cd036b210215779441c22d709a14934cfb15757565d071c87dc5"
+  },
+  "34": {
+    "file": "tb34.mp3",
+    "source": "06 Unit 5/34 Unit 5 Reading time.mp3",
+    "seconds": 50,
+    "sha256": "8ed63f016b908d9e28b5487ba72efec07f123da89ae718938fccb53a513d858d"
+  },
+  "35": {
+    "file": "tb35.mp3",
+    "source": "07 Unit 6/35 Unit 6 Big task.mp3",
+    "seconds": 13,
+    "sha256": "d9661bac3845a28d343e665bc9233e90cf7a5a3efd541b145e30e73a9d48244b"
+  },
+  "36": {
+    "file": "tb36.mp3",
+    "source": "07 Unit 6/36 Unit 6 Topic words.mp3",
+    "seconds": 36,
+    "sha256": "a52baa66f979f84856f7aa5fae776175b6bca7857746f1c23a9f016d52896fbd"
+  },
+  "37": {
+    "file": "tb37.mp3",
+    "source": "07 Unit 6/37 Unit 6 Rhyme time.mp3",
+    "seconds": 70,
+    "sha256": "314fe55b41b6248eaa8cafa171dcecd0929baad73636075656567ab46e36407b"
+  },
+  "38": {
+    "file": "tb38.mp3",
+    "source": "07 Unit 6/38 Unit 6 Talking time.mp3",
+    "seconds": 73,
+    "sha256": "b6504bfcadd2daa30694f11060e7f4c65498219f30db03ca8acce53a174b08a7"
+  },
+  "39": {
+    "file": "tb39.mp3",
+    "source": "07 Unit 6/39 Unit 6 Story time.mp3",
+    "seconds": 66,
+    "sha256": "f2c21abf4763d81cbbc5a1547aa769fc02de4d48d8245b915ad28a589d43b788"
+  },
+  "40": {
+    "file": "tb40.mp3",
+    "source": "07 Unit 6/40 Unit 6 Sound.mp3",
+    "seconds": 16,
+    "sha256": "33c4dbd6b9952d833592e31b1239ae6179bf479f32480ba1642d6571ed377c24"
+  },
+  "41": {
+    "file": "tb41.mp3",
+    "source": "08 Unit 7/41 Unit 7 Big task.mp3",
+    "seconds": 14,
+    "sha256": "2f62bd548e0ebe9c4154af9b73093a583151331ef3ef26c067905e747117b5ad"
+  },
+  "42": {
+    "file": "tb42.mp3",
+    "source": "08 Unit 7/42 Unit 7 Topic words.mp3",
+    "seconds": 32,
+    "sha256": "6eb22e789fb54016339dd50f2efc66a6f4773dd5014a307bda534c1897d07495"
+  },
+  "43": {
+    "file": "tb43.mp3",
+    "source": "08 Unit 7/43 Unit 7 Fun time.mp3",
+    "seconds": 72,
+    "sha256": "b7e216caf735f2e963774bfc18cf3a47c4debe0e4014f30950ff32271437ef2c"
+  },
+  "44": {
+    "file": "tb44.mp3",
+    "source": "08 Unit 7/44 Unit 7 Talking time.mp3",
+    "seconds": 68,
+    "sha256": "0992a8606d0f87880ea0baf2b8fc9a284734555459d2523780719a8f503c5377"
+  },
+  "45": {
+    "file": "tb45.mp3",
+    "source": "08 Unit 7/45 Unit 7 Story time.mp3",
+    "seconds": 78,
+    "sha256": "1bb4f701b310eae71b9fb97db3e2e43302b2a242eaad166b6fe501e07683ab8b"
+  },
+  "46": {
+    "file": "tb46.mp3",
+    "source": "08 Unit 7/46 Unit 7 Sound.mp3",
+    "seconds": 15,
+    "sha256": "edb632623b22989d4624e77f93eb7ef8a1bbb0f7694cd4a1acccf47b2962397b"
+  },
+  "47": {
+    "file": "tb47.mp3",
+    "source": "09 Unit 8/47 Unit 8 Big task.mp3",
+    "seconds": 14,
+    "sha256": "2f34076b85760332e98f60eb5e36abede3d1be0f9c7ec80563eb55ba3430ddf0"
+  },
+  "48": {
+    "file": "tb48.mp3",
+    "source": "09 Unit 8/48 Unit 8 Topic words.mp3",
+    "seconds": 41,
+    "sha256": "1967f74c736af656b79b8f9750f592da8706255ed8f9d1d97325383aa76ba77e"
+  },
+  "49": {
+    "file": "tb49.mp3",
+    "source": "09 Unit 8/49 Unit 8 Song time.mp3",
+    "seconds": 104,
+    "sha256": "b496bc9bbe972cbe802a160716d30d682b4a5dc57b6dbea6793f113c00d48e77"
+  },
+  "50": {
+    "file": "tb50.mp3",
+    "source": "09 Unit 8/50 Unit 8 Sound.mp3",
+    "seconds": 40,
+    "sha256": "c267fbf2e98359b89b5989b498afa1bdb011b62cb78c495bc91a1a89b22c7a11"
+  },
+  "51": {
+    "file": "tb51.mp3",
+    "source": "09 Unit 8/51 Unit 8 Talking time.mp3",
+    "seconds": 64,
+    "sha256": "9683db89dc68d310cdc7a05e44b81e872e09ad8b8f5ba744ba09d129b1f9f046"
+  },
+  "52": {
+    "file": "tb52.mp3",
+    "source": "09 Unit 8/52 Unit 8 Story time.mp3",
+    "seconds": 77,
+    "sha256": "0502aaf223f20800ec9bc8e5090eb4be69a2ea4ffecf1569d484c1611151c47f"
+  },
+  "53": {
+    "file": "tb53.mp3",
+    "source": "10 Unit 9/53 Unit 9 Big task.mp3",
+    "seconds": 13,
+    "sha256": "20843eb6b5313bebea756495949b325b75d6821b7857eda92ab9cc0d824e7138"
+  },
+  "54": {
+    "file": "tb54.mp3",
+    "source": "10 Unit 9/54 Unit 9 Topic words.mp3",
+    "seconds": 39,
+    "sha256": "beb6231229b2c6cd89e536fbb402ac4323f87aa997dab7c66eb015234f50fcba"
+  },
+  "55": {
+    "file": "tb55.mp3",
+    "source": "10 Unit 9/55 Unit 9 Chant time.mp3",
+    "seconds": 79,
+    "sha256": "595dc6bf6f0a64bd80f9934da4d0fe29a4c1af834cf639dfb29950ce26792c6e"
+  },
+  "56": {
+    "file": "tb56.mp3",
+    "source": "10 Unit 9/56 Unit 9 Talking time.mp3",
+    "seconds": 63,
+    "sha256": "2f8c8eca517e88a53ac5e8229cde15d91639a2bdbccc30d52fbcecfe11b9ca0d"
+  },
+  "57": {
+    "file": "tb57.mp3",
+    "source": "10 Unit 9/57 Unit 9 Reading time.mp3",
+    "seconds": 56,
+    "sha256": "428139f289127f6cc3bdac66f8b0984c81dae60c2ff650683d169fedd03e701a"
+  },
+  "58": {
+    "file": "tb58.mp3",
+    "source": "10 Unit 9/58 Unit 9 Sound.mp3",
+    "seconds": 15,
+    "sha256": "24102231a36571137063ff3b17a10ab91935ba9c2e5f2e55f82b4de9a395e973"
+  },
+  "59": {
+    "file": "tb59.mp3",
+    "source": "11 Unit 10/59 Unit 10 Big task.mp3",
+    "seconds": 12,
+    "sha256": "c0bd422353ffaac60615bc70c565c8a4d699639fe1a3c57819c3ec73a05397f6"
+  },
+  "60": {
+    "file": "tb60.mp3",
+    "source": "11 Unit 10/60 Unit 10 Topic words.mp3",
+    "seconds": 43,
+    "sha256": "5e917c2ec7019754c205f64e4223acf79adac7f261407822034199dabaade8aa"
+  },
+  "61": {
+    "file": "tb61.mp3",
+    "source": "11 Unit 10/61 Unit 10 Song time.mp3",
+    "seconds": 137,
+    "sha256": "8c4e194fcece5c9bbd1cf6cf7368185823ae9fb1c3e615f218a84ce5ff304b55"
+  },
+  "62": {
+    "file": "tb62.mp3",
+    "source": "11 Unit 10/62 Unit 10 Talking time.mp3",
+    "seconds": 67,
+    "sha256": "6e203828bd63b2036e6c3f153f1beede585795153ecea6a98ee58c144e52c36d"
+  },
+  "63": {
+    "file": "tb63.mp3",
+    "source": "11 Unit 10/63 Unit 10 Stress.mp3",
+    "seconds": 20,
+    "sha256": "d934f1177a36e8a70bf97e027abc30132be1ca0db9934b4cae878aa8ae5b9700"
+  },
+  "64": {
+    "file": "tb64.mp3",
+    "source": "11 Unit 10/64 Unit 10 Story time.mp3",
+    "seconds": 84,
+    "sha256": "ace007fec68e211b872bd65e832ba20c93f86fb51cf6aedee7b265ac50c68d89"
+  },
+  "65": {
+    "file": "tb65.mp3",
+    "source": "12 Words to use/65 Words to use-Unit 1.mp3",
+    "seconds": 72,
+    "sha256": "81301d80ac5f64fc63b8a463c914875d6d72e80995322368fc811233e0df4e0d"
+  },
+  "66": {
+    "file": "tb66.mp3",
+    "source": "12 Words to use/66 Words to use-Unit 2.mp3",
+    "seconds": 48,
+    "sha256": "4bf671faf9bb1a784321a6841d091a6b3474337986b702cf50b921d5d57b0ab3"
+  },
+  "67": {
+    "file": "tb67.mp3",
+    "source": "12 Words to use/67 Words to use-Unit 3.mp3",
+    "seconds": 75,
+    "sha256": "4b905529cc1c0dbb86b77531cc44db54481158c5ff41d95d915fb05f623cbd62"
+  },
+  "68": {
+    "file": "tb68.mp3",
+    "source": "12 Words to use/68 Words to use-Unit 4.mp3",
+    "seconds": 51,
+    "sha256": "aff79840cd563a628869be5e96efa07198b76deeb4cb4e9830476083cc1fbb0e"
+  },
+  "69": {
+    "file": "tb69.mp3",
+    "source": "12 Words to use/69 Words to use-Unit 5.mp3",
+    "seconds": 58,
+    "sha256": "bd64e85e4ba36bab0a343d4c9921de78a19787eb46f105d90d3914ce4cc274b6"
+  },
+  "70": {
+    "file": "tb70.mp3",
+    "source": "12 Words to use/70 Words to use-Unit 6.mp3",
+    "seconds": 40,
+    "sha256": "963f97b7097bf243c3a729137c8a42cd8d9798c3c3f324a7fbd8553d74ff8760"
+  },
+  "71": {
+    "file": "tb71.mp3",
+    "source": "12 Words to use/71 Words to use-Unit 7.mp3",
+    "seconds": 51,
+    "sha256": "b7572bb896ea9f62d20bd7226f288867a98bbc6c946930b6ea0c79e017908ae2"
+  },
+  "72": {
+    "file": "tb72.mp3",
+    "source": "12 Words to use/72 Words to use-Unit 8.mp3",
+    "seconds": 67,
+    "sha256": "32c0dc038930f75e0250f46171a64756d3635a5fbce44ef0850cde1852df1cd2"
+  },
+  "73": {
+    "file": "tb73.mp3",
+    "source": "12 Words to use/73 Words to use-Unit 9.mp3",
+    "seconds": 56,
+    "sha256": "723324643ec3671acf72ef5174dd3ed1732624a5d61c14493baa325a2d183355"
+  },
+  "74": {
+    "file": "tb74.mp3",
+    "source": "12 Words to use/74 Words to use-Unit 10.mp3",
+    "seconds": 73,
+    "sha256": "e8569c25ccc9a1d757204b53ab25ffcb09ef4fb157e2648d73a342864ba43622"
+  }
+}

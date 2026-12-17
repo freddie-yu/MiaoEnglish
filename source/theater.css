@@ -1,0 +1,38 @@
+.theater-ticket,.theater-ticket>span,.theater-ticket b,.show-title small,.show-line,.cosmos,.show-bottom{display:flex;align-items:center}
+.theater-ticket{justify-content:space-between;width:100%;text-align:left;color:#fff;border-radius:22px;margin-top:22px;padding:22px 30px;gap:14px;background:radial-gradient(circle at 55% 12%,#ffe063 0 2px,transparent 3px),radial-gradient(circle at 66% 68%,#fff 0 1px,transparent 2px),radial-gradient(circle at 38% 80%,#ffe69c 0 1px,transparent 3px),radial-gradient(ellipse at 37% 156%,#ffae8d,#9654e8 46%,transparent 78%),linear-gradient(113deg,#331d87,#2058d8);box-shadow:0 6px 20px #5448a922}
+.theater-ticket:hover{filter:brightness(1.14);transform:translateY(-2px)}
+.theater-ticket>span{gap:16px;color:#ffe594}
+.theater-ticket strong{display:block;font-size:1.49rem;color:white;margin-top:5px}
+.theater-ticket b{gap:9px;white-space:nowrap;padding:13px 18px;background:#fff;border-radius:15px;color:#5836be}
+.theater-ticket.mini{border-radius:15px;padding:14px 20px;font-size:1.08rem}
+.theater-ticket.mini>span{color:white;gap:9px}
+.theater-ticket.mini>span svg{color:#ffe671}
+.cosmos{position:relative;isolation:isolate;min-height:100dvh;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 52%,#7871e2c4 1%,#392e92ab 34%,transparent 65%),radial-gradient(ellipse at 10% 110%,#e7a9c6 2%,#9f62ca 18%,transparent 51%),radial-gradient(ellipse at 86% 107%,#3ab1dd 1%,transparent 63%),#101748}
+.cosmos .win-top{position:absolute;top:0;left:0;right:0}
+.show-title{z-index:1;text-align:center;color:white;margin:30px auto 0;max-width:58%;pointer-events:none}
+.show-title small{justify-content:center;gap:12px;font-weight:800;color:#ffe986;font-size:1.09rem}
+.show-title h1{font-size:clamp(1.65rem,3vw,2.6rem);letter-spacing:.035em;margin:.48rem auto;overflow-wrap:anywhere}
+.show-title p{color:#ebf5ff;font-size:1.06rem}
+.show-title b{font-weight:950;color:#ffde7a;font-size:1.32em}
+#orbit{width:min(100%,1150px);height:max(390px,calc(100dvh - 340px));position:relative;display:grid;place-items:center;margin:auto;flex:1}
+#orbit canvas{position:absolute;inset:0;touch-action:pan-y;cursor:grab}
+.show-bottom{flex-direction:column;width:min(94%,730px);gap:15px;padding-bottom:24px;margin:6px auto 0}
+.show-line{gap:20px;padding:18px 24px;background:#fff;width:100%;border-radius:26px;box-shadow:0 13px 42px #080c3426}
+.show-pic{display:grid;place-items:center;border-radius:18px;width:77px;height:77px;background:var(--tint);flex-shrink:0}
+.show-pic img{width:85%;height:85%;object-fit:contain}
+.show-line .say{margin-left:auto}
+.show-line .primary{flex-shrink:0;font-size:1rem;min-height:44px}
+.text-note{color:white;font-size:1rem}
+.theater-grid{display:grid;grid-template-columns:repeat(6,1fr);width:min(96%,900px);gap:13px}
+.theater-grid button{background:#ffffff29;border-radius:22px;padding:10px;border:2px solid #fff3}
+.theater-grid img{width:100%;height:100%;object-fit:contain}
+.theater-grid .lit{border-color:#ffe365;background:#ffd95867}
+@media(max-width:850px){
+ .show-title{max-width:92%;margin-top:8px}.show-title h1{font-size:1.58rem}.show-title small,.show-title p,.text-note{font-size:.92rem}
+ .cosmos .win-top{position:relative;width:100%}
+ #orbit{min-height:280px;height:min(43vh,74vw)}
+ .show-line{gap:12px;display:grid;grid-template-columns:60px 1fr 43px;padding:16px}
+ .show-line .primary{grid-column:1/-1;width:100%}
+ .show-pic{width:60px;height:60px}.show-line .sentence strong{font-size:1.06rem}
+ .theater-ticket{padding:19px 14px;font-size:.87rem;gap:7px}.theater-ticket>span{gap:9px}.theater-ticket strong{font-size:1.12rem}.theater-ticket b{padding:12px}.theater-grid{grid-template-columns:repeat(4,1fr);gap:7px}
+}

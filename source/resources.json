@@ -1,0 +1,715 @@
+{
+  "repo": "ZuodaoTech/everyone-can-use-english",
+  "commit": "3d799132046993eade5a364ddd1e557906854eda",
+  "files": {
+    "ə": {
+      "id": "ipa0",
+      "file": "us_phonetics_sound_above_2023feb.mp3",
+      "sha": "429df8dcd1ed5c8c5a93f9e5e6e2d74776774ad6",
+      "size": 23562
+    },
+    "ɚ": {
+      "id": "ipa1",
+      "file": "us_phonetics_sound_mother_2023feb.mp3",
+      "sha": "bb8ea435e8a8bd48cbef96cb0eeacf5ca29af9ff",
+      "size": 24813
+    },
+    "ɝː": {
+      "id": "ipa2",
+      "file": "us_phonetics_sound_bird_2023feb.mp3",
+      "sha": "a0dd4cef1b63f503fa16cb293765ed01ce38f268",
+      "size": 25581
+    },
+    "ʌ": {
+      "id": "ipa3",
+      "file": "us_phonetics_sound_cup_2023feb.mp3",
+      "sha": "6516b4053f75766294c2ce58a80ce595b7844fb9",
+      "size": 25090
+    },
+    "ɑː": {
+      "id": "ipa4",
+      "file": "us_phonetics_sound_father_2023feb.mp3",
+      "sha": "b7172703d7b43d20b2df7a28dc508acf9435c22a",
+      "size": 25858
+    },
+    "ɑːr": {
+      "id": "ipa5",
+      "file": "us_phonetics_sound_card_2023feb.mp3",
+      "sha": "765dd353b7d95247ab939de89cbfeb06b1c74ea2",
+      "size": 3868
+    },
+    "ɪ": {
+      "id": "ipa6",
+      "file": "us_phonetics_sound_ship_2023feb.mp3",
+      "sha": "b156fb952ca9cd32581798947a0518ec8012964e",
+      "size": 27778
+    },
+    "iː": {
+      "id": "ipa7",
+      "file": "us_phonetics_sound_sheep_2023feb.mp3",
+      "sha": "3c86cf641adb05953dff363ea49835ad80ef1794",
+      "size": 25858
+    },
+    "i": {
+      "id": "ipa8",
+      "file": "us_phonetics_sound_happy_2023feb.mp3",
+      "sha": "eebb5bdb4a05bbd62eeb5beda90a562ea63ea678",
+      "size": 22786
+    },
+    "ɪr": {
+      "id": "ipa9",
+      "file": "us_phonetics_sound_ear_2023feb.mp3",
+      "sha": "2d1056942d845f3146a1f1f26e3a36ef06b7eb09",
+      "size": 4653
+    },
+    "ʊ": {
+      "id": "ipa10",
+      "file": "us_phonetics_sound_foot_2023feb.mp3",
+      "sha": "505672d7776908ab0b0d89ae58f0a945265878d3",
+      "size": 26250
+    },
+    "u": {
+      "id": "ipa11",
+      "file": "us_phonetics_sound_situation_2023feb.mp3",
+      "sha": "6ddbf18066e08b1a2444274fe7d9a388a5badc07",
+      "size": 23170
+    },
+    "uː": {
+      "id": "ipa12",
+      "file": "us_phonetics_sound_blue_2023feb.mp3",
+      "sha": "f3f66f76708850dda09b4395a933768088ebc608",
+      "size": 25482
+    },
+    "ʊr": {
+      "id": "ipa13",
+      "file": "us_phonetics_sound_pure_2023feb.mp3",
+      "sha": "3d7fcd6d7d9dd6b8a6d7ceca263d487d0560528f",
+      "size": 3168
+    },
+    "e": {
+      "id": "ipa14",
+      "file": "us_phonetics_sound_head_2023feb.mp3",
+      "sha": "77585b89c5a591ccd0b62c946b46051ae9ee829e",
+      "size": 24322
+    },
+    "æ": {
+      "id": "ipa15",
+      "file": "us_phonetics_sound_hat_2023feb.mp3",
+      "sha": "3ad799f07948704a544312dfefb000f5cf67260c",
+      "size": 26242
+    },
+    "er": {
+      "id": "ipa16",
+      "file": "us_phonetics_sound_hair_2023feb.mp3",
+      "sha": "02e7429654d31ea26e513b0b721edeaed348b31e",
+      "size": 4845
+    },
+    "ɔː": {
+      "id": "ipa17",
+      "file": "us_phonetics_sound_horse_2023feb.mp3",
+      "sha": "06c817bb645043d238903df727084b40fef76218",
+      "size": 26242
+    },
+    "ɔːr": {
+      "id": "ipa18",
+      "file": "us_phonetics_sound_ho_rse_2023feb.mp3",
+      "sha": "516251c82ced69ed004935c1c60d66bc54ebe5e9",
+      "size": 2701
+    },
+    "aɪ": {
+      "id": "ipa19",
+      "file": "us_phonetics_sound_eye_2023feb.mp3",
+      "sha": "80deb6f2be316faf57f67caec04309b9f6f4ee2c",
+      "size": 27010
+    },
+    "aɪr": {
+      "id": "ipa20",
+      "file": "us_phonetics_sound_fire_2023feb.mp3",
+      "sha": "438f9c949f115840ec624748419afed27b1fde4e",
+      "size": 3195
+    },
+    "eɪ": {
+      "id": "ipa21",
+      "file": "us_phonetics_sound_day_2023feb_002.mp3",
+      "sha": "486eeb928b66c714f6a6d42cef91bd3664ff96e1",
+      "size": 26250
+    },
+    "ɔɪ": {
+      "id": "ipa22",
+      "file": "us_phonetics_sound_boy_2023feb.mp3",
+      "sha": "c25fa6b1199d1ed79a79ded6f38d56ce4c1d3771",
+      "size": 26242
+    },
+    "aʊ": {
+      "id": "ipa23",
+      "file": "us_phonetics_sound_mouth_2023feb.mp3",
+      "sha": "a517fafc60ebb096159299d0a2b41833e5c09e53",
+      "size": 23938
+    },
+    "aʊr": {
+      "id": "ipa24",
+      "file": "us_phonetics_sound_hour_2023feb.mp3",
+      "sha": "3f5eff9f839d3e867cc369a9f5e201aa8bc423d7",
+      "size": 4845
+    },
+    "oʊ": {
+      "id": "ipa25",
+      "file": "us_phonetics_sound_nose_2023feb.mp3",
+      "sha": "08f4f9aea5c1e0e5fe607a8a8432916956c95bd5",
+      "size": 24045
+    },
+    "p": {
+      "id": "ipa26",
+      "file": "us_phonetics_sound_pen_2023feb.mp3",
+      "sha": "b3a0181e0d87b8e1f16d66bc60a4e20cbcfbe422",
+      "size": 27018
+    },
+    "b": {
+      "id": "ipa27",
+      "file": "us_phonetics_sound_book_2023feb.mp3",
+      "sha": "a97456e1520a149fae9be02d43281479fbcb4157",
+      "size": 23170
+    },
+    "t": {
+      "id": "ipa28",
+      "file": "us_phonetics_sound_town_2023feb.mp3",
+      "sha": "9bed97c00c63597225bda20e8338e59d33d87d13",
+      "size": 22402
+    },
+    "t̬": {
+      "id": "ipa29",
+      "file": "us_phonetics_sound_cutting_2023feb.mp3",
+      "sha": "d166cf2405f8af7d36053e6a78f8d519b23c64bc",
+      "size": 22893
+    },
+    "d": {
+      "id": "ipa30",
+      "file": "us_phonetics_sound_day_2023feb_001.mp3",
+      "sha": "4f378c4324160fa5d8837f1b2ef9552b6826108d",
+      "size": 23178
+    },
+    "k": {
+      "id": "ipa31",
+      "file": "us_phonetics_sound_cat_2023feb.mp3",
+      "sha": "f386288f56a763a65c9b08fc6aff285dd3a12097",
+      "size": 21634
+    },
+    "g": {
+      "id": "ipa32",
+      "file": "us_phonetics_sound_give_2023feb.mp3",
+      "sha": "72424ed868b9066d2dff5c56df886d4145435034",
+      "size": 22410
+    },
+    "f": {
+      "id": "ipa33",
+      "file": "us_phonetics_sound_fish_2023feb.mp3",
+      "sha": "6e7204d76fb5abf720c0ef7d6bbffa3ea4090c28",
+      "size": 25858
+    },
+    "v": {
+      "id": "ipa34",
+      "file": "us_phonetics_sound_very_2023feb.mp3",
+      "sha": "403d9161fdf46b4f1da1e04bd4144fb452324bb5",
+      "size": 23170
+    },
+    "s": {
+      "id": "ipa35",
+      "file": "us_phonetics_sound_say_2023feb.mp3",
+      "sha": "ba2a44142c7590087dd102b1535d50ce9abd15a9",
+      "size": 25090
+    },
+    "z": {
+      "id": "ipa36",
+      "file": "us_phonetics_sound_zoo_2023feb.mp3",
+      "sha": "bf088db237296ddb2c128e0287a90714973547bb",
+      "size": 23170
+    },
+    "θ": {
+      "id": "ipa37",
+      "file": "us_phonetics_sound_think_2023feb.mp3",
+      "sha": "90e2359586d57fcf5d2af8080ae1b1a99d07bf03",
+      "size": 24714
+    },
+    "ð": {
+      "id": "ipa38",
+      "file": "us_phonetics_sound_this_2023feb.mp3",
+      "sha": "6fb9b14f3423b1c65ce1d9b7b8b47426583ca322",
+      "size": 23938
+    },
+    "ʃ": {
+      "id": "ipa39",
+      "file": "us_phonetics_sound_she_2023feb.mp3",
+      "sha": "ef2842a6046a477277d9d62642afbe8c284d2d00",
+      "size": 22786
+    },
+    "ʒ": {
+      "id": "ipa40",
+      "file": "us_phonetics_sound_vision_2023feb.mp3",
+      "sha": "8f455fb4ccc4f9d013f96a129469e3752be55e9c",
+      "size": 26634
+    },
+    "tʃ": {
+      "id": "ipa41",
+      "file": "us_phonetics_sound_cheese_2023feb.mp3",
+      "sha": "e13016693422a3077c09717e60e7bacff29e5c70",
+      "size": 22786
+    },
+    "dʒ": {
+      "id": "ipa42",
+      "file": "us_phonetics_sound_jump_2023feb.mp3",
+      "sha": "8a30613dcd711a3b3ef93cbd318863318904419f",
+      "size": 27018
+    },
+    "tr": {
+      "id": "ipa43",
+      "file": "us_phonetics_sound_tra_2023feb.mp3",
+      "sha": "85d5928ba674ede470b9859818eb03f1e38be798",
+      "size": 3455
+    },
+    "dr": {
+      "id": "ipa44",
+      "file": "us_phonetics_sound_dra_2023feb.mp3",
+      "sha": "3f7eb34911339f807c8789c1675f933c4b1bf1f2",
+      "size": 2518
+    },
+    "ts": {
+      "id": "ipa45",
+      "file": "us_phonetics_sound_cats.mp3",
+      "sha": "1c4efd6de6849dbd5b2f759c4f096ecb921c78d2",
+      "size": 8019
+    },
+    "dz": {
+      "id": "ipa46",
+      "file": "us_phonetics_sound_kids.mp3",
+      "sha": "8c95b0d72bfa0b122a23d8ad58cf7e8d45eadf3d",
+      "size": 7875
+    },
+    "m": {
+      "id": "ipa47",
+      "file": "us_phonetics_sound_moon_2023feb.mp3",
+      "sha": "65e72c570dead4591fe6f79ca6a9887b703b08ca",
+      "size": 22018
+    },
+    "n": {
+      "id": "ipa48",
+      "file": "us_phonetics_sound_name_2023feb.mp3",
+      "sha": "86ecca8af12d36c20fecb4445651375f29632959",
+      "size": 22026
+    },
+    "ŋ": {
+      "id": "ipa49",
+      "file": "us_phonetics_sound_sing_2023feb.mp3",
+      "sha": "0efa3dbecfd385301a1cd9e87c852226d5c20ef9",
+      "size": 27402
+    },
+    "l": {
+      "id": "ipa50",
+      "file": "us_phonetics_sound_look_2023feb.mp3",
+      "sha": "b07cc7eda07dbb874ce037d8fb3e2245ef8c05fd",
+      "size": 25482
+    },
+    "r": {
+      "id": "ipa51",
+      "file": "us_phonetics_sound_run_2023feb.mp3",
+      "sha": "3e0cff738d335dd4f83ad0518b9012e450305f8e",
+      "size": 25858
+    },
+    "w": {
+      "id": "ipa52",
+      "file": "us_phonetics_sound_we_2023feb.mp3",
+      "sha": "84f1f5a8a89655d9c95a2279dccb1888ea75e655",
+      "size": 22794
+    },
+    "j": {
+      "id": "ipa53",
+      "file": "us_phonetics_sound_yes_2023feb.mp3",
+      "sha": "88f99772b57cf3e13e653dc3179b39f00b8f24c3",
+      "size": 21634
+    },
+    "h": {
+      "id": "ipa54",
+      "file": "us_phonetics_sound_hand_2023feb.mp3",
+      "sha": "884ba319a514345ef0ee1fef6bbb29e20f4e6b1c",
+      "size": 25090
+    },
+    "A": {
+      "id": "abca",
+      "ipa": "eɪ",
+      "file": "a-us-female.mp3",
+      "sha": "76a4158d0ca171f25fcc55e431444a64837a92ef",
+      "size": 8208
+    },
+    "B": {
+      "id": "abcb",
+      "ipa": "biː",
+      "file": "b-us-female.mp3",
+      "sha": "75dd478eb2be6635840b64e91d4c9b837d53372f",
+      "size": 8640
+    },
+    "C": {
+      "id": "abcc",
+      "ipa": "siː",
+      "file": "c-us-female.mp3",
+      "sha": "f051e27bd049a9d652cd517881260ce4642b5515",
+      "size": 9504
+    },
+    "D": {
+      "id": "abcd",
+      "ipa": "diː",
+      "file": "d-us-female.mp3",
+      "sha": "067d72c2379fdd9d1ceda872a7a216df1acc1a4a",
+      "size": 8640
+    },
+    "E": {
+      "id": "abce",
+      "ipa": "iː",
+      "file": "e-us-female.mp3",
+      "sha": "cb86f4024d6a387a2f30cd5072aaf7bd9768522a",
+      "size": 8208
+    },
+    "F": {
+      "id": "abcf",
+      "ipa": "ef",
+      "file": "f-us-female.mp3",
+      "sha": "6536f32f339af029ffc0a6df6501950957aab028",
+      "size": 9072
+    },
+    "G": {
+      "id": "abcg",
+      "ipa": "dʒiː",
+      "file": "g-us-female.mp3",
+      "sha": "2b304744c8e3d64fbcdc9ad40b71b6e02c5853e1",
+      "size": 9072
+    },
+    "H": {
+      "id": "abch",
+      "ipa": "eɪtʃ",
+      "file": "h-us-female.mp3",
+      "sha": "dbc917ac8b6387329aa92a93ff7935b273b815b4",
+      "size": 9648
+    },
+    "I": {
+      "id": "abci",
+      "ipa": "aɪ",
+      "file": "i-us-female.mp3",
+      "sha": "82346b6aa78791c4f88e72ec6857f2f68a0608c9",
+      "size": 8208
+    },
+    "J": {
+      "id": "abcj",
+      "ipa": "dʒeɪ",
+      "file": "j-us-female.mp3",
+      "sha": "9089e679cdd93c17fa5ae47a1b39b11aa4445e9a",
+      "size": 9360
+    },
+    "K": {
+      "id": "abck",
+      "ipa": "keɪ",
+      "file": "k-us-female.mp3",
+      "sha": "40d42a80880b9b74c5205a13fa74b05fab528b73",
+      "size": 8928
+    },
+    "L": {
+      "id": "abcl",
+      "ipa": "el",
+      "file": "l-us-female.mp3",
+      "sha": "1405f8bce9274abc5de355546639f813221fdc26",
+      "size": 8784
+    },
+    "M": {
+      "id": "abcm",
+      "ipa": "em",
+      "file": "m-us-female.mp3",
+      "sha": "590db40fb0202d743c68586cb10b13edab5850f9",
+      "size": 8784
+    },
+    "N": {
+      "id": "abcn",
+      "ipa": "en",
+      "file": "n-us-female.mp3",
+      "sha": "dbca57c9b00784e90b789d726ac1e8053e4ffa0d",
+      "size": 8784
+    },
+    "O": {
+      "id": "abco",
+      "ipa": "oʊ",
+      "file": "o-us-female.mp3",
+      "sha": "762600337d309d1c46627a22dce28dace3800441",
+      "size": 8208
+    },
+    "P": {
+      "id": "abcp",
+      "ipa": "piː",
+      "file": "p-us-female.mp3",
+      "sha": "9b44536700cb63aab9f2e846090006278ff4f98e",
+      "size": 8784
+    },
+    "Q": {
+      "id": "abcq",
+      "ipa": "kjuː",
+      "file": "q-us-female.mp3",
+      "sha": "7538020ce7942531afc4173bcf8702fd43774704",
+      "size": 9072
+    },
+    "R": {
+      "id": "abcr",
+      "ipa": "ɑːr",
+      "file": "r-us-female.mp3",
+      "sha": "a7fd2639481234892c482fc77c7ed8da7fb2978c",
+      "size": 9504
+    },
+    "S": {
+      "id": "abcs",
+      "ipa": "es",
+      "file": "s-us-female.mp3",
+      "sha": "69160af1da9aadaeefcbcffd1da7054ebef5b388",
+      "size": 9216
+    },
+    "T": {
+      "id": "abct",
+      "ipa": "tiː",
+      "file": "t-us-female.mp3",
+      "sha": "c895cea765de0a5be780cf3c4d43da0ffe015594",
+      "size": 8784
+    },
+    "U": {
+      "id": "abcu",
+      "ipa": "juː",
+      "file": "u-us-female.mp3",
+      "sha": "8452f178b2ea32da01a42ec320c5438d0393425c",
+      "size": 8784
+    },
+    "V": {
+      "id": "abcv",
+      "ipa": "viː",
+      "file": "v-us-female.mp3",
+      "sha": "7743c90e07160763ab0f0efd5d0844040c9cce92",
+      "size": 8784
+    },
+    "W": {
+      "id": "abcw",
+      "ipa": "ˈdʌbᵊljuː",
+      "file": "w-us-female.mp3",
+      "sha": "24bed1ef06bc384599eeeee81f9986ba1aa98561",
+      "size": 9072
+    },
+    "X": {
+      "id": "abcx",
+      "ipa": "eks",
+      "file": "x-us-female.mp3",
+      "sha": "1ea00a56cf647678bd6e0d152acf2ce82c852ce9",
+      "size": 9504
+    },
+    "Y": {
+      "id": "abcy",
+      "ipa": "waɪ",
+      "file": "y-us-female.mp3",
+      "sha": "cfcfdc98f8c0b63f28a48218808376c5e30a0ff8",
+      "size": 8784
+    },
+    "Z": {
+      "id": "abcz",
+      "ipa": "ziː",
+      "file": "z-us-female.mp3",
+      "sha": "459809c71d6717aeab83dbd52303609f61a2a1f3",
+      "size": 9072
+    }
+  },
+  "mouth": [
+    {
+      "file": "vowels-mouth-shape-i.svg",
+      "id": "m0",
+      "sha": "5bc67cacabc989edb981292821777a4191b10ed1"
+    },
+    {
+      "file": "vowels-mouth-shape-u.svg",
+      "id": "m1",
+      "sha": "b297609c6b4bf968095433773ef2380d3599b776"
+    },
+    {
+      "file": "vowels-mouth-shape-e.svg",
+      "id": "m2",
+      "sha": "a1e016cd5298d0e628974f3be642c0a24652e567"
+    },
+    {
+      "file": "vowels-mouth-shape-ʌ-ɑ.svg",
+      "id": "m3",
+      "sha": "ab74b85fe22bf048a024d1abcf0dd1d05792557c"
+    },
+    {
+      "file": "vowels-mouth-shape-ɔ.svg",
+      "id": "m4",
+      "sha": "3a2304cf75b1707c404d23ff686c3f99bd747b07"
+    },
+    {
+      "file": "vowels-mouth-shape-aɪ.svg",
+      "id": "m5",
+      "sha": "9b41405551deefe0fb3cc67b75f3130aecbaab58"
+    },
+    {
+      "file": "vowels-mouth-shape-ə.svg",
+      "id": "m6",
+      "sha": "f72ae2627b531e2ee91c32e81c64efcbb267e166"
+    }
+  ],
+  "spell": {
+    "a": [
+      "ɑː",
+      "æ",
+      "e",
+      "eɪ",
+      "ə"
+    ],
+    "ai": [
+      "e",
+      "eɪ"
+    ],
+    "al": [
+      "ɑː",
+      "æ",
+      "ɔː"
+    ],
+    "ar": [
+      "ɑːr",
+      "ɚ"
+    ],
+    "au": [
+      "ɑː",
+      "aʊ",
+      "ɔː"
+    ],
+    "e": [
+      "e",
+      "ə",
+      "ɪ",
+      "iː"
+    ],
+    "ea": [
+      "e",
+      "iː",
+      "eɪ"
+    ],
+    "ear": [
+      "er",
+      "ɪr",
+      "ɝː"
+    ],
+    "er": [
+      "ɚ",
+      "ɝː"
+    ],
+    "ew": [
+      "uː",
+      "oʊ"
+    ],
+    "i": [
+      "ɪ",
+      "aɪ",
+      "ə",
+      "j"
+    ],
+    "ie": [
+      "iː",
+      "e",
+      "aɪ"
+    ],
+    "o": [
+      "ʌ",
+      "ɑː",
+      "ə",
+      "ɔː",
+      "uː",
+      "oʊ"
+    ],
+    "oo": [
+      "ʌ",
+      "ʊ",
+      "uː"
+    ],
+    "oor": [
+      "ʊr",
+      "ɔːr"
+    ],
+    "or": [
+      "ɚ",
+      "ɝː",
+      "ɔːr"
+    ],
+    "ou": [
+      "ʌ",
+      "ʊ",
+      "ə",
+      "aʊ"
+    ],
+    "ough": [
+      "ɑː",
+      "oʊ"
+    ],
+    "our": [
+      "aʊr",
+      "ʊr",
+      "ɔːr"
+    ],
+    "ow": [
+      "aʊ",
+      "oʊ"
+    ],
+    "u": [
+      "ʌ",
+      "ʊ",
+      "uː",
+      "ə"
+    ],
+    "ure": [
+      "ɚ",
+      "ʊr"
+    ],
+    "c": [
+      "s",
+      "k"
+    ],
+    "ch": [
+      "ʃ",
+      "k",
+      "ʧ"
+    ],
+    "d": [
+      "d",
+      "dʒ"
+    ],
+    "g": [
+      "g",
+      "dʒ",
+      "ʒ"
+    ],
+    "j": [
+      "j",
+      "dʒ"
+    ],
+    "s": [
+      "s",
+      "z",
+      "ʃ",
+      "ʒ"
+    ],
+    "ss": [
+      "s",
+      "ʃ"
+    ],
+    "th": [
+      "ð",
+      "θ",
+      "t"
+    ],
+    "y": [
+      "ɪ",
+      "aɪ",
+      "i",
+      "j"
+    ],
+    "z": [
+      "z",
+      "ʒ"
+    ]
+  }
+}
