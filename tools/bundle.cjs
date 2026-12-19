@@ -8,7 +8,7 @@ const groups={};
 for(const dir of ['audio','images','mouth']){
  for(const file of fs.readdirSync(path.join(src,dir)).sort()){
    const name=dir+'/'+file;
-   if(/^(tb|text)\d+\./.test(file))continue;
+
    assert(/^[\w-]+\.(mp3|webp|svg|wav)$/.test(file),file);
    const data=fs.readFileSync(path.join(src,name));assert(data.length>0);
    let category=dir;
@@ -16,6 +16,9 @@ for(const dir of ['audio','images','mouth']){
      const m=file.match(/^(?:demo|say|cn|pair|blue|ask|tell|sound)([LP])?/);
      category=/^(ipa|abc)/.test(file)?'sounds':file.startsWith('story_')?'stories':m?m[1]==='P'?'primary':'little':'islands'
    }
+   if(/^tb\d+\.mp3$/.test(file))category='textaudio';
+   if(/^text\d+\.webp$/.test(file))category='textpage';
+   if(/^vocab/.test(file))category='vocabulary';
    (groups[category]??=[]).push({name,data})
  }
 }

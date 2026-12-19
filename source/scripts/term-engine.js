@@ -121,7 +121,7 @@ const Journey=(()=>{
       }
       let learned=ids.slice(0,j===0?2:j===1?2:j===2?4:4);
       const seq=rot.filter(id=>learned.includes(id));
-      if(p&&d.clip)add('track','今天的听力',null,{clip:d.clip});
+      if(p&&d.clip)add('track','课本原声',null,{clip:d.clip});
       if(p){
         for(const id of seq.slice(0,3))add('meaning','听懂再选',id,{line:0});
         for(const id of seq.slice(0,3))add('gap','换个场景',id,{line:j>=3?1:0});

@@ -1,0 +1,46 @@
+// Indexes address the audio-aligned lines. A blank removes an audio-only line.
+const PrintPassages=[
+ {0:"Miss Li asks the class to work on a project on the school history in groups.",1:"",2:"Shenshen, shall we begin with our project on the school history?",5:"James is in the reading room.",8:"Maybe he is on the sports field.",10:"Shall we meet in the reading room?",11:"The reading room has no computers."},
+ {2:"Three tall teaching buildings look like big mushrooms.",3:"Believe it or not, these bamboo buildings have no walls at all.",4:"Each teaching building has three floors."},
+ {3:"He is an interesting person.",5:"Who's he?"},
+ {7:"James is still afraid."},
+ {3:"They are from Yunnan.",10:"Yes, it is. Mother elephant is holding it back by its tail with her long trunk."},
+ {4:"Polar bears are great swimmers. They like swimming in the cold water.",7:"Now the ice and snow are melting because the area is getting warmer."},
+ {1:"Let's read these letters of love now.",2:"I like this line:",6:"My mother doesn't say anything.",7:"A wordless letter?",8:"Yes, but she draws our happy moments together.",11:"Now, shall we say something to our parents?",12:"Yes! Thank you, Mum and Dad!"},
+ {2:"In this bowl, there are meatballs, an egg, tomatoes and other vegetables.",4:"It is the parents' wish for their child. They wish the child good health and a happy long life.",5:"Did you have the same noodles at ten, Grandma?",6:"Grandma says, “Only soup noodles.”"},
+ {6:"Two beautiful bridges near here are over 400 years old.",7:"Amazing!",15:"Oh, no, my camera is out of power."},
+ {1:"The houses are all by the waterways.",6:"This special type of boat is called “gondola”.",7:"There are many restaurants and cafes by the waterways."},
+ {0:"",1:"Boys and girls, now please go and find a piece of autumn.",2:"Hooray! Let's go.",3:"Xiaojiang, look, how beautiful these Wutong leaves are!",4:"",6:"A falling Wutong leaf tells everyone the coming of autumn.",7:"Look, how blue the sky is!",8:"Look, how high the kites are!",13:"You all found a piece of this lovely autumn."},
+ {1:"Minmin is excited to see the large colourful forest and golden fields.",2:"He enjoys picking apples and watching different birds.",6:"Grandpa shows Minmin a tall pine tree.",10:"And they make this land such a wonderful place."},
+ {2:"Wow, is it a sandwich?",6:"Two or three times a week.",7:"They're healthy and easy to make.",9:"They all taste good. Baozi is my favourite breakfast.",10:"There are vegetables and meat inside."},
+ {0:"The foods all think they are the best breakfasts.",5:"Ms Egg jumps and says,",14:"No! We are sweet and juicy.",16:"",17:""},
+ {4:"I carelessly broke its left arm. But I glued it back.",7:"What if she gets really upset?",8:"You should tell her about it, anyway.",12:"You are right, Mum."},
+ {0:"An old king wants to find a new king. He gives each child a flower seed.",1:"",2:"",3:"",6:"A month later, all the other children take beautiful flowers to the king.",8:"The king smiles at the boy's empty pot and says he can be the new king.",12:"The new king should be honest."},
+ {0:"Shenshen is chatting with Lily on the phone.",2:"Good afternoon, Shenshen.",3:"Good afternoon?",4:"But it's eight o'clock in the evening in Shanghai.",5:"We are having a family dinner.",7:"It's twelve o'clock noon.",8:"I'm preparing for the New Year's party."},
+ {2:"“Is time a line or maybe a circle?” Well, it is hard to explain.",9:"“Then” and “now” are both of me.",10:"But only NOW is all you can have."},
+ {3:"Sure. Go ahead.",5:"It's only 5 degrees in Shanghai.",12:"It's hot and sunny.",13:"It's 34 degrees."},
+ {4:"Tortoise continues,",5:"Look at the water drops on my back.",6:"It means the rain is coming soon.",11:"Little Lamb nods, “I see.”",14:"Very soon, a heavy rain starts to fall."}
+];
+Object.assign(StudioData.labels,{waterways:67,preparing:119,continues:140,breakfasts:80});
+const PrintChecks=[
+ ["按书中情节，先去哪儿找 James","阅览室","电脑房","操场","James is in the reading room."],
+ ["书里把三栋教学楼比作什么","大蘑菇","大伞","竹筏","look like big mushrooms 点出了比喻。"],
+ ["书中的 an interesting person 形容什么","这个人有趣","这个人感兴趣","这个人在生气","interesting 修饰 person，和后面的有趣故事相呼应。"],
+ ["still afraid 里的 still 有什么作用","说明示范后仍然害怕","表示已经不怕了","表示他休息了一天","still 表示之前的状态仍在继续。"],
+ ["书中象妈妈用什么护住小象","长鼻子","大耳朵","前腿","with her long trunk 补充了工具。"],
+ ["书里说 great swimmers 是想告诉我们什么","北极熊很擅长游泳","它们不会游泳","它们在温水中游泳","swimmer 指会游泳的个体，great 在这里表示出色。"],
+ ["书里妈妈画的是什么","一起度过的快乐时刻","一张地图","一封推荐信","our happy moments together 提示共同回忆。"],
+ ["书中的生日面有哪种配料","肉丸","两颗鸡蛋","草莓","读 meatballs 和 an egg，书上只写了一个鸡蛋。"],
+ ["书里的 out of power 对应录音中哪个说法","out of battery","over 400 years","take photos","这两个短语都能描述相机没电。"],
+ ["书中河道旁除了餐馆还有什么","咖啡馆","运动场","车站","restaurants and cafes 两种地点并列。"],
+ ["书里 a piece of autumn 要大家找什么","能代表秋天的一样事物","必须剪下一张纸","一件冬衣","落叶也能成为观察到的一小片秋天。"],
+ ["爷爷给 Minmin 看的是哪一种树","松树","苹果树","梧桐树","书中特意点明 a tall pine tree。"],
+ ["书里的 They all taste good 指哪些食物","包子、饺子等早餐","只指三明治","只指蔬菜","They 回指前面的多种中国早餐。"],
+ ["书中哪一个词说水果水分足","juicy","sweet","best","juicy 表示多汁，sweet 表示甜。"],
+ ["书里弄坏娃娃后，Xiaopu 先做了什么","用胶粘了回去","丢掉了娃娃","立刻打了电话","glued it back 说的是尝试修好。"],
+ ["印刷版里国王最后选男孩做什么","新国王","园丁","厨师","读 he can be the new king。"],
+ ["书中上海晚上八点时，英国是几点","中午十二点","上午十一点","晚上七点","twelve o'clock noon 指正午。"],
+ ["书里为什么大写 NOW","提醒我们珍惜当下","说明时间是圆形","表示一周结束了","最后一句强调当下才是现在能把握的。"],
+ ["按书中描述，奥克兰当天的天气怎样","炎热晴朗","温暖晴朗","寒冷有雨","hot and sunny，书中气温是 34 度。"],
+ ["书中的 animal weather reporters 包括谁","蜻蜓、鱼和蜘蛛","小羊和祖父母","北极熊和海豹","读第三幅图的描述，三类动物各有不同表现。"]
+];

@@ -10,7 +10,7 @@
 /reports/
 /test-results/
 /playwright-report/
-# Local classroom material and builds with private media
+# Restored media, local source files and portable build
 /private-media/
 /source/assets/
 /source/lib/nunito.woff2

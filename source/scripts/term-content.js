@@ -1786,8 +1786,8 @@ const termContent={
      ],
      "quiz": [
       "他们为什么改去计算机教室？",
-      "The reading room has no computers.",
-      "The reading room is closed."
+      "The classroom has no computers.",
+      "The classroom is closed."
      ]
     },
     {
@@ -1907,8 +1907,7 @@ const termContent={
       11
      ],
      "quiz": [
-      "James 最初在哪里？",
-      "in the reading room",
+      "原声里 James 最初在哪里？", "in the library",
       "on the sports field"
      ]
     },
@@ -1923,7 +1922,7 @@ const termContent={
      ],
      "quiz": [
       "教学楼外形像什么？",
-      "big mushrooms",
+      "big umbrellas",
       "big flowers"
      ]
     },
@@ -2151,7 +2150,7 @@ const termContent={
       19
      ],
      "quiz": [
-      "Xiaopu 经常帮助老师做什么？",
+      "谜底中的同学经常帮助老师做什么？",
       "clean the blackboard",
       "read a letter"
      ]
@@ -2518,7 +2517,7 @@ const termContent={
      ],
      "quiz": [
       "有一封信没有字，里面是什么？",
-      "pictures of happy moments",
+      "some pictures",
       "a birthday menu"
      ]
     },
@@ -2885,7 +2884,7 @@ const termContent={
      ],
      "quiz": [
       "最后为什么没能拍照？",
-      "The camera is out of power.",
+      "The camera is out of battery.",
       "It is too dark."
      ]
     },
@@ -2899,8 +2898,8 @@ const termContent={
       45
      ],
      "quiz": [
-      "餐馆和咖啡馆大多靠近哪里？",
-      "the waterways",
+      "原声中的餐馆大多靠近哪里？",
+      "the water",
       "the sports field"
      ]
     },
@@ -3739,8 +3738,8 @@ const termContent={
       75
      ],
      "quiz": [
-      "上海晚上八点时，通话中的英国是几点？",
-      "twelve noon",
+      "原声里上海晚上七点时，英国是几点？",
+      "eleven in the morning",
       "eight in the morning"
      ]
     },
@@ -3861,7 +3860,7 @@ const termContent={
       75
      ],
      "quiz": [
-      "Lily 正在准备什么？",
+      "录音中的 Lily 在等什么？",
       "a New Year party",
       "a school project"
      ]
@@ -3876,7 +3875,7 @@ const termContent={
       77
      ],
      "quiz": [
-      "文中说哪一刻是你真正拥有的？",
+      "原声说 I am then and ...，最后一个词是什么？",
       "now",
       "yesterday"
      ]
@@ -4105,8 +4104,8 @@ const termContent={
       83
      ],
      "quiz": [
-      "课文里的奥克兰气温是多少？",
-      "34 degrees",
+      "原声里的奥克兰气温是多少？",
+      "23 degrees",
       "5 degrees"
      ]
     },

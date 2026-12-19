@@ -6,6 +6,7 @@ const set=(obj,x,y,z,parent)=>{obj.position.set(x,y,z);parent?.add(obj);return o
 const group=(p,x=0,y=0,z=0)=>set(new T.Group(),x,y,z,p);
 function make(host,opt={}){
   const {unit:u=0,model,win,select,launch,theater}=opt;
+  if(route==='primary'&&!opt.wear)opt.wear=state.studio?.wear;
   const ensemble=opt.ensemble||Object.keys(words).slice(0,12);
   let angle=0,spin=0,active=opt.active||ensemble[0],orbitRings=[],carousel=[];
   let renderer;
@@ -129,7 +130,7 @@ function make(host,opt={}){
     ball(h,navy,0,-.312,1.049,.16,.134,.049);
     ball(h,0xf46474,0,-.364,1.093,.098,.057,.02);
     ball(h,kitty?0xee6376:navy,0,-.079,1.13,.102,.065,.055);
-    if(kitty&&win){
+    if(kitty&&win&&!opt.wear?.hat){
       const crown=group(h,0,1.15,.14);
       cyl(crown,gold,0,0,0,.47,.4,.25);ring(crown,0xffe260,0,-.11,0,.404,.051).rotation.x=pi/2;
       for(let j=0;j<7;j++){
@@ -147,6 +148,63 @@ function make(host,opt={}){
       tail=group(groupBody,.31,.48,-.33);
       path(tail,skin,[[0,0,0],[.89,-.19,-.06],[1.44,.31,0],[1.61,.81,.1]],.19);
       ball(tail,cream,1.59,.8,.1,.21,.243,.206);batch(tail);
+      // Child objects are batched with their parent so they move with the head and paws.
+  if(kitty&&opt.wear){
+   const {hat,neck,ears,eyes}=opt.wear;
+   if(hat){
+    const hatGroup=group(h,-.11,1.02,.15);hatGroup.rotation.z=.12;
+    const color=({1:0x283f83,4:0xf76a8c,6:0xb66e3d,7:0xfff1da,10:0xffc32e})[hat]
+    if(hat===1){
+     cyl(hatGroup,color,0,.02,0,.56,.56,.32)
+     box(hatGroup,0x354877,0,.19,0,1.22,.095,1.22,.04).rotation.y=.72
+     path(hatGroup,gold,[[0,.26,0],[.75,.25,.09],[.83,.11,.11],[.83,-.22,.12]],.028)
+     ball(hatGroup,gold,.83,-.23,.12,.065,.14,.065)
+     star(hatGroup,0,.035,.58,.116,gold)
+    }else if(hat===4){
+     cyl(hatGroup,color,0,.31,0,.012,.52,1.03)
+     for(let j=0;j<3;j++)ring(hatGroup,0xfff0b6,0,-.1+j*.235,0,.47-j*.116,.047).rotation.x=pi/2
+     ball(hatGroup,gold,0,.88,0,.146)
+    }else{
+     ball(hatGroup,color,0,.035,0,.648,.36,.64)
+     cyl(hatGroup,color,0,-.096,0,.58,.86,.189)
+     if(hat===6){
+      cyl(hatGroup,0x593b22,0,.42,0,.06,.08,.22).rotation.z=-.25
+      ball(hatGroup,0x67a23d,.19,.48,.13,.242,.09,.115).rotation.z=.38
+      for(let j=0;j<12;j++)ball(hatGroup,0xeeb265,.61*Math.sin(tau*j/12),.085,.61*Math.cos(tau*j/12),.055)
+     }else if(hat===7){
+      for(let i=0;i<10;i++)ball(hatGroup,white,.57*Math.sin(tau*i/10),.057,.57*Math.cos(tau*i/10),.148)
+      ball(hatGroup,red,.07,.4,.1,.2,.223,.19)
+      ball(hatGroup,0x58ac42,.1,.607,.15,.158,.048,.106)
+     }else{
+      ;[0xee6577,0xff9e42,0x83cf6a,blue].forEach((col,i)=>ring(hatGroup,col,0,.03,.65,.22-i*.05,.028,pi))
+      ball(hatGroup,white,-.2,.03,.66,.105,.06,.05)
+      ball(hatGroup,white,.2,.03,.66,.105,.06,.05)
+     }
+    }
+   }
+   if(eyes){
+    for(let i of [-1,1])ring(h,0x473c86,i*.49,.112,1.122,.345,.042)
+    box(h,0x473c86,0,.153,1.125,.27,.064,.063,.02)
+    star(h,.717,.36,1.175,.117,gold)
+   }
+   if(ears){
+    ring(h,0x944e3b,0,.14,-.09,1.27,.066,pi)
+    for(let i of [-1,1]){
+     ball(h,0x97553c,i*1.198,.237,.12,.282,.434,.46)
+     ball(h,0xffc896,i*1.229,.257,.435,.188,.265,.159)
+     ball(h,navy,i*1.227,.282,.58,.068)
+    }
+   }
+   if(neck===2||neck===11){
+    for(const i of [-1,1])ball(g,neck===2?0xe74365:0x8e65e9,i*.247,.889,.91,.29,.214,.117).rotation.z=i*.19
+    star(g,0,.89,1.05,.159,gold)
+   }else if(neck===5){
+    slab(g,0x25bdb2,[[-.51,1.05],[.51,1.05],[0,.443]],.909,.04,.02)
+    path(g,white,[[-.38,.97,.98],[0,.562,.98],[.38,.97,.98]],.041)
+   }else if(neck===8){
+    ring(g,gold,0,.75,.958,.23,.051);ball(g,0x14ba8b,0,.75,.965,.214,.214,.075);star(g,0,.75,1.051,.123,white)
+   }
+  }
       head=h;[leftPaw,rightPaw]=arms;batch(h);batch(g);arms.forEach(batch)
     }
     return groupBody
@@ -570,7 +628,10 @@ function make(host,opt={}){
     }
     spin=-ensemble.indexOf(active)*tau/ensemble.length;angle=spin+(quiet?0:1.3)
   }
-  if(theater)setupTheater();
+  if(opt.studio){
+    cat=animal(world);shadow(scene,0,.04,0,1.5,.68);
+    for(let j=0;j<6;j++){const x=(j%2?1:-1)*(1.64+.26*Math.sin(j)),y=.86+Math.floor(j/2)*1.13;loops.push([star(world,x,y,-.52,j%2?.12:.085,j%2?gold:white),x,y])}
+  }else if(theater)setupTheater();
   else if(model){
     items[model]=object(world,model);
     shadow(scene,0,-1.193,0,1.112,.725);
@@ -579,9 +640,9 @@ function make(host,opt={}){
   function resize(){
     if(disposed)return;
     const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight),aspect=w/h;
-    const height=theater?Math.max(7.02,10.9/aspect):model?Math.max(opt.compact?2.49:3.18,(opt.compact?2.55:3.28)/aspect):Math.max(win?9.33:7.796,(win?11.93:10.45)/aspect),cy=theater?1.27:model?0:win?.805:.66;
+    const height=opt.studio?Math.max(4.67,4.24/aspect):theater?Math.max(7.02,10.9/aspect):model?Math.max(opt.compact?2.49:3.18,(opt.compact?2.55:3.28)/aspect):Math.max(win?9.33:7.796,(win?11.93:10.45)/aspect),cy=opt.studio?1.91:theater?1.27:model?0:win?.805:.66;
     camera.top=height*.5;camera.bottom=-camera.top;camera.right=height*aspect*.5;camera.left=-camera.right;
-    camera.position.set(0,cy+(model?3.3:8.51),24);
+    camera.position.set(0,cy+(opt.studio?2.1:model?3.3:8.51),24);
     camera.lookAt(0,cy,0);camera.updateProjectionMatrix();renderer.setSize(w,h,false);show()
   }
   function renderFrame(){
@@ -686,7 +747,9 @@ function make(host,opt={}){
 }
 function simple(host,opt){
   const {model,select,unit:u,solved=[]}=opt;
-  if(opt.theater){
+  if(opt.studio){
+    host.innerHTML='<div class="st-fallback">'+pic('face')+'<span>'+[opt.wear?.hat?'♛':'',opt.wear?.eyes?'◉ ◉':'',opt.wear?.neck?'★':''].join(' ')+'</span></div>'
+  }else if(opt.theater){
     if(opt.labels){
       host.innerHTML='<div class="theater-grid">'+opt.ensemble.map(k=>'<button data-act="t-showBook" data-key="'+k+'">'+opt.labels[k]+'</button>').join('')+'</div>'
     }else host.innerHTML='<div class="theater-grid">'+(opt.ensemble||Object.keys(words)).map(k=>'<button data-act="spot" data-key="'+k+'" aria-label="'+words[k].zh+'">'+pic(k)+'</button>').join('')+'</div>'

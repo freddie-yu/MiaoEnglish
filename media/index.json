@@ -1541,6 +1541,444 @@
       "audio/story_toys_9.mp3"
     ]
   },
+  "textaudio-01.tar.gz": {
+    "sha256": "00d840fc6a628fd282f1f7c22d4b2ed5a7d98586b9687bd1c8ea9b838f6adbe2",
+    "files": [
+      "audio/tb1.mp3",
+      "audio/tb10.mp3",
+      "audio/tb11.mp3",
+      "audio/tb12.mp3"
+    ]
+  },
+  "textaudio-02.tar.gz": {
+    "sha256": "901e8f21a6c798ed5f871e608f118ff12f1e98c396477f22f9d7d5bbdab93b2e",
+    "files": [
+      "audio/tb13.mp3"
+    ]
+  },
+  "textaudio-03.tar.gz": {
+    "sha256": "e83d098590645175d073e7d48b91239745c20f16bb0de1133e7fc936ad4b9e81",
+    "files": [
+      "audio/tb14.mp3"
+    ]
+  },
+  "textaudio-04.tar.gz": {
+    "sha256": "44c0da730cff4097ff40229642c9f1417a82119a6432213d8dfcc418c03d1e88",
+    "files": [
+      "audio/tb15.mp3",
+      "audio/tb16.mp3",
+      "audio/tb17.mp3"
+    ]
+  },
+  "textaudio-05.tar.gz": {
+    "sha256": "7de6806679fc4f4e2fcc0fda47e17973738cbc65b02dce71b87b1d44699a5baa",
+    "files": [
+      "audio/tb18.mp3",
+      "audio/tb19.mp3"
+    ]
+  },
+  "textaudio-06.tar.gz": {
+    "sha256": "2923c2e32c4bcdfa95c7d07a2028e4c969eede038f43823e01384b75c58caedf",
+    "files": [
+      "audio/tb2.mp3",
+      "audio/tb20.mp3",
+      "audio/tb21.mp3"
+    ]
+  },
+  "textaudio-07.tar.gz": {
+    "sha256": "8fc7e07cdbbedb02578d25ab09529f03b6b2a63e97ce7c832da0b09114ca7877",
+    "files": [
+      "audio/tb22.mp3",
+      "audio/tb23.mp3",
+      "audio/tb24.mp3"
+    ]
+  },
+  "textaudio-08.tar.gz": {
+    "sha256": "25a1514426c458601c905eaa01e31b7af9a3fe0017f6fea8ce4e533fcfa79737",
+    "files": [
+      "audio/tb25.mp3"
+    ]
+  },
+  "textaudio-09.tar.gz": {
+    "sha256": "71ba96cf59b754399be52caebcb2be25634c46d68d1ffc346605677ae711ecc0",
+    "files": [
+      "audio/tb26.mp3",
+      "audio/tb27.mp3"
+    ]
+  },
+  "textaudio-10.tar.gz": {
+    "sha256": "6deebfbdfb4ecb51956fe62dbe8f162dd25a6118250fd253fb327077c5fe6147",
+    "files": [
+      "audio/tb28.mp3",
+      "audio/tb29.mp3"
+    ]
+  },
+  "textaudio-11.tar.gz": {
+    "sha256": "e98cef885ea85a1ebdb19cff84fa9bd1cc3b16e7675e424352cca4d98a36eddf",
+    "files": [
+      "audio/tb3.mp3",
+      "audio/tb30.mp3"
+    ]
+  },
+  "textaudio-12.tar.gz": {
+    "sha256": "809de5dfdc79b5e3899f87bdc92fb63c1681037ffab45c6842dab8346cb8d206",
+    "files": [
+      "audio/tb31.mp3"
+    ]
+  },
+  "textaudio-13.tar.gz": {
+    "sha256": "46dca434bfda6f41b7440fa5f89f3fbb7ca65486152d2af8a92fdec542dc56a0",
+    "files": [
+      "audio/tb32.mp3",
+      "audio/tb33.mp3",
+      "audio/tb34.mp3"
+    ]
+  },
+  "textaudio-14.tar.gz": {
+    "sha256": "62fa4cfac5570fb041164a251749cd8dd057767cb523b14ca330cf5f7ba063e5",
+    "files": [
+      "audio/tb35.mp3",
+      "audio/tb36.mp3",
+      "audio/tb37.mp3"
+    ]
+  },
+  "textaudio-15.tar.gz": {
+    "sha256": "7b81e7e925fca748597838634e4b7774f0d4fcde618a8dddcf7000766bf3f637",
+    "files": [
+      "audio/tb38.mp3",
+      "audio/tb39.mp3"
+    ]
+  },
+  "textaudio-16.tar.gz": {
+    "sha256": "ebdd043871de013065324e8968a27a627c549ae7b1a480c7b0a148e75b963440",
+    "files": [
+      "audio/tb4.mp3",
+      "audio/tb40.mp3",
+      "audio/tb41.mp3",
+      "audio/tb42.mp3"
+    ]
+  },
+  "textaudio-17.tar.gz": {
+    "sha256": "922bf1564525e0fa004fada5ae9668e718fdb22d285173dcfcb55ef6aff4fe04",
+    "files": [
+      "audio/tb43.mp3",
+      "audio/tb44.mp3"
+    ]
+  },
+  "textaudio-18.tar.gz": {
+    "sha256": "26f4e00dd3fe65d7bbd5ef71a8990e341c94c2dddcf4eb04aa8c162d3072f1ff",
+    "files": [
+      "audio/tb45.mp3",
+      "audio/tb46.mp3",
+      "audio/tb47.mp3"
+    ]
+  },
+  "textaudio-19.tar.gz": {
+    "sha256": "cbd308b6005da2b3b39515ff8fb5315ad38dad6d643e2740dea137f5ac815fff",
+    "files": [
+      "audio/tb48.mp3",
+      "audio/tb49.mp3"
+    ]
+  },
+  "textaudio-20.tar.gz": {
+    "sha256": "3da8517283d94834959578a33ebd5ed61bed5da753067bc662f8581c97cf8a51",
+    "files": [
+      "audio/tb5.mp3",
+      "audio/tb50.mp3",
+      "audio/tb51.mp3"
+    ]
+  },
+  "textaudio-21.tar.gz": {
+    "sha256": "ba0aba9099da9b7fdb7c0b3b994d706ad2908dc7b498031aca23fd2a6df838f6",
+    "files": [
+      "audio/tb52.mp3",
+      "audio/tb53.mp3",
+      "audio/tb54.mp3"
+    ]
+  },
+  "textaudio-22.tar.gz": {
+    "sha256": "1d0f6988a4870ff518eac3a521bffebbb4cc508a1bc24e1a5e1f5787b6c5aa7c",
+    "files": [
+      "audio/tb55.mp3",
+      "audio/tb56.mp3"
+    ]
+  },
+  "textaudio-23.tar.gz": {
+    "sha256": "304ef4aab27ab3223c2dcf7b9db8c028e62d0b7f7690b01211e9b0678c6a9bbd",
+    "files": [
+      "audio/tb57.mp3",
+      "audio/tb58.mp3",
+      "audio/tb59.mp3",
+      "audio/tb6.mp3"
+    ]
+  },
+  "textaudio-24.tar.gz": {
+    "sha256": "e4380c707c00225038b62b20c0161a2c76bea4eba06c6051e88feb2df05be08f",
+    "files": [
+      "audio/tb60.mp3"
+    ]
+  },
+  "textaudio-25.tar.gz": {
+    "sha256": "6a9b417902302622c116c7928b15802b9bd21f55aa48b3eaa1439a3cdf026cf2",
+    "files": [
+      "audio/tb61.mp3"
+    ]
+  },
+  "textaudio-26.tar.gz": {
+    "sha256": "95aff83ffc48f4dde8a17f7b0e5931049ccb4821faea22bee10bc5550c1d6aed",
+    "files": [
+      "audio/tb62.mp3",
+      "audio/tb63.mp3"
+    ]
+  },
+  "textaudio-27.tar.gz": {
+    "sha256": "0d7bfaf5b3dd5e9dc2790dbbfa429b8b930789ad9b11c0b5740cd1e68c7f6c99",
+    "files": [
+      "audio/tb64.mp3"
+    ]
+  },
+  "textaudio-28.tar.gz": {
+    "sha256": "84af16612ee5fec9b846b4b3e44ef8c7a9eff6bc6482a7cad0d7e7a411cfe440",
+    "files": [
+      "audio/tb65.mp3",
+      "audio/tb66.mp3"
+    ]
+  },
+  "textaudio-29.tar.gz": {
+    "sha256": "208acc432c6a32c20f307422da0e000ccae9d0ba6c7e6815c1db43a2227166fe",
+    "files": [
+      "audio/tb67.mp3",
+      "audio/tb68.mp3"
+    ]
+  },
+  "textaudio-30.tar.gz": {
+    "sha256": "a7e8697806f0fa04f33ab43b5928d01ecbbc001a44e556a7b45302a0bdaa165e",
+    "files": [
+      "audio/tb69.mp3"
+    ]
+  },
+  "textaudio-31.tar.gz": {
+    "sha256": "69024cb273d213095055a12fb0804d36ba03f4e1917a97ac0b93ab4ec442c7eb",
+    "files": [
+      "audio/tb7.mp3",
+      "audio/tb70.mp3"
+    ]
+  },
+  "textaudio-32.tar.gz": {
+    "sha256": "aaa9688ce310e167756ebee0d106dcff44553ee7463252a39bc5b75b48234c77",
+    "files": [
+      "audio/tb71.mp3",
+      "audio/tb72.mp3"
+    ]
+  },
+  "textaudio-33.tar.gz": {
+    "sha256": "c6f5b2a1a671fdbdbf5c5c486a79b1e0ae2048acea995337b0fb7d0ffe7dc622",
+    "files": [
+      "audio/tb73.mp3",
+      "audio/tb74.mp3"
+    ]
+  },
+  "textaudio-34.tar.gz": {
+    "sha256": "6caa878e992489e0cf57b18d8ec3341bd4c6d1dd4b0be65f0c882e066f8f2f24",
+    "files": [
+      "audio/tb8.mp3",
+      "audio/tb9.mp3"
+    ]
+  },
+  "vocabulary-01.tar.gz": {
+    "sha256": "33eac8eb869680bc227157a4442365eb7dc0564b8df5cc629ba93de03a53eb86",
+    "files": [
+      "audio/vocab0.mp3",
+      "audio/vocab1.mp3",
+      "audio/vocab10.mp3",
+      "audio/vocab100.mp3",
+      "audio/vocab101.mp3",
+      "audio/vocab102.mp3",
+      "audio/vocab103.mp3",
+      "audio/vocab104.mp3",
+      "audio/vocab105.mp3",
+      "audio/vocab106.mp3",
+      "audio/vocab107.mp3",
+      "audio/vocab108.mp3",
+      "audio/vocab109.mp3",
+      "audio/vocab11.mp3",
+      "audio/vocab110.mp3",
+      "audio/vocab111.mp3",
+      "audio/vocab112.mp3",
+      "audio/vocab113.mp3",
+      "audio/vocab114.mp3",
+      "audio/vocab115.mp3",
+      "audio/vocab116.mp3",
+      "audio/vocab117.mp3",
+      "audio/vocab118.mp3",
+      "audio/vocab119.mp3",
+      "audio/vocab12.mp3",
+      "audio/vocab120.mp3",
+      "audio/vocab121.mp3",
+      "audio/vocab122.mp3",
+      "audio/vocab123.mp3",
+      "audio/vocab124.mp3",
+      "audio/vocab125.mp3",
+      "audio/vocab126.mp3",
+      "audio/vocab127.mp3",
+      "audio/vocab128.mp3",
+      "audio/vocab129.mp3",
+      "audio/vocab13.mp3",
+      "audio/vocab130.mp3",
+      "audio/vocab131.mp3",
+      "audio/vocab132.mp3",
+      "audio/vocab133.mp3",
+      "audio/vocab134.mp3",
+      "audio/vocab135.mp3",
+      "audio/vocab136.mp3",
+      "audio/vocab137.mp3",
+      "audio/vocab138.mp3",
+      "audio/vocab139.mp3",
+      "audio/vocab14.mp3",
+      "audio/vocab140.mp3",
+      "audio/vocab141.mp3",
+      "audio/vocab142.mp3",
+      "audio/vocab143.mp3",
+      "audio/vocab144.mp3",
+      "audio/vocab145.mp3",
+      "audio/vocab146.mp3",
+      "audio/vocab147.mp3",
+      "audio/vocab148.mp3",
+      "audio/vocab149.mp3",
+      "audio/vocab15.mp3",
+      "audio/vocab150.mp3",
+      "audio/vocab151.mp3",
+      "audio/vocab152.mp3",
+      "audio/vocab153.mp3",
+      "audio/vocab154.mp3",
+      "audio/vocab155.mp3",
+      "audio/vocab156.mp3",
+      "audio/vocab157.mp3",
+      "audio/vocab158.mp3",
+      "audio/vocab159.mp3",
+      "audio/vocab16.mp3",
+      "audio/vocab160.mp3",
+      "audio/vocab161.mp3",
+      "audio/vocab162.mp3",
+      "audio/vocab163.mp3",
+      "audio/vocab164.mp3",
+      "audio/vocab165.mp3",
+      "audio/vocab166.mp3",
+      "audio/vocab167.mp3",
+      "audio/vocab168.mp3",
+      "audio/vocab169.mp3",
+      "audio/vocab17.mp3",
+      "audio/vocab170.mp3",
+      "audio/vocab171.mp3",
+      "audio/vocab172.mp3",
+      "audio/vocab173.mp3",
+      "audio/vocab174.mp3",
+      "audio/vocab175.mp3",
+      "audio/vocab176.mp3",
+      "audio/vocab177.mp3",
+      "audio/vocab178.mp3",
+      "audio/vocab179.mp3",
+      "audio/vocab18.mp3",
+      "audio/vocab180.mp3",
+      "audio/vocab181.mp3",
+      "audio/vocab182.mp3",
+      "audio/vocab183.mp3",
+      "audio/vocab19.mp3",
+      "audio/vocab2.mp3",
+      "audio/vocab20.mp3",
+      "audio/vocab21.mp3",
+      "audio/vocab22.mp3",
+      "audio/vocab23.mp3",
+      "audio/vocab24.mp3",
+      "audio/vocab25.mp3",
+      "audio/vocab26.mp3",
+      "audio/vocab27.mp3",
+      "audio/vocab28.mp3",
+      "audio/vocab29.mp3",
+      "audio/vocab3.mp3",
+      "audio/vocab30.mp3",
+      "audio/vocab31.mp3",
+      "audio/vocab32.mp3",
+      "audio/vocab33.mp3",
+      "audio/vocab34.mp3",
+      "audio/vocab35.mp3",
+      "audio/vocab36.mp3",
+      "audio/vocab37.mp3",
+      "audio/vocab38.mp3",
+      "audio/vocab39.mp3",
+      "audio/vocab4.mp3",
+      "audio/vocab40.mp3",
+      "audio/vocab41.mp3",
+      "audio/vocab42.mp3",
+      "audio/vocab43.mp3",
+      "audio/vocab44.mp3",
+      "audio/vocab45.mp3"
+    ]
+  },
+  "vocabulary-02.tar.gz": {
+    "sha256": "a1613ff6a90ac38cfff91f30b9e278d0d48aba898d0bc3962c3196704181c0c2",
+    "files": [
+      "audio/vocab46.mp3",
+      "audio/vocab47.mp3",
+      "audio/vocab48.mp3",
+      "audio/vocab49.mp3",
+      "audio/vocab5.mp3",
+      "audio/vocab50.mp3",
+      "audio/vocab51.mp3",
+      "audio/vocab52.mp3",
+      "audio/vocab53.mp3",
+      "audio/vocab54.mp3",
+      "audio/vocab55.mp3",
+      "audio/vocab56.mp3",
+      "audio/vocab57.mp3",
+      "audio/vocab58.mp3",
+      "audio/vocab59.mp3",
+      "audio/vocab6.mp3",
+      "audio/vocab60.mp3",
+      "audio/vocab61.mp3",
+      "audio/vocab62.mp3",
+      "audio/vocab63.mp3",
+      "audio/vocab64.mp3",
+      "audio/vocab65.mp3",
+      "audio/vocab66.mp3",
+      "audio/vocab67.mp3",
+      "audio/vocab68.mp3",
+      "audio/vocab69.mp3",
+      "audio/vocab7.mp3",
+      "audio/vocab70.mp3",
+      "audio/vocab71.mp3",
+      "audio/vocab72.mp3",
+      "audio/vocab73.mp3",
+      "audio/vocab74.mp3",
+      "audio/vocab75.mp3",
+      "audio/vocab76.mp3",
+      "audio/vocab77.mp3",
+      "audio/vocab78.mp3",
+      "audio/vocab79.mp3",
+      "audio/vocab8.mp3",
+      "audio/vocab80.mp3",
+      "audio/vocab81.mp3",
+      "audio/vocab82.mp3",
+      "audio/vocab83.mp3",
+      "audio/vocab84.mp3",
+      "audio/vocab85.mp3",
+      "audio/vocab86.mp3",
+      "audio/vocab87.mp3",
+      "audio/vocab88.mp3",
+      "audio/vocab89.mp3",
+      "audio/vocab9.mp3",
+      "audio/vocab90.mp3",
+      "audio/vocab91.mp3",
+      "audio/vocab92.mp3",
+      "audio/vocab93.mp3",
+      "audio/vocab94.mp3",
+      "audio/vocab95.mp3",
+      "audio/vocab96.mp3",
+      "audio/vocab97.mp3",
+      "audio/vocab98.mp3",
+      "audio/vocab99.mp3"
+    ]
+  },
   "images-01.tar.gz": {
     "sha256": "710331d818513d3b03f49dd7e7db49e7e7c23d077898550088e93ef198075b10",
     "files": [
@@ -1610,6 +2048,137 @@
       "images/tent.webp",
       "images/toys.webp",
       "images/yellow.webp"
+    ]
+  },
+  "textpage-01.tar.gz": {
+    "sha256": "5939fa71c04c5778f3d6c4296f6c927de8578f646213761e3ed50ccf93b0212b",
+    "files": [
+      "images/text10.webp",
+      "images/text11.webp",
+      "images/text12.webp",
+      "images/text13.webp",
+      "images/text14.webp",
+      "images/text15.webp",
+      "images/text16.webp",
+      "images/text17.webp",
+      "images/text18.webp",
+      "images/text19.webp",
+      "images/text20.webp",
+      "images/text21.webp"
+    ]
+  },
+  "textpage-02.tar.gz": {
+    "sha256": "1adea34bf0655ca66272202f5d82acf5c2a8b653b39941e9874c0b67f8f1eb95",
+    "files": [
+      "images/text22.webp",
+      "images/text23.webp",
+      "images/text24.webp",
+      "images/text25.webp",
+      "images/text26.webp",
+      "images/text27.webp",
+      "images/text28.webp",
+      "images/text29.webp",
+      "images/text30.webp",
+      "images/text31.webp"
+    ]
+  },
+  "textpage-03.tar.gz": {
+    "sha256": "e13d9e5a1a2d1d9e0a9b28679f3de6844e61a9ce1638cdb6bac7d2ac6d12f5ea",
+    "files": [
+      "images/text32.webp",
+      "images/text33.webp",
+      "images/text34.webp",
+      "images/text35.webp",
+      "images/text36.webp",
+      "images/text37.webp",
+      "images/text38.webp",
+      "images/text39.webp",
+      "images/text4.webp",
+      "images/text40.webp"
+    ]
+  },
+  "textpage-04.tar.gz": {
+    "sha256": "c7db5efeb37e719337aaf1676ee87662e02e2d82f4e02d9868bb5bc557a82ecf",
+    "files": [
+      "images/text41.webp",
+      "images/text42.webp",
+      "images/text43.webp",
+      "images/text44.webp",
+      "images/text45.webp",
+      "images/text46.webp",
+      "images/text47.webp",
+      "images/text48.webp"
+    ]
+  },
+  "textpage-05.tar.gz": {
+    "sha256": "efcc6cbe839574572efe0af8638cc6dc66ac1ff3a922f11af3849eea306576a5",
+    "files": [
+      "images/text49.webp",
+      "images/text5.webp",
+      "images/text50.webp",
+      "images/text51.webp",
+      "images/text52.webp",
+      "images/text53.webp",
+      "images/text54.webp",
+      "images/text55.webp",
+      "images/text56.webp",
+      "images/text57.webp"
+    ]
+  },
+  "textpage-06.tar.gz": {
+    "sha256": "d5aece3a8eb00b8ecf6cf9cb06da88b9e845af4d05b08f4ab681a4d9b93f5cfa",
+    "files": [
+      "images/text58.webp",
+      "images/text59.webp",
+      "images/text6.webp",
+      "images/text60.webp",
+      "images/text61.webp",
+      "images/text62.webp",
+      "images/text63.webp",
+      "images/text64.webp",
+      "images/text65.webp",
+      "images/text66.webp",
+      "images/text67.webp"
+    ]
+  },
+  "textpage-07.tar.gz": {
+    "sha256": "6c7aab8264ec20413003ba0837ecd7b2737922da58151763ca9c24a4217d74c6",
+    "files": [
+      "images/text68.webp",
+      "images/text69.webp",
+      "images/text7.webp",
+      "images/text70.webp",
+      "images/text71.webp",
+      "images/text72.webp",
+      "images/text73.webp",
+      "images/text74.webp",
+      "images/text75.webp",
+      "images/text76.webp"
+    ]
+  },
+  "textpage-08.tar.gz": {
+    "sha256": "682e4c0cf0e60f43bb001af0af6c4c610d2bcc82a051f1eade3c2ac591814516",
+    "files": [
+      "images/text77.webp",
+      "images/text78.webp",
+      "images/text79.webp",
+      "images/text8.webp",
+      "images/text80.webp",
+      "images/text81.webp",
+      "images/text82.webp",
+      "images/text83.webp",
+      "images/text84.webp",
+      "images/text85.webp",
+      "images/text86.webp"
+    ]
+  },
+  "textpage-09.tar.gz": {
+    "sha256": "a46cb815792be60dba9da81cf5e6c19c78932b038a2d1d034476d93959d2932b",
+    "files": [
+      "images/text87.webp",
+      "images/text88.webp",
+      "images/text89.webp",
+      "images/text9.webp"
     ]
   },
   "mouth-01.tar.gz": {

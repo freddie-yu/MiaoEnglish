@@ -31,23 +31,31 @@ async function start(){
     await click('t-begin');assert(await p.evaluate(()=>Journey.data().runs[0].pos===1));
     await click('t-pause');await click('t-leave');await click('route','primary');await click('t-begin');await click('t-next');await click('t-next');
     await p.waitForFunction(()=>document.querySelector('#album')?.duration>0);
-    assert(await p.evaluate(()=>document.querySelector('#album').src.includes('demoP0')));
+    assert(await p.evaluate(()=>document.querySelector('#album').src.includes('tb1.mp3')));
     await click('t-choose','1');await click('t-next');await click('t-pause');await click('t-leave');
     await click('t-adult');await click('t-panel','teach');await p.selectOption('#pick-week','20');await p.selectOption('#pick-day','4');
     assert(await p.evaluate(()=>Journey.current()===0&&document.body.innerText.includes('学期英语直播')));
-    if(!process.env.BASE_URL){
-      // Rejected files never reach the server or the classroom library.
-      await p.setInputFiles('#local-files',{name:'01 sample.mp3',mimeType:'audio/mpeg',buffer:Buffer.from('unrecognized')});
-      await p.waitForFunction(()=>document.querySelector('#import-result').textContent.includes('没有匹配'));
-      if(process.env.LOCAL_CLASSROOM){
-        await p.setInputFiles('#local-files',['tb1.mp3','text4.webp'].map(n=>path.join(process.env.LOCAL_CLASSROOM,n.startsWith('tb')?'audio':'images',n)));
-        await p.waitForFunction(()=>document.querySelector('#import-result').textContent.includes('已匹配 2 个文件。'));
-        await p.reload();await click('t-adult');await click('t-panel','teach');await click('t-previewNow');
-        await p.waitForFunction(()=>document.querySelector('.prepare-audio audio')?.src.startsWith('blob:'));
-        await click('t-pages');await p.waitForFunction(()=>document.querySelector('.reader-pane img')?.naturalWidth>0);
-        await p.keyboard.press('Escape')
-      }
+    await click('t-previewNow');
+    await p.waitForFunction(()=>document.querySelector('.prepare-audio audio')?.src.includes('tb'));
+    await click('t-pages');await p.waitForFunction(()=>document.querySelector('.reader-pane img')?.naturalWidth>0);
+    await p.keyboard.press('Escape');
+    await click('st-map');await click('st-story','0');
+    assert(await p.locator('[data-act="st-say"]').isDisabled());
+    await click('st-hear');await p.waitForFunction(()=>!document.querySelector('[data-act="st-say"]').disabled)
+    await p.locator('.st-sentence .st-hit').first().click();await p.locator('#dialog-title').waitFor();
+    await click('st-close');await click('st-say');await p.waitForTimeout(2500);await click('st-confirm')
+    await p.locator('[data-act="st-chunk"]').first().waitFor();
+    assert(await p.evaluate(()=>Object.keys(state.studio.lines).length===0));
+    for(const word of ['Miss Li asked','the class to','work on a','project in groups']){
+      await p.locator('[data-act="st-chunk"]').filter({hasText:word}).click()
     }
+    assert(await p.evaluate(()=>Object.keys(state.studio.lines).length===1));
+    await click('st-map');await click('st-single','0');await p.keyboard.type('xclassroom')
+    assert(await p.evaluate(()=>!state.studio.mem[0].spell&&state.studio.mem[0].assisted));
+    await click('st-nextSpell');await p.keyboard.type('classroom');
+    assert(await p.evaluate(()=>!!state.studio.mem[0].spell&&state.studio.mem[0].recovered));
+    await click('st-map');await click('st-use');await click('st-choice','0');
+    assert(await p.evaluate(()=>!!state.studio.mem[0].use));
     await click('t-shelf');await p.selectOption('#term-select','10');await click('t-word');await click('t-single');await p.keyboard.type('neighbourhood');
     await p.locator('[data-act=typed-next]').waitFor();await click('typed-next');await p.locator('.term-reward').waitFor();
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.close();

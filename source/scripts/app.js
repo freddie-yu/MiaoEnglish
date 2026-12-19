@@ -72,7 +72,7 @@ function clearSpeech(){
   qa('.playing,.sounding').forEach(b=>b.classList.remove('playing','sounding'));
 }
 function stopAll(){
-  clearSpeech();playingList=false;endReel();
+  clearSpeech();playingList=false;endReel();window.stopStudio?.();
   qa('[data-act="all"]').forEach(b=>{b.innerHTML=icon('playall',20)+'全部播放';b.setAttribute('aria-pressed','false')})
 }
 function speak(key,opt={}){
@@ -223,6 +223,7 @@ function render(){
   document.body.className=page;document.body.dataset.route=route;
   updateQuiet();
   document.title='小喵英语 · '+({home:'学习首页',book:'单词本',chart:'成长记录',study:unit().zh,win:unit().scene,theater:'星空剧场',spell:'拼写乐园'})[page]
+  if(page==='studio')return Studio.render();
   if(Term.renderPage())return;
   if(page==='spell')return spellPage();
   if(page==='study')return practice();
@@ -239,6 +240,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   releaseAudio();
   const act=b.dataset.act,k=b.dataset.key,i=Number(b.dataset.idx);
+  if(act.startsWith('st-')){Studio.action(act.slice(3),k,b);return}
   if(act.startsWith('t-')){Term.action(act.slice(2),k,i,b);return}
   if(phonicsAction(act,k,b)||spellAction(act,k,i,b)||readingAction(act,i))return;
   switch(act){

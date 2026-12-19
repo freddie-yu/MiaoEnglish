@@ -13,7 +13,7 @@ for(const [key,meta] of Object.entries(entries)){
  let off=0;
  for(const file of meta.files){
    assert(/^(audio\/[\w-]+\.(mp3|wav)|images\/[\w-]+\.webp|mouth\/[\w-]+\.svg)$/.test(file),file);
-   assert(!/\/(tb|text)\d+\./.test(file)&&!seen.has(file),`Unexpected or duplicate asset ${file}`);
+   assert(!seen.has(file),`Unexpected or duplicate asset ${file}`);
    const header=tar.subarray(off,off+512);
    assert.equal(header.toString('ascii',0,100).split('\0')[0],file);
    assert.equal(header[156],48,'Only ordinary files may be extracted');

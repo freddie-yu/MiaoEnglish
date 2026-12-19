@@ -36,7 +36,7 @@ for(const c of ['little','primary']){
   const {w,j,d,guide,demo}=J.dateInfo(i);
   clip(demo);if(!J.primary())clip(guide);
   if(j<5){assert(!plan.has(d.doit));plan.add(d.doit)}
-  if(J.primary()&&j<5){assert.equal(d.quiz.length,3);tracks.add(d.clip);assert(require('./textbook.json')[d.clip]);d.pp.forEach(n=>assert(n>=4&&n<=89));quizzes++}
+  if(J.primary()&&j<5){assert.equal(d.quiz.length,3);tracks.add(d.clip);clip('tb'+d.clip);d.pp.forEach(n=>image('text'+n));quizzes++}
   let r=J.stagePlan(i);
   for(const t of r.tasks){if(t.id&&t.kind!=='learn'){const v=J.word(t.id);assert(v);if(t.kind==='gap')assert(v.lines[t.line].includes('~'));J.observe(r,t,true)}cards++}
   J.finish(r);

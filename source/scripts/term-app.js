@@ -50,12 +50,13 @@ function homeView(){
    <div class="sub-en" lang="en">${finished?'My English Show':w.en}</div>
    <div class="hero-buttons">${btn(finished?'festival':'begin',icon('play',22)+(finished?'看我的作品':r?'继续学习':s.days[i]?'再练一次':'开始学习'),'primary start','',i)}${btn('plan',icon('open',20)+'全学期','spell-link')}</div>
   </div></section>
+  ${primary()?Studio.entry(w.unit):''}
   <div class="section-head term-header"><h2>${primary()?w.index?`Unit ${w.unit}`:'Starter':'本周任务'}<span class="tiny-split"></span>${w.work}</h2>${btn('week',`本周 ${count(w.index)} / 5 ${icon('down',16)}`,'text-btn','',w.index)}</div>
   ${weekLine(w)}
   <div class="doing"><span>${icon('focus',19)}${r?`已走完 ${r.pos} / ${r.tasks.length} 步`:`今天 · ${d.name}`}</span>${due?btn('review',icon('repeat',17)+`到期复习 ${due} 项`):`<span>${age()} · ${hrs} 分钟</span>`}</div>
   <div class="section-head"><h2>本周英语 <span class="num">4</span></h2>${btn('shelf',icon('book',18)+'学期词库','text-btn','',w.index)}</div>
   <div class="term-tiles">${w.items.map(wordTile).join('')}</div>
-  <section class="bridge-line"><span>${pic('listen')}<span><b>趣味小岛</b><small>${classic?'有一节课等你继续':'听音找物、拼句和星空剧场'}</small></span></span>${btn('islands','去探索','outline-btn')}</section><footer class="trial-meta">学习进度仅保存在当前浏览器。请使用昵称，不填写真实姓名。<a href="about.html">试用说明与素材来源</a></footer></main>`
+  <section class="bridge-line"><span>${pic('listen')}<span><b>趣味小岛</b><small>${classic?'有一节课等你继续':'听音找物、拼句和星空剧场'}</small></span></span>${btn('islands','去探索','outline-btn')}</section><footer class="st-foot">进度保存在当前浏览器。${typeof embedded==='undefined'?'<a href="about.html">使用说明与素材来源</a>':''}</footer></main>`
 }
 function weekDialog(idx){
  const w=weeks()[idx],s=data();
@@ -78,6 +79,7 @@ function shelf(){
  const idx=shelfWeek<0?Math.floor(current()/7):shelfWeek;
  let entries=idx<21?weeks()[idx].items:idx===21?J.list().filter(v=>data().mem[v.id]?.weak):J.list();
  return `<main class="wrap term-wrap"><header class="term-head"><div><h1>学期词库</h1><p>点开词卡听例句，也可以单独练拼写。</p></div>${btn('review','穿插复习','outline-btn')}</header>
+ ${primary()?Studio.entry(idx>0&&idx<=20?Math.ceil(idx/2):1):''}
  <div class="term-tools"><select aria-label="选择学期周次" id="term-select">${weeks().map((w,n)=>`<option value="${n}" ${n===idx?'selected':''}>第 ${n+1} 周 · ${w.title}</option>`).join('')}<option value="21" ${idx===21?'selected':''}>还要练一练</option><option value="22" ${idx===22?'selected':''}>全部 84 项</option></select>${idx<21?btn('weekSpell','拼这四个','outline-btn','',idx):''}${btn('shelf','看易错词','text-btn','',21)}<button class="text-btn" data-act="book">趣味小岛词库</button></div>
  <div class="term-tiles">${entries.map(wordTile).join('')}</div>${entries.length?'':'<p class="week-desc">目前没有易错词。可以从上方选一周来练习。</p>'}</main>`
 }
@@ -123,9 +125,9 @@ function previewPicker(w,i){
  ${btn('previewNow','回到学生进度','text-btn')}</div>`
 }
 function teachingAudio(i,d){
- const p=primary(),clip=p&&d.clip?Classroom.lesson(dateInfo(i)):null;
- return `<div class="prepare-audio">${p&&d.clip?`<p><strong>${clip.original?"课本原声":"课程示范"} · 第 ${d.pp.join("、")} 页</strong><br>${clip.quiz[0]}</p>
- <audio controls preload="metadata" aria-label="预听本课听力" src="${clip.audio}"></audio><details><summary>核对参考答案</summary><p>${clip.quiz[1]}</p></details>`:' '}
+ const p=primary();
+ return `<div class="prepare-audio">${p&&d.clip?`<p><strong>听前问题</strong>　${d.quiz[0]}</p>
+ <audio controls preload="metadata" aria-label="预听课本原声" src="${audioURL('tb'+d.clip)}"></audio><details><summary>核对参考答案</summary><p>${d.quiz[1]}</p></details>`:' '}
  <div class="teacher-example">${play(dateInfo(i).demo,'听示范')}<span>${d.model}</span></div>
  ${p&&i%7===4?`<details><summary>本周阅读 · ${blueBook[Math.floor(i/7)][0]}</summary><p>${blueBook[Math.floor(i/7)][1]}</p>${play('blueP'+Math.floor(i/7),'听故事')}<p>${blueBook[Math.floor(i/7)][2]}</p></details>`:''}</div>`
 }
@@ -147,14 +149,15 @@ function adults(){
  const id=choices.includes(pickIdx)?pickIdx:choices[0];
  const v=word(id),m=s.mem[id],line=(m?.line??0)===0?1:0;
  const ask=primary()?replyCards[id][1]+'。先播放问题，请孩子用英语回答。':'请孩子听后，从两张图中找出对应的东西。';
- const aim=primary()?[`听录音，找出和问题有关的一句话。`, `合书替换一个人物、地点或时间，再说一次。`,`把昨天卡住的表达放进本周任务，独立试一次。`]:['先听英语，再独立指向图片。','模仿一个动作，轮流下指令。','放下屏幕，在家里把听过的词用一次。'];
+ const aim=primary()?[`听原声，找出和问题有关的一句话。`, `合书替换一个人物、地点或时间，再说一次。`,`把昨天卡住的表达放进本周任务，独立试一次。`]:['先听英语，再独立指向图片。','模仿一个动作，轮流下指令。','放下屏幕，在家里把听过的词用一次。'];
  const wins=a.delayed.filter(e=>e.ok).length;
  return `<main class="wrap adult-area">
   <div class="term-head"><div><h1>家长与老师</h1><p>${escapeText(state.name)} · ${age()} · 第 ${w.index+1} 周 · 仅本机记录</p></div><div class="tab-control">${['home','teach'].map((key,ix)=>`<button data-act="t-panel" data-key="${key}" aria-pressed="${key===panel}">${ix?'备课与观察':'家庭陪练'}</button>`).join('')}</div></div>
-  ${primary()?Classroom.panel():''}${teaching?previewPicker(w,i):''}<div class="adult-grid">
+  ${primary()?Studio.report(w.unit):''}
+  ${teaching?previewPicker(w,i):''}<div class="adult-grid">
    <article><p class="overline">${teaching?'教学建议 · '+w.title:'今天只陪一个小任务'}</p><h2>${d.name}</h2><p>${d.doit}</p>
    ${teaching?`<div class="teaching-steps">${aim.map((l,n)=>`<p><b>${primary()?[5,7,8][n]:[3,4,5][n]} 分钟</b>${l}</p>`).join('')}</div><p>本周作品 · ${w.work}</p>${teachingAudio(i,d)}`:`<div class="teacher-example">${play(dateInfo(i).demo,'听示范')}<span>${d.model}</span></div>`}
-   <div class="t-actions">${teaching?'':btn('week','调整课程','text-btn','',w.index)}${d.pp?.every(n=>Classroom.page(n))?btn('pages',`课本第 ${d.pp.join('、')} 页`,'outline-btn',d.pp.join(',')):''}${btn('day',i===current()?'开始本课':'将本课设为当前并开始','outline-btn','',i)}</div></article>
+   <div class="t-actions">${teaching?'':btn('week','调整课程','text-btn','',w.index)}${d.clip?btn('pages',`课本第 ${d.pp.join('、')} 页`,'outline-btn',d.pp.join(',')):''}${btn('day',i===current()?'开始本课':'将本课设为当前并开始','outline-btn','',i)}</div></article>
    <article><label class="obs-label">陪练内容<select id="obs-item">${choices.map(key=>`<option value="${key}" ${key===id?'selected':''}>第 ${word(key).week+1} 周 · ${word(key).zh}</option>`).join('')}</select></label>
    <p class="overline">${m?.weak?'这项还需要帮助':m?'合上课本，换一句试试':'第一次陪练'}</p><h2>${primary()?'听问句，自己答':'听音找物'}</h2><p>${ask}</p>
     ${primary()?play('ask'+id,'播放问题'):`<div class="pair-figures">${[v,weeks()[v.week].items[(v.slot+1)%4]].sort((a,b)=>a.id.localeCompare(b.id)).map(x=>`<span>${art(x)}</span>`).join('')}</div>${play('say'+id+'s'+line,'播放问题')}`}
@@ -179,7 +182,7 @@ function adults(){
 function reader(list,n=0){
  const pages=String(list).split(',').map(Number),p=pages[n];
  showModal(`<h2 id="dialog-title">四上 · 第 ${p} 页</h2><div class="page-controls">${pages.map((v,k)=>btn('pages','第 '+v+' 页',k===n?'active':'',list,k)).join('')}${btn('zoom','放大')}</div>
- <div class="reader-pane"><img src="${Classroom.page(p)}" alt="课本第 ${p} 页"></div>`,'reader-panel');
+ <div class="reader-pane">${pic('text'+p,'','课本第 '+p+' 页')}</div>`,'reader-panel');
  modal.scrollTop=0
 }
 function exportRecords(){
@@ -196,6 +199,22 @@ function exportRecords(){
   cells.push([new Date(item.at).toLocaleString('zh-CN'),pathLabels[route],Math.floor(item.i/7)+1,item.i%7+1,word(target).en,replyCards[target][0],'生活接话','','','','','','',({self:'自己回答',help:'看过示范',later:'下次再试'})[outcome]]);
  }
  for(const [id,o] of Object.entries(data().observations))cells.push([new Date(o.at).toLocaleString('zh-CN'),pathLabels[route],word(id).week+1,'',word(id).en,'','观察','','','',['自己说出','跟着提示说','下次再试'][o.value]]);
+ if(primary()&&state.studio){
+  const s=state.studio;
+  for(const [id,m] of Object.entries(s.mem)){
+   const t=StudioData.terms[id];if(!t)continue;
+   if(m.use)cells.push([new Date(m.use).toLocaleString('zh-CN'),pathLabels[route],2*t.u+2,'',t.en,t.pre+t.options[0]+t.post,'单元用法已完成']);
+   cells.push([m.spell?new Date(m.spell).toLocaleString('zh-CN'):'',pathLabels[route],2*t.u+2,'',t.en,m.recovered?'曾用提示，后独立完成':m.weak?'需要再练':'',m.spell?'独立拼对':'尚待独立拼写'])
+  }
+  for(const [key,r]of Object.entries(s.lines)){
+   const [b,i]=key.split('-').map(Number),book=StudioData.books[b];
+   cells.push([new Date(r.at).toLocaleString('zh-CN'),pathLabels[route],b+2,'',book.title,book.lines[i][2],r.mode==='record'?'回听后复原':'自报跟读后复原'])
+  }
+  for(const [key,at]of Object.entries(s.q)){
+   const [b,i]=key.split('-').map(Number),book=StudioData.books[b];
+   cells.push([new Date(at).toLocaleString('zh-CN'),pathLabels[route],b+2,'',book.title,book.quiz[i][0],'理解题已完成'])
+  }
+ }
  const csv=cells.map(row=>columns.map((_,col)=>row[col]).map(s=>'"'+String(s??'').replace(/^\s*(?=[=+\-@])/,"'").replaceAll('"','""')+'"').join(',')).join('\r\n');
  const link=document.createElement('a');
  link.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));link.download='小喵英语-'+pathLabels[route]+'-学习记录.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000)

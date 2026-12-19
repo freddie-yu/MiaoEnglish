@@ -73,7 +73,7 @@ function spellPage(){
   if(state.spellMode==='single'&&!currentRound())state.spellMode='word';
   if(!currentRound())startRound();
   const r=currentRound(),m=state.spellMode,n=dueTokens().length;
-  root.innerHTML=nav()+`<main class="wrap spell-page">
+  root.innerHTML=nav()+`<main class="wrap spell-page">${route==='primary'?Studio.entry(0,true):''}
   ${Term.portal('spell')}<header class="sp-head"><div><h1>拼写乐园</h1><button data-act="spellPicker" class="unit-btn">${course[state.spellUnit].zh}${icon('down',16)}</button></div>
     <div class="tab-control">${Object.entries(spellingNames).map(([mode,name])=>`<button data-act="spellMode" data-key="${mode}" aria-pressed="${m===mode||(m==='single'&&mode==='word')}">${name}${mode==='review'&&n?' · '+n:''}</button>`).join('')}</div>
   </header>

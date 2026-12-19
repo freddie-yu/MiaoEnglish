@@ -197,21 +197,18 @@ function gapTask(t,_,v){
  ${optionButtons(t,t.options.map(id=>[id,word(id).en,id===v.id]))}
  ${feedback(t,`${v.en}　${v.zh}`,v.sent[t.line])}`
 }
-function audioQuestion(t,info){
- const {quiz}=Classroom.lesson(info);
- const [question,right]=quiz;
- return `<h2>${question}</h2>${optionButtons(t,t.options.map(n=>[n,quiz[n],n===1]))}${feedback(t,`听到这些关键词了吗？ ${right}`,right)}`
+function audioQuestion(t,{d}){
+ const [question,right,wrong]=d.quiz;
+ return `<h2>${question}</h2>${optionButtons(t,t.options.map(n=>[n,d.quiz[n],n===1]))}${feedback(t,`听到这些关键词了吗？ ${right}`,right)}`
 }
 function trackTask(t,info){
  const {d,w,j}=info;
- const {original,pages,audio}=Classroom.lesson(info);
- if(t.original!==original){t.playhead=0;t.listened=0;t.wrong=null;t.help=false;t.done=false;t.original=original}
  const name=w.index===0?['At school','Study skills','Numbers','Days of the week','At school'][j]:
  d.clip>=65?'Words to use':d.clip===5+(w.unit-1)*6?'Big task':d.clip===6+(w.unit-1)*6?'Topic words':d.clip===7+(w.unit-1)*6?'听读活动':d.pp[0]===(10+(w.unit-1)*8)&&d.pp.length===2?'Talking time':d.pp.length===2?'阅读与故事':'语音练习';
- return `<section class="track-card">${pages.length?`<button class="page-thumb" data-act="t-pages" data-key="${pages.join(',')}"><img src="${Classroom.page(pages[0])}" alt="课本第 ${pages[0]} 页"><span>${icon('focus',16)}看大图</span></button>`:`<div class="listening-art">${pic(w.cover)}<b>${d.name}</b><small>${w.en}</small></div>`}<div class="track-side"><p class="overline">${J.title(w.index)} · ${original?name+' · 课本原声':'课程示范'} · 第 ${d.pp.join('、')} 页</p><h1>带着问题听一遍</h1>
- <audio id="album" aria-label="${original?'教材配套音频':'课程示范音频'}" controls controlslist="nodownload" preload="metadata" src="${audio}"></audio>
- <div class="album-buttons">${btn('back5',icon('undo',16)+'退 5 秒','outline-btn')}${btn('rate','慢速 0.8×','outline-btn')}${pages.length?btn('pages',icon('book',17)+'对照课本','outline-btn',pages.join(',')):''}</div>
- <div id="track-q">${audioQuestion(t,info)}</div></div></section>`
+ return `<section class="track-card"><button class="page-thumb" data-act="t-pages" data-key="${d.pp.join(',')}">${pic('text'+d.pp[0])}<span>${icon('focus',16)}看大图</span></button><div class="track-side"><p class="overline">${J.title(w.index)} · ${name} · 第 ${d.pp.join('、')} 页</p><h1>带着问题听一遍</h1>
+ <audio id="album" aria-label="教材配套音频" controls controlslist="nodownload" preload="metadata" src="${audioURL('tb'+t.clip)}"></audio>
+ <div class="album-buttons">${btn('back5',icon('undo',16)+'退 5 秒','outline-btn')}${btn('rate','慢速 0.8×','outline-btn')}${btn('pages',icon('book',17)+'对照课本','outline-btn',d.pp.join(','))}</div>
+ ${Studio.lessonLink(d)}<div id="track-q">${audioQuestion(t,info)}</div></div></section>`
 }
 function bindAlbum(t,info){
  const a=q('#album');a.playbackRate=t.rate|| (state.slow?.8:1);
@@ -428,7 +425,7 @@ function reward(){
  <p>${status}</p></div><section class="my-example" id="today-proof"></section>
  ${!drill?`<p class="practical">${({self:'生活任务 · 自己完成',help:'生活任务 · 和家人一起完成',later:'生活任务 · 留待实践'})[rec.real]}${rec.note?' · '+escapeText(rec.note):''}</p>`:''}
  ${J.mastered().length?btn('festival',icon('spark',19)+'看我的学期展','theater-ticket mini'):''}
- <div class="final-actions">${btn('leave','今天先到这里','primary full')}${btn('again','再练一次')}</div></section></div><canvas id="fire" aria-hidden="true"></canvas></main>`;
+ ${p&&!drill&&w.unit?Studio.exitLink(w,i):''}<div class="final-actions">${btn('leave','今天先到这里','primary full')}${btn('again','再练一次')}</div></section></div><canvas id="fire" aria-hidden="true"></canvas></main>`;
  const highlight=(v,read=true)=>{
    const idx=records.find(e=>e.id===v?.id)?.line??0;
    const sound=v?'say'+v.id+'s'+idx:demo;
