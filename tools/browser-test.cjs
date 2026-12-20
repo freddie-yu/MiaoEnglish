@@ -20,7 +20,7 @@ async function start(){
    const errors=[];
    for(const [width,height] of [[390,844],[1366,768]]){
     const p=await b.newPage({viewport:{width,height},reducedMotion:'reduce'});
-    p.setDefaultTimeout(20000);p.on('pageerror',e=>errors.push(e.message));
+    p.setDefaultTimeout(process.env.BASE_URL?45000:20000);p.on('pageerror',e=>errors.push(e.message));
     p.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url().slice(0,100)}`)});
     p.on('console',m=>{if(m.type()==='error'&&m.text().includes('Security Policy'))errors.push(m.text().slice(0,120))});
     const click=(act,k='')=>p.locator(`[data-act="${act}"]${k?`[data-key="${k}"]`:''}:visible`).first().click();
@@ -39,7 +39,7 @@ async function start(){
     await p.waitForFunction(()=>document.querySelector('.prepare-audio audio')?.src.includes('tb'));
     await click('t-pages');await p.waitForFunction(()=>document.querySelector('.reader-pane img')?.naturalWidth>0);
     await p.keyboard.press('Escape');
-    await click('st-map');await click('st-story','0');
+    await click('st-map','0');await click('st-day','0');
     assert(await p.locator('[data-act="st-say"]').isDisabled());
     await click('st-hear');await p.waitForFunction(()=>!document.querySelector('[data-act="st-say"]').disabled)
     await p.locator('.st-sentence .st-hit').first().click();await p.locator('#dialog-title').waitFor();

@@ -37,8 +37,46 @@ function lessonLink(d){
  return k>=0?btn('story',`逐句跟读 · ${count(k)}/${books[k].lines.length}`,k,'st-primary'):d.clip>=65?btn('map','本单元全部词条',d.clip-65):''
 }
 function exitLink(w,i){
- const a=w.unit-1,m=info(a)
- return btn('map',`Unit ${w.unit} · ${complete(a)?'查看通关纪念':'跟读 '+m.read+'/'+m.max+'　拼写 '+m.typed+'/'+m.total}`,a,'st-primary st-exit')
+ const a=w.unit-1
+ const d=(w.index%2?0:5)+i%7
+ if(d>9||i%7>=5)return btn('map','查看四上单元',a)
+ const next=nextStep(studioPlan(a,d))[0]
+ return next==='finished'?btn('map',`Unit ${w.unit} · ${complete(a)?'查看通关纪念':'查看单元足迹'}`,a,'st-primary st-exit'):btn('calendarDay',`Unit ${w.unit} · 第 ${d+1} 天　跟读和词表`,a*10+d,'st-primary st-exit')
+}
+let plan=null,selectedDay=null
+function nextStep(o){
+ let k=o.b
+ for(let j=o.start;j<o.end;j++)if(!db().lines[key(k,j)])return ['story',j]
+ if(o.quiz&&!linesDone(k))return ['story',null]
+ if(o.quiz&&quizCount(k)<5)return ['quiz',k]
+ if(o.ids.some(i=>!mem(i).use))return ['use']
+ if(o.ids.some(i=>!mem(i).spell))return ['spell']
+ return ['finished']
+}
+function followPlan(){
+ if(grant())return
+ const [step,val]=nextStep(plan)
+ if(step==='story')return startStory(plan.b,val??undefined)
+ if(step==='quiz')return beginQuiz(val)
+ if(step==='use')return beginQuiz(null,plan.ids)
+ if(step==='spell')return spellSet(plan.ids,true)
+ selectedDay=null;plan=null;open('map')
+}
+function calendar(){
+ const days=Array.from({length:10},(_,i)=>studioPlan(u,i))
+ const d=selectedDay??days.findIndex(o=>nextStep(o)[0]!=='finished')
+ const o=days[d<0?9:d],step=nextStep(o)[0]
+ return `<section class="st-plan"><div><b>第 ${o.d+1} 天 · ${books[o.b].zh}</b><p>第 ${o.start+1}–${o.end} 句${o.quiz?'，读完做 5 道理解题':''}　·　用法和拼写 ${o.ids.length} 项</p><small>${o.ids.map(i=>mem(i).spell?terms[i].en:terms[i].zh).join('　/　')}</small></div>
+ ${step==='finished'?btn('day',complete(u)?'领取纪念':'下一小步',-1,'st-tint'):btn('day',({story:'跟读今天的句子',quiz:'解开阅读题',use:'在新句中练习',spell:'独立拼写'})[step],o.d,'st-primary')}
+ <div class="st-blocks">${days.map(x=>btn('pick',(nextStep(x)[0]==='finished'?'✓ ':'')+(x.d+1),x.d,'st-mini '+(x.d===o.d?'picked':nextStep(x)[0]==='finished'?'complete':''))).join('')}</div></section>`
+}
+function progress(){
+ if(!plan||plan.u!==u||view==='map'||view==='wardrobe')return ''
+ const [step]=nextStep(plan)
+ const message=({story:'听原声，合书复原',quiz:'找出阅读线索',use:'把词放进新句子',spell:'独立拼出今天的词',finished:'今天的任务完成了'})[step]
+ const help=({story:'去跟读',quiz:'去阅读',use:'去练用法',spell:'去拼写',finished:'收好进度'})[step]
+ const jump=step==='finished'||view==='summary'||(view==='story'&&task.stage==='end'&&step!=='story')
+ return `<div class="st-progress">第 ${plan.d+1} 天　·　${message}${jump?btn('follow',help,'','st-mini'):''}</div>`
 }
 function map(){
  const s=info(u),done=complete(u),revisit=due(),profile=db()
@@ -47,14 +85,14 @@ function map(){
  <div class="st-steps">${[['跟读复原',s.read,s.max],['阅读理解',s.qa,10],['词句用法',s.use,s.total],['独立拼写',s.typed,s.total]].map(([k,n,l])=>`<span>${k}<b>${n} / ${l}</b>${bar(n,l)}</span>`).join('')}</div>
  <div class="st-row">${done?btn('wardrobe','去试穿',u,'st-primary'):btn('continue',s.read||s.typed||s.use?'继续这一关':'开始第一句',u,'st-primary')}${revisit.length?btn('due',`到期复习 · ${revisit.length}`,u):''}</div></article>
  <aside class="st-mascot"><div id="st-pet"></div><span>${btn('pet','和我击掌','','st-tag')} ${btn('wardrobe',`收藏 ${Object.keys(profile.earned).length} / 10`,'','st-tag')}</span></aside></div>
- <h2>听课文，接住每一句</h2><div class="st-pair">${[2*u,2*u+1].map(k=>{let t=books[k];return `<article class="st-book"><button class="st-thumb" data-act="t-pages" data-key="${t.page},${t.page+1}" aria-label="打开课本第 ${t.page} 页">${pic('text'+t.page)}<span>p. ${t.page}</span></button><div><small>${k%2?'02　阅读与故事':'01　情景对话'}</small><h3>${t.title}</h3><p>${t.zh}</p><div class="st-row">${btn('story',`跟读 ${count(k)}/${t.lines.length}`,k,'st-tint')}${btn('quiz',`理解 ${quizCount(k)}/5`,k)}</div></div></article>`}).join('')}</div>
- <div class="st-maphead"><div><h2>Words to use <small>${s.total} 项</small></h2><p>先在句中用，再关掉提示拼。每次 3 个，错过的词会再回来。</p></div>${pdf('87,88,89','核对词表')}</div>
- <div class="st-row">${btn('use','练用法 '+s.use+'/'+s.total,u,'st-tint')}${btn('spell','练拼写 '+s.typed+'/'+s.total,u,'st-primary')}${btn('weak','再练易错词',u)}</div>
+ ${calendar()}<h2>听课文，接住每一句</h2><div class="st-pair">${[2*u,2*u+1].map(k=>{let t=books[k];return `<article class="st-book"><button class="st-thumb" data-act="t-pages" data-key="${t.page},${t.page+1}" aria-label="打开课本第 ${t.page} 页">${pic('text'+t.page)}<span>p. ${t.page}</span></button><div><small>${k%2?'02　阅读与故事':'01　情景对话'}</small><h3>${t.title}</h3><p>${t.zh}</p><div class="st-row">${btn('story',`跟读 ${count(k)}/${t.lines.length}`,k,'st-tint')}${btn('quiz',`理解 ${quizCount(k)}/5`,k)}</div></div></article>`}).join('')}</div>
+ <div id="st-words" class="st-maphead"><div><h2>Words to use <small>${s.total} 项</small></h2><p>先在句中用，再关掉提示拼。每次 3 个，错过的词会再回来。</p></div>${pdf('87,88,89','核对词表')}</div>
+ <div class="st-row">${btn('use','练用法 '+s.use+'/'+s.total,u,'st-tint')}${btn('spell','练拼写 '+s.typed+'/'+s.total,u,'st-primary')}${btn('weak','再练易错词',u)}<button class="st-btn" data-act="spell">自由拼写</button>${btn('map','切换单元',u)}</div>
  <div class="st-list">${units[u].map(id=>{let t=terms[id],m=mem(id);return `<article>${btn('card',`<b>${t.en}</b><small>${t.zh}</small>`,id,'st-word')}<span>${btn('singleUse',m.use?'✓ 用过':'用法',id,'st-mini')}${btn('single',m.weak?'再练':m.spell?'✓ 拼对':m.assisted?'去独拼':'拼写',id,'st-mini '+(m.spell&&!m.weak?'st-ok':''))}</span></article>`}).join('')}</div>
  <p class="st-help">跟读、理解、用法和独立拼写全部完成，即可收藏本单元配饰。慢慢来，离开时会记住已完成的小步。</p>
  <details class="st-archive"><summary>全册资料 · 74 段原声和 86 张课本页</summary><div class="st-row"><select id="st-archive" aria-label="选择录音">${Object.keys(StudioTracks).map(k=>`<option value="${k}">${StudioTracks[k]}</option>`).join('')}</select><audio id="st-audio" src="${audioURL('tb1')}" preload="none" controls></audio></div><div class="st-row">${Array.from({length:86},(_,j)=>pdf(j+4,'p. '+(j+4))).join('')}</div></details>`
 }
-function startMap(n){if(grant())return;u=Math.max(0,Math.min(9,Number(n)||0));db().unit=u;persist();open('map')}
+function startMap(n){if(grant())return;plan=null;selectedDay=null;u=Math.max(0,Math.min(9,Number(n)||0));db().unit=u;persist();open('map')}
 function open(which){view=which;go('studio')}
 function render(){
  document.title='小喵英语 · 四上单元练习'
@@ -63,7 +101,7 @@ function render(){
 }
 function paint(){
  stopAll();scene?.dispose();scene=null;
- q('#st-body').innerHTML=({map,story,quiz:quizPanel,spell:spellPanel,summary,wardrobe})[view]()
+ q('#st-body').innerHTML=progress()+({map,story,quiz:quizPanel,spell:spellPanel,summary,wardrobe})[view]()
  if(q('#st-pet'))scene=World.make(q('#st-pet'),{unit:0,studio:true,choices:[],quiet:state.quiet||reduced.matches,wear:db().wear,select:()=>scene?.cheer()})
  if(view==='story'){let el=q('.st-cue.active');if(el)el.parentNode.scrollLeft=el.offsetLeft-el.parentNode.offsetLeft-110}
  if(view==='spell')drawLetters()
@@ -87,8 +125,33 @@ function card(id,node){
 
 // A cancelled source never earns credit. Keep one decoded MP3 in memory.
 let source,cache,track,recording,token=0;
+let direct;
+function cancelDirect(){
+ if(!direct)return
+ clearInterval(direct.timer);direct.el.onloadedmetadata=null;direct.el.onerror=null
+ direct.el.pause();direct=null
+}
+// A locally opened, unpacked directory may not permit fetch(file:). Use the media element instead.
+function playLocal(n,l,slow,credit,ticket){
+ const el=new Audio(),ref={el}
+ direct=ref
+ const fail=()=>{if(direct===ref){cancelDirect();if(credit){task.busy=false;updateVoice()}note('请确认本机配套资源完整。')}}
+ el.onerror=fail
+ el.onloadedmetadata=()=>{
+  if(ticket!==token)return
+  el.currentTime=l[0];el.playbackRate=slow?.8:1
+  ref.timer=setInterval(()=>{
+   if(direct!==ref||ticket!==token)return
+   if(el.currentTime>=l[1]||el.ended){
+    cancelDirect()
+    if(credit&&!document.hidden){task.heard=true;task.busy=false;updateVoice()}
+   }
+  },20)
+ }
+ el.src=audioURL('tb'+n);el.play().catch(fail)
+}
 function stop(){
- ++token
+ ++token;cancelDirect()
  if(source){source.onended=null;try{source.stop()}catch{}source.disconnect();source=null}
  if(recording){const r=recording;recording=null;clearTimeout(r.timer);r.rec.onstop=null;if(r.rec.state!=='inactive')r.rec.stop();r.stream.getTracks().forEach(t=>t.stop())}
  q('#st-body audio')?.pause()
@@ -106,6 +169,7 @@ async function playCue(num,i,slow=false,credit=false,replay=false){
  try{
  const t=books[num],l=t.lines[i]
  if(credit){task.busy=true;updateVoice()}
+ if(!replay&&((location.protocol==='file:'&&typeof embedded==='undefined')||!window.AudioContext))return playLocal(t.n,l,slow,credit,ticket)
  const context=await ctx()
  if(!replay&&track!==t.n){
   const n=t.n;track=n
@@ -184,9 +248,9 @@ function voiceControls(){
  const t=task,blocked=t.busy||t.recording
  const row=`<div class="st-row center">${btn('hear',icon('speaker',20)+(t.busy?'播放或加载中…':t.heard?'再听一次':'听这一句'),'','st-primary',blocked)}${btn('slow','慢速 0.8×','','',blocked)}</div>`
  if(t.stage==='order')return orderPanel()
- if(t.stage==='end')return `<div class="st-well"><b>${Object.keys(db().lines).length===3?'获得星星领结，去小喵衣橱试穿吧！':group%3===0?'三句连起来了！':'完整复原了这一句！'}</b><p>${linesDone(b)?'整篇已经读完，去揭开故事里的线索。':`已经完成 ${count(b)} / ${books[b].lines.length} 句，随时可以停下来。`}</p><div class="st-row center">${btn('map','歇一歇',u)}${Object.keys(db().lines).length===3?btn('wardrobe','试穿领结'):''}${group%3===0&&!linesDone(b)?btn('use','换一组词句',u):''}${btn('nextCue',linesDone(b)?'去做理解题':'接下一句','','st-primary')}</div></div>`
+ if(t.stage==='end')return `<div class="st-well"><b>${Object.keys(db().lines).length===3?'获得星星领结，去小喵衣橱试穿吧！':group%3===0?'三句连起来了！':'完整复原了这一句！'}</b><p>${linesDone(b)?'整篇已经读完，去揭开故事里的线索。':`已经完成 ${count(b)} / ${books[b].lines.length} 句，随时可以停下来。`}</p><div class="st-row center">${btn('map','歇一歇',u)}${Object.keys(db().lines).length===3?btn('wardrobe','试穿领结'):''}${group%3===0&&!linesDone(b)?btn('use','换一组词句',u):''}${btn('nextCue',plan&&nextStep(plan)[0]!=='story'?'今天的下一步':linesDone(b)?'去做理解题':'接下一句','','st-primary')}</div></div>`
  if(t.recording)return `<p class="st-glow">正在本机录音 · 读完就停</p>${btn('endRec','结束并回听','','st-primary')}`
- const canMic=navigator.mediaDevices?.getUserMedia&&window.MediaRecorder&&!t.noMic
+ const canMic=window.AudioContext&&navigator.mediaDevices?.getUserMedia&&window.MediaRecorder&&!t.noMic
  if(t.stage==='say')return `<p>${t.voice?'听听自己的声音，和原声比一比。':'照着上面的句子，大声读一遍。'}</p><div class="st-row center">${t.voice?btn('replay','听我的录音','','',blocked)+btn('record','重新录','','',blocked):''}${btn('confirm',t.voice?'已对照，合书试试':'我读完了，合书试试','','st-primary',t.busy||t.voice&&!t.replayed)}</div>${row}`
  return `${row}<p>${t.heard?'轮到你读了。选一种方式，再合书还原。':'先把原声听完。带下划线的词可以点开。'}</p>
  <div class="st-row center">${btn('say','自己读 / 同伴读','','st-tint',!t.heard||t.busy)}${canMic?btn('record','录音跟读','','',!t.heard||t.busy):''}</div>
@@ -318,7 +382,7 @@ function drawLetters(){
  q('#st-msg').textContent=r.msg||' '
  qa('.st-key').forEach(el=>el.classList.toggle('lit',el.dataset.key===r.hint))
  if(r.finished){
- q('#st-tools').innerHTML=`<div class="st-win"><b>${t.en}</b>　${ipaOf(t.clean)}<p>${t.pre}<mark>${t.options[0]}</mark>${t.post}</p>${btn('card','复习词卡',r.id)} ${btn('nextSpell',r.queue.length?'下一词':'看看成果','','st-primary')}</div>`
+ q('#st-tools').innerHTML=`<div class="st-win">${r.help?'':'<span class="st-spark">✦</span> '}<b>${t.en}</b>　${ipaOf(t.clean)}<p>${t.pre}<mark>${t.options[0]}</mark>${t.post}</p>${btn('card','复习词卡',r.id)} ${btn('nextSpell',r.queue.length?'下一词':'看看成果','','st-primary')}</div>`
  q('.st-keys').hidden=true
  }
 }
@@ -364,12 +428,12 @@ function summary(){
  ${r.reading?'':`<div class="st-row center">${r.list.map(i=>btn('card',terms[i].en,i,'st-tint')).join('')}</div>`}
  ${r.recovered?.length?`<p>从要提示到独立写出　${r.recovered.map(i=>terms[i].en).join(' · ')}</p>`:''}
  <p>Unit ${u+1}　跟读 ${s.read}/${s.max}　理解 ${s.qa}/10　用法 ${s.use}/${s.total}　拼写 ${s.typed}/${s.total}</p>
- <div class="st-row center">${btn('map','休息一下',u)}${pass?btn('wardrobe','查看我的收藏',u,'st-primary'):r.usage?btn('afterUse','把这组词拼出来',u,'st-primary'):r.reading?btn('use','换个情境试试',u,'st-primary'):btn('continue','下一小组',u,'st-primary')}</div></section>`
+ <div class="st-row center">${btn('map','休息一下',u)}${plan?btn('follow',nextStep(plan)[0]==='finished'?'收好进度':'今天的下一步','','st-primary'):pass?btn('wardrobe','查看我的收藏',u,'st-primary'):r.usage?btn('afterUse','把这组词拼出来',u,'st-primary'):r.reading?btn('use','换个情境试试',u,'st-primary'):btn('continue','下一小组',u,'st-primary')}</div></section>`
 }
 function grant(){
  const changed=units.findIndex((_,n)=>complete(n)&&!db().earned[n])
  if(changed<0)return false
- earned=changed;u=earned;db().earned[u]=Date.now();db().wear[cats[u]]=u+1;persist()
+ plan=null;earned=changed;u=earned;db().earned[u]=Date.now();db().wear[cats[u]]=u+1;persist()
  open('wardrobe');chime('finish');scene?.cheer();return true
 }
 function wardrobe(){
@@ -382,28 +446,23 @@ function wardrobe(){
  }).join('')}</div></section>
  <section class="st-report"><h2>我的小口袋</h2><p>把想再读的词卡放进来，下次再试一次。</p><div class="st-row">${saved.map(id=>btn('card',terms[id].en,id,'st-tint')).join('')}${saved.some(id=>terms[id].clean)?btn('pocket','拼口袋里的词','','st-primary'):''}</div></section>`
 }
-function resume(){
- const a=2*u, s=info(u)
- if(s.use>s.typed&&units[u].some(i=>mem(i).use&&!mem(i).spell))return spellSet(units[u].filter(i=>mem(i).use&&!mem(i).spell),true)
- for(let k of [a,a+1]){
-  if(linesDone(k)&&quizCount(k)<5)return beginQuiz(k)
-  let quota=Math.min(s.total,Math.floor(s.read/s.max*s.total))
-  if(s.use<quota)return beginQuiz(null,units[u])
-  if(!linesDone(k))return startStory(k)
- }
- if(s.use<s.total)return beginQuiz(null,units[u])
- if(s.typed<s.total)return spellSet(units[u],true)
- open('wardrobe')
-}
-
 function action(a,k,node){
- if(page!=='studio'&&!modal.open){returnDaily=page==='daily';earned=null}
+ if(page!=='studio'&&!modal.open){plan=null;returnDaily=page==='daily';earned=null}
  if(page==='daily')q('#album')?.pause()
  if(page==='studio'&&['map','wardrobe','continue'].includes(a)&&grant())return
  const i=Number(k)
  switch(a){
  case 'map':earned=null;startMap(i);break
- case 'continue':resume();break
+ case 'words':earned=null;startMap(db().unit??(weekUnit()-1));q('#st-words')?.scrollIntoView({block:'start'});break
+ case 'continue':{
+  const day=Array.from({length:10},(_,d)=>studioPlan(u,d)).find(o=>nextStep(o)[0]!=='finished')
+  if(day){plan=day;followPlan()}else open('wardrobe')
+  break
+ }
+ case 'pick':selectedDay=i;paint();break
+ case 'calendarDay':u=Math.floor(i/10);plan=studioPlan(u,i%10);followPlan();break
+ case 'day':if(i<0){action('continue');break}plan=studioPlan(u,i);followPlan();break
+ case 'follow':followPlan();break
  case 'story':startStory(i);break
  case 'cue':startStory(b,i);break
  case 'againCue':startStory(b,index);break
@@ -417,6 +476,7 @@ function action(a,k,node){
  case 'confirm':if(task.stage==='say')order();break
  case 'chunk':chunk(i);break
  case 'nextCue':
+  if(plan&&nextStep(plan)[0]!=='story')return followPlan()
   if(linesDone(b))return beginQuiz(b)
   index=books[b].lines.findIndex((_,j)=>j>index&&!db().lines[key(b,j)])
   if(index<0)index=books[b].lines.findIndex((_,j)=>!db().lines[key(b,j)])
@@ -439,7 +499,7 @@ function action(a,k,node){
  case 'key':case 'erase':case 'hint':letter(a==='key'?k:a);break
  case 'nextSpell':if(!grant())nextSpell();break
  case 'pet':scene?.cheer();chime('good');break
- case 'wardrobe':earned=null;open('wardrobe');break
+ case 'wardrobe':plan=null;earned=null;open('wardrobe');break
  case 'reset':db().wear={};persist();paint();break
  case 'locked':if(i<10)startMap(i);else note('读完任意三句就能戴上它。');break
  case 'wear':{

@@ -140,7 +140,7 @@ function lessonPicker(){
 }
 function nav(){
   return `<header class="top"><div class="wrap top-inner"><button class="brand" data-act="home">${pic('face')}<span>小喵英语</span></button>
-    <nav aria-label="主要页面">${[['home','学习首页'],['spell','拼写乐园'],['book','单词本'],['chart','成长记录']].map(([id,txt])=>`<button data-act="${id==='book'?'t-shelf':id}" data-idx="-1" ${(page===id||(page==='shelf'&&id==='book')||(['calendar','islands'].includes(page)&&id==='home')||(page==='adults'&&id==='chart'))?'aria-current="page"':''}>${icon(id,21)}${txt}</button>`).join('')}</nav>
+    <nav aria-label="主要页面">${[['home','学习首页'],['spell','拼写乐园'],['book','单词本'],['chart','成长记录']].map(([id,txt])=>`<button data-act="${id==='book'?'t-shelf':id==='spell'&&route==='primary'?'st-words':id}" data-idx="-1" ${(page===id||(page==='shelf'&&id==='book')||(['calendar','islands'].includes(page)&&id==='home')||(page==='adults'&&id==='chart'))?'aria-current="page"':''}>${icon(id,21)}${txt}</button>`).join('')}</nav>
     <div class="tools"><button class="round" aria-label="奖励音效" data-act="sound" aria-pressed="${state.sound}" title="${state.sound?'关闭':'开启'}奖励音效">${icon(state.sound?'speaker':'mute',23)}</button>${moreSettings}<span class="line"></span><button class="avatar" aria-label="个人资料" title="${escapeText(state.name)}" data-act="profile">${pic(state.avatar)}</button></div></div></header>${routeBar()}`
 }
 function wordCards(keys){

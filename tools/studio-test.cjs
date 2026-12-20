@@ -2,8 +2,8 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const text=n=>fs.readFileSync('source/scripts/'+n+'.js','utf8')
 const context={state:{},document:{addEventListener(){}},window:{}}
-const model=vm.runInNewContext(['course','paths','resources','phonics','term-sounds','studio-sounds','studio-data','studio-print','studio'].map(text).join('\n')+`
-;({Studio,StudioData,PrintPassages,partsFor,tonesUS})`,context)
+const model=vm.runInNewContext(['course','paths','resources','phonics','term-sounds','studio-sounds','studio-data','studio-print','studio-plan','studio'].map(text).join('\n')+`
+;({Studio,StudioData,PrintPassages,partsFor,tonesUS,studioPlan})`,context)
 const {Studio,StudioData:{terms,books,units,labels},PrintPassages,partsFor,tonesUS}=model
 assert.equal(books.length,20)
 assert.equal(PrintPassages.length,20)
@@ -16,6 +16,13 @@ for(let i of Object.values(labels))assert(terms[i])
 for(let t of terms)assert(media.has('audio/vocab'+t.id+'.mp3'))
 const unique=new Set()
 for(let [n,list] of units.entries()){
+ const scheduled=Array.from({length:10},(_,d)=>model.studioPlan(n,d))
+ assert.deepEqual(scheduled.flatMap(x=>Array.from(x.ids)),Array.from(list))
+ for(let b of [2*n,2*n+1]){
+  const days=scheduled.filter(x=>x.b===b)
+  assert.deepEqual(days.flatMap(x=>Array.from({length:x.end-x.start},(_,i)=>i+x.start)),Array.from(books[b].lines.keys()))
+  assert.equal(days.filter(x=>x.quiz).length,1)
+ }
  for(let i of list){
   let t=terms[i]
   assert.equal(t.u,n);assert(t.zh&&t.why&&t.pos)
