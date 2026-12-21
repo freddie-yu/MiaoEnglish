@@ -9,20 +9,42 @@ const db=()=>state.studio??={lines:{},q:{},mem:{},wear:{},saved:{},earned:{}};
 const re=new RegExp('\\b('+Object.keys(labels).sort((a,b)=>b.length-a.length).join('|')+')\\b','gi');
 const btn=(a,s,k='',c='',off=false)=>`<button type="button" class="st-btn ${c}" data-act="st-${a}" data-key="${k}" ${off?'disabled':''}>${s}</button>`;
 const listen=(id,txt='听发音')=>`<button class="st-btn st-sound" data-act="play" data-key="vocab${id}">${icon('speaker',18)}${txt}</button>`;
-const useSound=(id,label='听例句')=>`<button class="st-btn st-sound" data-act="play" data-key="shoreUse${id}">${icon('speaker',18)}${label}</button>`;
+const useSound=(id,label='听例句',island=false)=>`<button class="st-btn st-sound" data-act="play" data-key="${island?'shoreLine':'shoreUse'}${id}">${icon('speaker',18)}${label}</button>`;
 const pdf=(p,s='看课本')=>`<button class="st-btn" data-act="t-pages" data-key="${p}">${icon('book',18)}${s}</button>`;
 const bar=(n,total)=>`<span class="st-bar"><i style="width:${100*n/total}%"></i></span>`;
 const key=(b,i)=>b+'-'+i;
 const mem=id=>db().mem[id]??{};
-const due=()=>[...new Set([...all.filter(i=>mem(i).due<=Date.now()).sort((a,b)=>mem(a).due-mem(b).due),...typeof Shore!=='undefined'?Shore.forSpelling():[]])];
+// Spelling and using a word in a sentence are distinct retrieval tasks. Old
+// profiles have only a spelling deadline, so derive their first usage review.
+const reviewIntervals=[1,3,7,14,30]
+const knowsUse=i=>!!mem(i).use&&!mem(i).usageMiss
+const knowsSpelling=i=>!!mem(i).spell&&!mem(i).assistedAfter
+const useAt=i=>mem(i).useDue??(mem(i).usageMiss?mem(i).due||0:mem(i).use?mem(i).use+day:Infinity)
+const usageDue=()=>all.filter(i=>useAt(i)<=Date.now()).sort((a,b)=>Number(!!mem(b).usageMiss)-Number(!!mem(a).usageMiss)||useAt(a)-useAt(b))
+const spellingDue=()=>[...new Set([...all.filter(i=>mem(i).due<=Date.now()).sort((a,b)=>mem(a).due-mem(b).due),...typeof Shore!=='undefined'?Shore.forSpelling():[]])]
+const due=()=>[...new Set([...usageDue(),...spellingDue()])]
+function review(ids,weak=false){
+ if(!ids.length){note('暂时没有需要重练的词。');return}
+ const usage=ids.filter(i=>weak?mem(i).usageMiss:useAt(i)<=Date.now())
+ const spelling=weak?null:new Set(spellingDue())
+ const spell=ids.filter(i=>weak?!mem(i).usageMiss||mem(i).assistedAfter:spelling.has(i))
+ // Correct a known difficulty before an ordinary timed review.
+ const useFirst=usage.length&&(weak||usage.some(i=>mem(i).usageMiss)||!spell.some(i=>mem(i).assistedAfter))
+ const first=useFirst?usage:spell
+ if(!first.length)return
+ u=terms[first[0]].u;plan=null
+ const group=first.filter(i=>terms[i].u===u)
+ if(useFirst)beginQuiz(null,group)
+ else spellSet(group)
+}
 const count=b=>books[b].lines.filter((_,i)=>db().lines[key(b,i)]).length;
 const quizCount=b=>books[b].quiz.filter((_,i)=>db().q[key(b,i)]).length;
 const linesDone=b=>count(b)===books[b].lines.length;
-const complete=u=>[2*u,2*u+1].every(k=>linesDone(k)&&quizCount(k)===5)&&units[u].every(i=>mem(i).spell&&mem(i).use);
+const complete=u=>!!db().earned[u]||[2*u,2*u+1].every(k=>linesDone(k)&&quizCount(k)===5)&&units[u].every(i=>knowsSpelling(i)&&knowsUse(i));
 const weekUnit=()=>Math.max(1,Journey.dateInfo(Journey.current()).w.unit||1);
 const voice=s=>s.replace(re,m=>`<button data-act="st-card" data-key="${labels[m.toLowerCase()]}" class="st-hit">${m}</button>`);
 let u=0,b=0,index=0,view='map',task,round,quiz,earned,group=0,returnDaily=false;
-function info(u){let list=units[u],a=2*u;return {read:count(a)+count(a+1),max:books[a].lines.length+books[a+1].lines.length,qa:quizCount(a)+quizCount(a+1),use:list.filter(id=>mem(id).use).length,typed:list.filter(id=>mem(id).spell).length,total:list.length}}
+function info(u){let list=units[u],a=2*u;return {read:count(a)+count(a+1),max:books[a].lines.length+books[a+1].lines.length,qa:quizCount(a)+quizCount(a+1),use:list.filter(id=>knowsUse(id)||db().earned[u]&&mem(id).use).length,typed:list.filter(id=>knowsSpelling(id)||db().earned[u]&&mem(id).spell).length,total:list.length}}
 function entry(number,spell=false){
  let n=number?number-1:db().unit??(weekUnit()-1),s=info(n);
  return `<section class="st-entry"><div>${pic(spell?'prize':'listen')}<span><strong>${spell?'四上 · Words to use':'四上 · 原声跟读'}</strong><small>Unit ${n+1}　${spell?'独立拼对 '+s.typed+' / '+s.total:'跟读 '+s.read+' / '+s.max+' 句 · 理解 '+s.qa+' / 10'}</small></span></div><div>${due().length?btn('due',`复习 ${due().length} 词`,n):''}${btn(spell?'spellEntry':'map',spell?'练本单元':'进入单元',n,'st-primary')}${spell?btn('map','换单元',n):btn('spellEntry','词表拼写',n)}</div></section>`
@@ -34,7 +56,7 @@ function evidence(){
  const hasAny=done||typed.length||Object.keys(cache.q).length||saved.length
  if(!hasAny&&!pending())return ''
  const badges=Object.keys(cache.earned).length
- const group=independent.length?independent:rescued.length?rescued:typed
+ const group=independent.length?independent:rescued.length?rescued:typed.filter(knowsSpelling)
  const latest=group.slice().sort((a,b)=>mem(b).spell-mem(a).spell).slice(0,5)
  return `<section class="st-report st-evidence"><div class="line-title"><h2>${icon('headphones',23)}四上 · 我的足迹</h2>${btn('wardrobe','小喵衣橱',u,'st-tint')}</div>
  ${done||typed.length?`<p>听读复原 <strong>${done}</strong> 句　·　独立拼对 <strong>${typed.length}</strong> 项${badges?'　·　解锁 '+badges+' 件配饰':''}</p>`:''}
@@ -44,8 +66,8 @@ function evidence(){
  </section>`
 }
 function report(no){
- const recovered=all.filter(id=>mem(id).recovered),retained=all.filter(id=>mem(id).retained),weak=all.filter(id=>mem(id).weak)
- return `<section class="st-report"><h2>四上 · 单元掌握记录</h2><p>跟读复原 ${Object.keys(db().lines).length} 句，其中录音回听 ${Object.values(db().lines).filter(l=>l.mode==='record').length} 句。其余由孩子或同伴确认开口。理解题 ${Object.keys(db().q).length} / 100。</p><p>独立拼对 ${all.filter(id=>mem(id).spell).length} / ${all.length} · 从提示到独立 ${recovered.length} · 一周后仍能拼对 ${retained.length}</p>
+ const recovered=all.filter(id=>mem(id).recovered),retained=all.filter(id=>mem(id).retained),transfer=all.filter(id=>mem(id).useRetained),weak=all.filter(id=>mem(id).weak)
+ return `<section class="st-report"><h2>四上 · 单元掌握记录</h2><p>跟读复原 ${Object.keys(db().lines).length} 句，其中录音回听 ${Object.values(db().lines).filter(l=>l.mode==='record').length} 句。其余由孩子或同伴确认开口。理解题 ${Object.keys(db().q).length} / 100。</p><p>独立拼对 ${all.filter(id=>mem(id).spell).length} / ${all.length} · 从提示到独立 ${recovered.length} · 一周后仍能拼对 ${retained.length}${transfer.length?` · 隔周换句也会用 ${transfer.length}`:''}</p>
  ${weak.length?`<p>下次一起试　${weak.slice(0,12).map(id=>btn('card',terms[id].en,id,'st-mini')).join(' ')}</p>`:''}<details><summary>查看 10 个单元</summary>${units.map((ids,n)=>{const s=info(n);return `<p>${btn('map','Unit '+(n+1),n,'st-mini')} 跟读 ${s.read}/${s.max}　理解 ${s.qa}/10　用法 ${s.use}/${s.total}　拼写 ${s.typed}/${s.total}　${complete(n)?'已通关':''}</p>`}).join('')}<small>独立拼对指在一轮中无提示、无错字完成。跟读记录包含听完、开口确认和句子还原，未进行发音评分。周课表记录到课学习，单元通关另按以上四项核验。</small></details>${entry(no)}</section>`
 }
 function lessonLink(d){
@@ -78,7 +100,10 @@ function apply(f){
  if(!f)return
  u=f.u;b=f.b;index=f.index;view=f.view;plan=f.plan;group=f.group;selectedDay=f.selectedDay
  task=f.task;round=f.round;quiz=f.quiz
- if(quiz&&!quiz.reading&&!quiz.done){const t=terms[quiz.id];quiz.question=t.pre+'___'+t.post;quiz.options=t.options.slice();quiz.why=t.why}
+ if(quiz&&!quiz.reading&&!quiz.done){
+   const [question,a,b,c,why]=ShoreBook.problem(quiz.id,!quiz.island)
+   Object.assign(quiz,{question,options:[a,b,c],why})
+ }
  if(task?.stage==='say')task.at=performance.now()
 }
 function openSaved(f){
@@ -202,8 +227,8 @@ function nextStep(o){
  for(let j=o.start;j<o.end;j++)if(!db().lines[key(k,j)])return ['story',j]
  if(o.quiz&&!linesDone(k))return ['story',null]
  if(o.quiz&&quizCount(k)<5)return ['quiz',k]
- if(o.ids.some(i=>!mem(i).use))return ['use']
- if(o.ids.some(i=>!mem(i).spell))return ['spell']
+ if(!db().earned[o.u]&&o.ids.some(i=>!knowsUse(i)))return ['use']
+ if(!db().earned[o.u]&&o.ids.some(i=>!knowsSpelling(i)))return ['spell']
  return ['finished']
 }
 function followPlan(){
@@ -258,7 +283,7 @@ function map(){
  const drill=`<div id="st-words" class="st-maphead"><div><h2>Words to use <small>${s.total} 项</small></h2><p>先在句中用，再自己拼。每组最多 3 个新词，还会遇到旧词。</p></div>${pdf('87,88,89','核对词表')}</div>
  ${onWordPage?resumeLink(u,'spell'):''}
  <div class="st-row st-practice-links">${btn('use','练用法 '+s.use+'/'+s.total,u,'st-tint')}${btn('spell','练拼写 '+s.typed+'/'+s.total,u,'st-primary')}${btn('weak','再练易错词',u)}<button class="st-btn" data-act="spell">自由拼写</button></div>
- <div class="st-list">${units[u].map(id=>{let t=terms[id],m=mem(id);return `<article>${btn('card',`<b>${t.en}</b><small>${t.zh}</small>`,id,'st-word')}<span>${btn('singleUse',m.use?'✓ 用过':'用法',id,'st-mini')}${btn('single',m.weak?'再练':m.spell?'✓ 拼对':m.assisted?'去独拼':'拼写',id,'st-mini '+(m.spell&&!m.weak?'st-ok':''))}</span></article>`}).join('')}</div>
+ <div class="st-list">${units[u].map(id=>{let t=terms[id],m=mem(id);return `<article>${btn('card',`<b>${t.en}</b><small>${t.zh}</small>`,id,'st-word')}<span>${btn('singleUse',m.usageMiss?'再用一次':m.use?'✓ 用过':'用法',id,'st-mini')}${btn('single',m.assistedAfter?'再拼一次':m.spell?'✓ 拼对':m.assisted?'去独拼':'拼写',id,'st-mini '+(knowsSpelling(id)?'st-ok':''))}</span></article>`}).join('')}</div>
  `
  return entrance+(onWordPage?drill+'<div class="st-offer">'+btn('map','去本单元逐句跟读',u,'st-tint')+'</div>':learn+drill)+`
  <button class="st-isle" data-act="sh-open" data-key="${u}">${icon('isle',35)}<span><b>去趣味小岛 · ${Shore.unitName(u)}</b><small>在新场景里试试 Unit ${u+1} 的词</small></span>${icon('next',24)}</button>
@@ -565,16 +590,26 @@ function beginQuiz(k,ids){
  if(reading){b=k;u=b>>1;if(!linesDone(k)){note('先读完这篇的每一句，就能解锁理解题。');return}}
  if(begin(reading?'text.'+b:'use.'+u+'.'+ids.join('-')))return
  let items=ids||books[b].quiz.map((_,i)=>i)
- const todo=items.filter(i=>reading?!db().q[key(b,i)]:!mem(i).use)
- const list=(todo.length?todo:items).slice(0,reading?5:3)
+ const todo=items.filter(i=>reading?!db().q[key(b,i)]:!knowsUse(i))
+ const practice=reading?items:items.slice().sort((x,y)=>(mem(x).use||0)-(mem(y).use||0))
+ const list=(todo.length?todo:practice).slice(0,reading?5:3)
+ if(!reading&&(ids===units[u]||ids===plan?.ids)){
+   const older=usageDue().find(i=>!list.includes(i))
+   if(older!==undefined){
+     if(list.length===3)list.pop()
+     list.splice(1,0,older)
+   }
+ }
  quiz={reading,list,queue:[...list],ok:[],retry:[]}
  nextQ()
 }
 function nextQ(){
  if(!quiz.queue.length){round={list:quiz.list,reading:quiz.reading,usage:!quiz.reading};open('summary');return}
- const id=quiz.queue.shift(),t=terms[id]
- let [question,...rest]=quiz.reading?books[b].quiz[id]:[t.pre+'___'+t.post,...t.options,t.why]
- Object.assign(quiz,{id,question,why:rest[3],options:rest.slice(0,3),choices:shuffled([0,1,2]),done:false,wrong:null,help:0})
+ const id=quiz.queue.shift(),m=mem(id)
+ // The next draw uses the other context, including after a guided correction.
+ const island=!quiz.reading&&!!(m.use||m.usageMiss)&&!m.lastIsland
+ const [question,...rest]=quiz.reading?books[b].quiz[id]:ShoreBook.problem(id,!island)
+ Object.assign(quiz,{id,island,question,why:rest[3],options:rest.slice(0,3),choices:shuffled([0,1,2]),done:false,wrong:null,help:0})
  open('quiz')
 }
 function evidenceLines(id){
@@ -588,24 +623,25 @@ function evidenceLines(id){
 function guidance(){
  const {reading,id,help,why}=quiz;
  if(!help)return `<div class="st-help-control">${btn('clue',icon('bulb',17)+(reading?'找一条线索':'给我提示'),'','st-tint')}</div>`;
- const first=reading?ReadingClues[b][id][1]:ShoreBook.first(id,true);
+ const first=reading?ReadingClues[b][id][1]:ShoreBook.first(id,!quiz.island);
  const more=reading?(help>1?evidenceLines(id):''):(help>1?'<p>'+why+'</p>':'');
  return `<div class="st-coach" tabindex="-1"><div role="status">${quiz.wrong!=null?'<strong>再想想　</strong>':''}${first}${more}</div>${help>1?'':btn('clue',reading?(id===4?'看课本原句':'回听关键句'):'再给一点线索','','st-tint')}<small>先试着改对，稍后再自己做一次。</small></div>`
 }
 // Include the visible letter case when a screen reader would otherwise pronounce two choices alike.
 function quizPanel(){
  const {reading,question,list,choices,options,ok,id,why,wrong,done,help}=quiz,t=terms[id]
- return `<section class="st-stage st-quiz"><small>${reading?books[b].title+(id===4?'　·　依据新版课本':'　·　依据录音版'):'Words to use　·　换个场景'}　${ok.length} / ${list.length}</small>${bar(ok.length,list.length)}
+ return `<section class="st-stage st-quiz"><small>${reading?books[b].title+(id===4?'　·　依据新版课本':'　·　依据录音版'):(t.u!==u?'穿插复习　·　Unit '+(t.u+1):'Words to use　·　换个场景')}　${ok.length} / ${list.length}</small>${bar(ok.length,list.length)}
  <h2>${reading?question.replace(/[？?]$/u,'')+'？':done?question.replace('___',`<mark>${options[0]}</mark>`):question}</h2>
  <div class="st-answers">${choices.map((i,n)=>btn('choice',`<small>${'ABC'[n]}</small> ${options[i]}${!reading&&ShoreBook.caseLabel(id,options[i])?'<span class="sr-only">'+ShoreBook.caseLabel(id,options[i])+'</span>':''}`,i,'st-choice '+(done&&i===0?'right':wrong===i?'miss':''),done)).join('')}</div>
- ${done?`<div class="st-explain" role="status"><b>${help?'这次对了！稍后再自己试一次。':wrong===null?'这次你找到了！':'再见一次，这道题放到本组后面。'}</b><p>${why}</p>${reading?`<details><summary>哪句话告诉我的？</summary>${evidenceLines(id)}</details>`:''}<div class="st-row center">${reading?'':btn('card',t.en,id)+useSound(id)}${btn('nextQ',quiz.queue.length?'下一题':'看看成果','','st-primary')}</div></div>`:guidance()}</section>
+ ${done?`<div class="st-explain" role="status"><b>${help?'这次对了！稍后再自己试一次。':wrong===null?'这次你找到了！':'再见一次，这道题放到本组后面。'}</b><p>${why}</p>${reading?`<details><summary>哪句话告诉我的？</summary>${evidenceLines(id)}</details>`:''}<div class="st-row center">${reading?'':btn('card',t.en,id)+useSound(id,'听例句',quiz.island)}${btn('nextQ',quiz.queue.length?'下一题':'看看成果','','st-primary')}</div></div>`:guidance()}</section>
  ${reading?`<details class="st-note"><summary>${id===4?'对照新版课本找线索':'回到录音原文找线索'}</summary>${id===4?printed(b):transcript(b)}</details>`:''}`
 }
 function markAssisted(){
  if(quiz.help)return
  if(!quiz.reading){
    const m=db().mem[quiz.id]??={}
-   m.usageMiss=true;m.weak=true;m.due=Date.now()+10*60000
+   m.usageMiss=true;m.weak=true;m.lastIsland=!!quiz.island;m.useRetained=false
+   m.useLevel=0;m.useDue=Date.now()+10*60000
  }
 }
 function clue(i){
@@ -629,7 +665,16 @@ function choice(i){
  }else{
    quiz.ok.push(id)
    if(reading)db().q[key(b,id)]=Date.now()
-   else {let m=db().mem[id]??={};m.use=Date.now();m.usageMiss=false;m.weak=!!m.assistedAfter}
+   else {
+     const m=db().mem[id]??={},now=Date.now(),changed=!!m.lastIsland!==!!quiz.island
+     if(m.use&&now-m.use>=7*day&&!m.usageMiss&&changed)m.useRetained=true
+     if(!m.useDue||m.usageMiss||now-(m.useLast||m.use)>=day){
+       m.useLast=now
+       m.useLevel=Math.min(reviewIntervals.length,(m.useLevel||0)+1)
+       m.useDue=now+reviewIntervals[m.useLevel-1]*day
+     }
+     m.use=now;m.lastIsland=!!quiz.island;m.usageMiss=false;m.weak=!!m.assistedAfter
+   }
  }
  chime('good');paint()
  const next=q('[data-act="st-nextQ"]')
@@ -639,10 +684,10 @@ function choice(i){
 function spellSet(ids,blend=false){
  if(!ids.length){note('暂时没有需要重练的词。');return}
  if(begin('type.'+u+'.'+ids.join('-')))return
- let start=ids.filter(id=>!mem(id).spell).slice(0,3)
+ let start=ids.filter(id=>!knowsSpelling(id)).slice(0,3)
  if(!start.length)start=ids.slice().sort((x,y)=>(mem(x).last||0)-(mem(y).last||0)).slice(0,3)
  if(blend){
-  let older=due().find(i=>!start.includes(i))
+  let older=spellingDue().find(i=>!start.includes(i))
   if(older!==undefined)start.splice(1,0,older)
  }
  if(!start.length){note('暂时没有需要重练的词。');return}
@@ -667,7 +712,7 @@ function spellPanel(){
  <div class="st-prompt">${WordArt.art(t)||pic('reader')}<div><h1>${t.zh}</h1><small>${r.word.length} 个字母${t.en.includes(' ')?' · 空格和标点自动填入':''}</small></div>${listen(r.id,'听一听')}</div>
  <div class="st-typing"><div id="st-slots"></div><div id="st-phonemes"></div></div><div id="st-msg" role="status"></div>
  <div id="st-tools">${btn('hint',icon('bulb',18)+'提示')}${btn('erase',icon('erase',18)+'退格')}${btn('card',icon('book',18)+'词卡',r.id)}</div>
- <div class="st-keys">${['qwertyuiop','asdfghjkl','zxcvbnm'].map(row=>`<div>${row.split('').map(k=>btn('key',k,k,'st-key')).join('')}</div>`).join('')}</div>
+ <div class="st-keys${state.wideKeys?' wide-keys':''}">${keyLayout().map(row=>`<div>${row.split('').map(k=>btn('key',k,k,'st-key')).join('')}</div>`).join('')}</div>
  <small class="st-help">拼对一组字母，就能点音标听发音。用过提示的词，稍后再自己拼一次。</small></section>`
 }
 function drawLetters(){
@@ -735,7 +780,7 @@ function letter(k){
    m.assistedAfter=false
    m.weak=!!m.usageMiss;m.spell=now
    if(!m.last||now-m.last>=day||m.assisted&&m.level===0){
-    m.last=now;m.level=Math.min(5,(m.level||0)+1);m.due=now+[1,3,7,14,30][m.level-1]*day
+    m.last=now;m.level=Math.min(reviewIntervals.length,(m.level||0)+1);m.due=now+reviewIntervals[m.level-1]*day
    }
    r.good.push(id);r.msg=r.recovered.includes(id)?'上次还要提示，这次自己拼出来了！':'独立拼对！送给你一颗星。'
   }
@@ -860,8 +905,8 @@ function action(a,k,node){
  case 'spellEntry':case 'spell':u=i;spellSet(units[u],true);break
  case 'afterUse':spellSet(round.list);break
  case 'single':spellSet([i]);break
- case 'weak':spellSet(units[u].filter(id=>mem(id).weak));break
- case 'due':u=i;spellSet(due());break
+ case 'weak':review(units[u].filter(id=>mem(id).weak),true);break
+ case 'due':review(due());break
  case 'pocket':spellSet(Object.keys(db().saved).map(Number).filter(id=>terms[id].clean));break
  case 'key':case 'erase':case 'hint':letter(a==='key'?k:a);break
  case 'nextSpell':if(!round.finished)return;remember();if(!grant())nextSpell();break

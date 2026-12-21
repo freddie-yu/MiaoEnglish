@@ -494,4 +494,21 @@ dialog#modal .st-band :is(h2#dialog-title,h2#st-test-title){
 .st-explain .st-row{margin-top:12px}
 @media (max-width:480px){.st-main .st-source-lines{padding:12px 10px}.st-coach{padding:13px 15px}.st-main .st-source-lines .st-transcript{font-size:1.06rem}}
 
+/* The optional alphabet layout keeps all letters available, in reading order. */
+.st-main .st-keys.wide-keys,.keyboard .key-rows.wide-keys{max-width:394px;margin-inline:auto}
+.st-main .st-keys.wide-keys>div,.keyboard .key-rows.wide-keys>div{gap:5px}
+.st-main .st-keys.wide-keys button.st-key,.keyboard .key-rows.wide-keys button{
+ width:calc((100% - 25px)/6);min-width:0;padding:0;flex:none;
+ min-height:46px;height:clamp(46px,6.4dvh,54px);font-size:1.37rem;border-radius:13px
+}
+.keyboard .key-rows.wide-keys button.delete-key{width:calc((100% - 10px)/3)}
+@media(max-width:450px){
+ .st-main .st-keys.wide-keys,.keyboard .key-rows.wide-keys{margin-inline:-5px}
+ .st-main .st-keys.wide-keys>div{margin-block:7px}
+ .keyboard .key-rows.wide-keys{gap:8px}
+}
+@media(max-width:360px){
+ .st-main .st-keys.wide-keys{margin-inline:-9px}
+}
+
 

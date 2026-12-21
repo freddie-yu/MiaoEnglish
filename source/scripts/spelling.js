@@ -143,12 +143,27 @@ function keepPuzzleVisible(){
     if(over>0&&top>0)window.scrollBy(0,Math.min(over+6,top))
   })
 }
+const keyLayout=()=>state.wideKeys?['abcdef','ghijkl','mnopqr','stuvwx','yz']:['qwertyuiop','asdfghjkl','zxcvbnm'];
+// Keep the current selection, clues and progress when changing key size in a lesson.
+function arrangeFullKeys(){
+  const grid=q('.st-keys:not([hidden]),.keyboard:not(.easy) .key-rows');
+  if(!grid)return;
+  const buttons=new Map(qa('button[data-key]',grid).map(el=>[el.dataset.key,el]));
+  const erase=q('.delete-key',grid);
+  grid.replaceChildren(...keyLayout().map(chars=>{
+    const row=document.createElement('div');
+    row.append(...[...chars].map(c=>buttons.get(c)));
+    return row
+  }));
+  if(erase)grid.lastElementChild.append(erase);
+  grid.classList.toggle('wide-keys',!!state.wideKeys);
+}
 function keyPanel(p){
   const compact=state.simpleKeys;p.mode=compact?'tiles':'keys';
-  const rows=compact?[p.keys]:[...'qaz'].map((x,i)=>[...'qwertyuiop asdfghjkl zxcvbnm'.split(' ')[i]]);
+  const rows=compact?[p.keys]:keyLayout().map(row=>[...row]);
   return `<section class="keyboard ${compact?'easy':''}">
     <div class="key-label"><span>${icon('spell',20)}可以直接打字，也可以点字母</span><button data-act="keyboard">${compact?'用全键盘':'用候选字母'}</button></div>
-    <div class="key-rows">${rows.map((r,i)=>`<div>${r.map(c=>`<button data-act="type" data-key="${c}" class="type-key">${c}</button>`).join('')}${i===rows.length-1?`<button data-act="erase" class="delete-key" aria-label="退格">${icon('erase',22)}</button>`:''}</div>`).join('')}</div>
+    <div class="key-rows${!compact&&state.wideKeys?' wide-keys':''}">${rows.map((r,i)=>`<div>${r.map(c=>`<button data-act="type" data-key="${c}" class="type-key">${c}</button>`).join('')}${i===rows.length-1?`<button data-act="erase" class="delete-key" aria-label="退格">${icon('erase',22)}</button>`:''}</div>`).join('')}</div>
   </section>`
 }
 function paintPuzzle(p,t){

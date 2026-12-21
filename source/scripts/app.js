@@ -2,7 +2,7 @@
 const q=(sel,scope=document)=>scope.querySelector(sel), qa=(sel,scope=document)=>[...scope.querySelectorAll(sel)];
 const root=q('#app'), modal=q('#modal');
 let state,volatile=false;
-const defaults=id=>({unit:0,saved:[],runs:{},history:[],avatar:id==='little'?'listen':'reader',name:id==='little'?'小小探险家':'摘星少年',quiet:false,sound:true,slow:false,auto:true,phonemeAuto:false,letters:{},spells:{},rounds:{},spellMode:'word',spellUnit:0,spellHistory:[],simpleKeys:id==='little'});
+const defaults=id=>({unit:0,saved:[],runs:{},history:[],avatar:id==='little'?'listen':'reader',name:id==='little'?'小小探险家':'摘星少年',quiet:false,sound:true,slow:false,auto:true,phonemeAuto:false,wideKeys:typeof innerWidth==='number'&&innerWidth<=360,letters:{},spells:{},rounds:{},spellMode:'word',spellUnit:0,spellHistory:[],simpleKeys:id==='little'});
 const storagePrefix='miao-english.v2.',profiles={};
 let chosenPath='little';
 try{
@@ -129,6 +129,7 @@ function settings(){
   ${toggle('auto','自动朗读','进入新题时，自动播放英语')}
   ${toggle('readInstead','自读模式','不方便听声音时看文字做题。记录为自读，不计听辨。')}
   ${toggle('phonemeAuto','拼写时读音','每拼对一组字母，自动读出这个音。')}
+  ${toggle('wideKeys','大按键','全键盘按 ABC 顺序排成五行，26 个字母都在。')}
   ${toggle('sound','奖励音效','只控制提示音，不影响英语朗读')}
   </div><p class="muted tiny">${volatile?'浏览器限制了存储，这次进度只能在当前页面保留。':'两条路线分开保存。进度只保存在这个浏览器里。'}</p><details class="credits-note"><summary>关于发音和素材</summary><p>字母、音素、拼读资料和口型图选自 ZuodaoTech 的《一千小时》。原书注明音素录音来自剑桥官网。四上课本原声来自本地配套音频。自编例句、词组、提示和对话使用本地合成语音。点读只播放声音，不录音或评分。</p><p>${typeof embedded==='undefined'?'媒体按需加载，详细出处见首页的使用说明。':'所有学习内容都在本机。详细出处见文件夹内的《课程和资源》。'}</p></details><button class="primary full" data-act="close">完成</button>`)
 }
@@ -280,6 +281,7 @@ document.addEventListener('click',e=>{
     case 'settings':q('#album')?.pause();settings();break;
     case 'toggle':
       state[k]=!state[k];persist();b.setAttribute('aria-checked',state[k]);updateQuiet();
+      if(k==='wideKeys')arrangeFullKeys();
       if(k==='readInstead'){Steps.readChanged();return}
       if(k==='sound'){releaseAudio();chime('save');const m=q('[data-act="sound"]');if(m){m.innerHTML=icon(state.sound?'speaker':'mute',23);m.setAttribute('aria-pressed',state.sound);m.title=(state.sound?'关闭':'开启')+'奖励音效'}}
       break;

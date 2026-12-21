@@ -94,9 +94,19 @@ async function start(){
     await click('st-forward');await click('st-returnDay')
     await click('st-words');await click('st-single',0);await p.keyboard.type('cla')
     await fits('typing');assert.equal(await p.locator('#st-phonemes .bit').count(),3)
+    assert.equal(await p.locator('.st-keys>div').count(),3)
+    await click('settings');await click('toggle','wideKeys');await click('close')
+    assert.deepEqual(await p.locator('.st-key').allTextContents(),[...'abcdefghijklmnopqrstuvwxyz'])
+    assert.equal(await p.locator('.st-cell.full').count(),3)
+    if(width===390){
+      await p.setViewportSize({width:320,height:700});await fits('alphabet keyboard')
+      assert((await button('st-key','c').boundingBox()).width>=44)
+      await p.setViewportSize({width,height})
+    }
     await click('st-returnDay');await p.reload();await click('st-resume')
     assert.equal(await p.locator('.st-cell.full').count(),3)
-    await p.keyboard.type('xssroom')
+    assert.equal(await p.locator('.st-keys>div').count(),5)
+    await click('st-key','x');await p.keyboard.type('ssroom')
     assert(await p.evaluate(()=>!state.studio.mem[0].spell&&state.studio.mem[0].assisted))
     await click('st-nextSpell');await click('st-back');await click('st-forward')
     await p.keyboard.type('classroom')
@@ -116,7 +126,8 @@ async function start(){
     await click('st-nextQ');await click('st-choice',0);await click('st-nextQ')
     await click('st-choice',0)
     assert(await p.evaluate(()=>!state.studio.mem[1].usageMiss&&!!state.studio.mem[1].use))
-    await click('play','shoreUse1');await fits('usage retest')
+    assert.match(await p.locator('.st-quiz h2').innerText(),/Books on the shelf/)
+    await click('play','shoreLine1');await fits('usage retest')
     await click('st-returnDay');await click('sh-open')
     await fits('island');await click('sh-begin',0)
     await p.waitForFunction(()=>Shore.db().trips[0].tasks[0].heard)
@@ -130,7 +141,8 @@ async function start(){
     assert(await p.evaluate(()=>Shore.db().mem[0].weak&&Shore.db().mem[0].attempts===1&&!Shore.db().seals[0]))
     await click('sh-pause');await click('sh-home');await click('chart');await fits('growth')
     await click('t-shelf');await p.selectOption('#term-select','10');await click('t-word');await click('t-single')
-    await p.keyboard.type('neighbourhood')
+    assert.equal(await p.locator('.keyboard .type-key').count(),26)
+    await click('type','n');await p.keyboard.type('eighbourhood')
     await button('typed-next').waitFor();await click('typed-next');await p.locator('.term-reward').waitFor()
     await fits('result');await click('return')
     const logged=await p.evaluate(()=>Journey.data().log.length)
@@ -141,7 +153,42 @@ async function start(){
     await click('t-export')
     const csv=fs.readFileSync(await (await download).path(),'utf8')
     assert(csv.includes('小岛应用')&&csv.includes('classrooms')&&csv.includes('neighbourhood'))
-    await click('home');await click('profiles');await click('route','little')
+    await click('home')
+    if(width===390){
+      // Time is isolated to this Playwright tab. Same-day repetition cannot
+      // establish delayed recall, and hearing a hint invalidates only its skill.
+      const day=86400000,start=Date.now()
+      const at=n=>p.clock.setFixedTime(new Date(start+n*day))
+      const stateOfWord=()=>p.evaluate(()=>state.studio.mem[3])
+      const use=async()=>{
+        await click('st-singleUse',3)
+        const question=await p.locator('.st-quiz h2').innerText()
+        await click('st-choice',0);await click('st-nextQ');await click('st-map',0)
+        return question
+      }
+      const spell=async()=>{
+        await click('st-single',3);await p.keyboard.type('hall')
+        await click('st-nextSpell');await click('st-map',0)
+      }
+      await at(0);await click('st-map',0)
+      const first=await use();await spell()
+      await at(.1);assert.notEqual(await use(),first);await spell()
+      const repeat=await stateOfWord()
+      assert(!repeat.retained&&!repeat.useRetained)
+      assert.equal(repeat.level,1);assert.equal(repeat.useLevel,1)
+      for(const n of [1.1,4.1,11.1]){
+        await at(n);await use();await spell()
+        const m=await stateOfWord()
+        assert.equal(!!m.retained,n===11.1);assert.equal(!!m.useRetained,n===11.1)
+      }
+      await click('st-singleUse',3);await click('st-clue')
+      const guided=await stateOfWord()
+      assert(guided.usageMiss&&!guided.useRetained&&guided.retained)
+      await click('st-returnDay');await click('st-map',0);await click('st-weak')
+      assert(await p.locator('.st-quiz').isVisible())
+      await click('st-returnDay');await p.clock.setFixedTime(new Date())
+    }
+    await click('profiles');await click('route','little')
     await click('spell');await button('freeMenu').waitFor()
     await fits('free')
     await click('freeMenu');await click('spellMode','phrase')
