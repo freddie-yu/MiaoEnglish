@@ -3,10 +3,18 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const text=n=>fs.readFileSync('source/scripts/'+n+'.js','utf8')
 const context={state:{},document:{addEventListener(){}},window:{addEventListener(){}}}
 const model=vm.runInNewContext(['course','paths','resources','phonics','term-sounds','studio-sounds','studio-data','studio-print','studio-plan','outfit','studio'].map(text).join('\n')+`
-;({Studio,StudioData,PrintPassages,partsFor,tonesUS,studioPlan})`,context)
+;({Studio,StudioData,PrintPassages,ReadingClues,partsFor,tonesUS,studioPlan})`,context)
 const {Studio,StudioData:{terms,books,units,labels},PrintPassages,partsFor,tonesUS}=model
 assert.equal(books.length,20)
 assert.equal(PrintPassages.length,20)
+assert.equal(model.ReadingClues.length,20)
+for(let k=0;k<books.length;k++){
+ const group=model.ReadingClues[k];assert.equal(group.length,5)
+ group.forEach(([ns,hint],id)=>{
+   assert(hint.length>6&&ns.length>0)
+   for(const n of ns)assert(id===4?(PrintPassages[k][n]??books[k].lines[n]?.[2]):books[k].lines[n]?.[2],k+' / '+id+' / '+n)
+ })
+}
 assert.deepEqual(Array.from(units,v=>v.length),[15,9,19,13,13,11,14,18,14,16])
 const media=new Set(Object.values(require('../media/index.json')).flatMap(t=>t.files||[]))
 for(let p=4;p<90;p++)assert(media.has(`images/text${p}.webp`))

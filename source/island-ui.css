@@ -110,7 +110,7 @@ button:is(.soft-btn,.outline-btn,.st-btn,.slower,.hint,.sound-btn,.guide-btn,.t-
 button:is(.soft-btn,.st-tint,.st-sound,.sound-btn,.guide-btn){background:var(--soft);border-color:#bce1cf}
 button:is(.hint,.slower){color:var(--muted);background:transparent;border-color:transparent;box-shadow:none}
 button:is(.st-mini,.st-tag){padding:7px 12px;min-height:40px;font-size:.9rem}
-button:is(.outline-btn,.soft-btn,.st-btn,.slower,.hint,.sound-btn,.guide-btn):hover:not(:disabled,.st-primary){
+button:is(.outline-btn,.soft-btn,.st-btn,.slower,.hint,.sound-btn,.guide-btn):hover:not(:disabled,.st-primary,.st-choice){
   background-color:#edf9e7;border-color:#9ec9b7;color:#075f56;box-shadow:0 3px 10px rgba(61,52,40,.11)
 }
 button.say:hover,button.say.playing,button.st-btn.playing,button.sound-btn.playing{
@@ -575,4 +575,12 @@ dialog#modal summary:focus-visible{outline-offset:0}
  .setting-row small{font-size:.81rem}
  .setting-row span:first-child{gap:1px}
 }
+.proof-where{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.proof-where span:last-child,.adult-grid .together{white-space:nowrap}
+@media(max-width:560px){
+ .proof-first .proof-where{display:grid;gap:5px}
+ .proof-first .proof-where span:last-child{font-weight:800;color:var(--sail)}
+ .adult-script>p{line-height:1.77;text-wrap:pretty}
+}
+
 

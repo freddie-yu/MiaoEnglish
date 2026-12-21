@@ -4,7 +4,7 @@
 const TalkTogether=(()=>{
 const primary=[
  // Starter
- ['You forgot your book. What can you ask me?', '把书换成红蜡笔，听孩子会不会用 May I use …? 来借。'],
+ ['You forgot your book. What can you ask me?', '再借一支红蜡笔。孩子还会用 May I use …? 吗？'],
  ['Sorry, I spoke too fast. What can you say?', '把最后一个词换成 pen，再请对方重复一遍。'],
  ['Ten pencils here and ten there. How many pencils?', '换成两组五支笔，听孩子会不会说数量和复数。'],
  ['What day is it today? When do you read?', '把读书日换成周三，听听星期前面有没有 on。'],

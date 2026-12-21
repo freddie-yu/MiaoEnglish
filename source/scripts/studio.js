@@ -9,6 +9,7 @@ const db=()=>state.studio??={lines:{},q:{},mem:{},wear:{},saved:{},earned:{}};
 const re=new RegExp('\\b('+Object.keys(labels).sort((a,b)=>b.length-a.length).join('|')+')\\b','gi');
 const btn=(a,s,k='',c='',off=false)=>`<button type="button" class="st-btn ${c}" data-act="st-${a}" data-key="${k}" ${off?'disabled':''}>${s}</button>`;
 const listen=(id,txt='听发音')=>`<button class="st-btn st-sound" data-act="play" data-key="vocab${id}">${icon('speaker',18)}${txt}</button>`;
+const useSound=(id,label='听例句')=>`<button class="st-btn st-sound" data-act="play" data-key="shoreUse${id}">${icon('speaker',18)}${label}</button>`;
 const pdf=(p,s='看课本')=>`<button class="st-btn" data-act="t-pages" data-key="${p}">${icon('book',18)}${s}</button>`;
 const bar=(n,total)=>`<span class="st-bar"><i style="width:${100*n/total}%"></i></span>`;
 const key=(b,i)=>b+'-'+i;
@@ -77,6 +78,7 @@ function apply(f){
  if(!f)return
  u=f.u;b=f.b;index=f.index;view=f.view;plan=f.plan;group=f.group;selectedDay=f.selectedDay
  task=f.task;round=f.round;quiz=f.quiz
+ if(quiz&&!quiz.reading&&!quiz.done){const t=terms[quiz.id];quiz.question=t.pre+'___'+t.post;quiz.options=t.options.slice();quiz.why=t.why}
  if(task?.stage==='say')task.at=performance.now()
 }
 function openSaved(f){
@@ -311,7 +313,7 @@ function card(id,node){
  <h2 id="dialog-title" lang="en">${t.en}</h2><p><b>${name}</b>　${t.zh}</p>
  <div class="st-row">${listen(id,phrase?'听短语':'听单词')}${quote?btn('inContext',icon('headphones',18)+'听课文原句') :''}</div></div>
  <div class="st-paper">${line?`<blockquote lang="en">${escapeText(line).replace(escapeText(form),`<mark>${escapeText(form)}</mark>`)}</blockquote>`:''}
- <p class="st-usage-note">${which}${t.why}</p>${example?`<div class="st-sample"><small>换个场景</small><p lang="en">${example}</p></div>`:''}
+ <p class="st-usage-note">${which}${t.why}</p>${example?`<div class="st-sample"><div class="st-use-top"><small>换个场景</small>${useSound(id)}</div><p lang="en">${example}</p></div>`:''}
  ${t.clean?`<details><summary>拆开听 · 美式拼读 ${ipaOf(t.clean)}</summary>${partRow(t.clean)}</details>`:''}
  <div class="st-row">${btn('save',db().saved[id]?icon('check',18)+'已收藏':icon('heart',18)+'收藏',id,'st-tint')}${view==='map'&&page==='studio'&&t.clean?btn('singleUse','试一道用法题',id,'st-primary'):btn('testCard',icon('repeat',20)+'翻面猜一猜',id,'st-primary')}</div>
  <small class="st-save-place" role="status">${db().saved[id]?'已收进「小喵衣橱 → 我的小口袋」':''}</small>
@@ -572,30 +574,67 @@ function nextQ(){
  if(!quiz.queue.length){round={list:quiz.list,reading:quiz.reading,usage:!quiz.reading};open('summary');return}
  const id=quiz.queue.shift(),t=terms[id]
  let [question,...rest]=quiz.reading?books[b].quiz[id]:[t.pre+'___'+t.post,...t.options,t.why]
- Object.assign(quiz,{id,question,why:rest[3],options:rest.slice(0,3),choices:shuffled([0,1,2]),done:false,wrong:null})
+ Object.assign(quiz,{id,question,why:rest[3],options:rest.slice(0,3),choices:shuffled([0,1,2]),done:false,wrong:null,help:0})
  open('quiz')
 }
+function evidenceLines(id){
+ const [refs]=ReadingClues[b][id],print=id===4;
+ return '<div class="st-source-lines"><small>'+(print?'新版课本 · 对照文字':'教材原声 · 点喇叭听线索')+'</small>'+refs.map(n=>{
+   const line=print?(PrintPassages[b][n]??books[b].lines[n][2]):books[b].lines[n][2];
+   const play=print?'':`<button class="st-btn st-mini" data-act="st-sample" data-key="${b},${n}" aria-label="听第 ${n+1} 句原声">${icon('speaker',18)}</button>`;
+   return `<div class="st-transcript ${print?'st-printed':''}" data-book="${b}" data-line="${n}">${play}<span lang="en">${voice(line)}</span></div>`
+ }).join('')+'</div>'
+}
+function guidance(){
+ const {reading,id,help,why}=quiz;
+ if(!help)return `<div class="st-help-control">${btn('clue',icon('bulb',17)+(reading?'找一条线索':'给我提示'),'','st-tint')}</div>`;
+ const first=reading?ReadingClues[b][id][1]:ShoreBook.first(id,true);
+ const more=reading?(help>1?evidenceLines(id):''):(help>1?'<p>'+why+'</p>':'');
+ return `<div class="st-coach" tabindex="-1"><div role="status">${quiz.wrong!=null?'<strong>再想想　</strong>':''}${first}${more}</div>${help>1?'':btn('clue',reading?(id===4?'看课本原句':'回听关键句'):'再给一点线索','','st-tint')}<small>先试着改对，稍后再自己做一次。</small></div>`
+}
+// Include the visible letter case when a screen reader would otherwise pronounce two choices alike.
 function quizPanel(){
- const {reading,question,list,choices,options,ok,id,why,wrong,done}=quiz,t=terms[id]
+ const {reading,question,list,choices,options,ok,id,why,wrong,done,help}=quiz,t=terms[id]
  return `<section class="st-stage st-quiz"><small>${reading?books[b].title+(id===4?'　·　依据新版课本':'　·　依据录音版'):'Words to use　·　换个场景'}　${ok.length} / ${list.length}</small>${bar(ok.length,list.length)}
- <h2>${done&&wrong===null&&!reading?question.replace('___',`<mark>${options[0]}</mark>`):question}</h2>
- <div class="st-answers">${choices.map((i,n)=>btn('choice',`<small>${'ABC'[n]}</small> ${options[i]}`,i,'st-choice '+(done&&i===0?'right':wrong===i?'miss':''),done)).join('')}</div>
- ${done?`<div class="st-explain"><b>${wrong===null?'这次你找到了！':'再见一次，这道题放到本组后面。'}</b><p>${why}</p><div class="st-row center">${reading?'':btn('card',t.en,id)+listen(id)}${btn('nextQ',quiz.queue.length?'下一题':'看看成果','','st-primary')}</div></div>`:'<p>想一想，再选最合适的一项。</p>'}</section>
- ${reading?`<details class="st-note" ${id===4?'open':''}><summary>${id===4?'对照新版课本找线索':'回到录音原文找线索'}</summary>${id===4?printed(b):transcript(b)}</details>`:''}`
+ <h2>${reading?question.replace(/[？?]$/u,'')+'？':done?question.replace('___',`<mark>${options[0]}</mark>`):question}</h2>
+ <div class="st-answers">${choices.map((i,n)=>btn('choice',`<small>${'ABC'[n]}</small> ${options[i]}${!reading&&ShoreBook.caseLabel(id,options[i])?'<span class="sr-only">'+ShoreBook.caseLabel(id,options[i])+'</span>':''}`,i,'st-choice '+(done&&i===0?'right':wrong===i?'miss':''),done)).join('')}</div>
+ ${done?`<div class="st-explain" role="status"><b>${help?'这次对了！稍后再自己试一次。':wrong===null?'这次你找到了！':'再见一次，这道题放到本组后面。'}</b><p>${why}</p>${reading?`<details><summary>哪句话告诉我的？</summary>${evidenceLines(id)}</details>`:''}<div class="st-row center">${reading?'':btn('card',t.en,id)+useSound(id)}${btn('nextQ',quiz.queue.length?'下一题':'看看成果','','st-primary')}</div></div>`:guidance()}</section>
+ ${reading?`<details class="st-note"><summary>${id===4?'对照新版课本找线索':'回到录音原文找线索'}</summary>${id===4?printed(b):transcript(b)}</details>`:''}`
+}
+function markAssisted(){
+ if(quiz.help)return
+ if(!quiz.reading){
+   const m=db().mem[quiz.id]??={}
+   m.usageMiss=true;m.weak=true;m.due=Date.now()+10*60000
+ }
+}
+function clue(i){
+ if(!quiz||view!=='quiz'||quiz.done||frozen())return
+ markAssisted()
+ quiz.help=Math.min(2,1+(quiz.help||0))
+ if(i!=null)quiz.wrong=i
+ paint()
+ const box=q('.st-coach')
+ if(box&&box.getBoundingClientRect().bottom>innerHeight)box.scrollIntoView({block:'nearest'})
+ Steps.restore('.st-coach')
 }
 function choice(i){
- if(quiz.done)return
+ if(!quiz||view!=='quiz'||quiz.done||frozen()||!quiz.choices.includes(i))return
+ if(i!==0){clue(i);return}
  const {reading,id}=quiz;quiz.done=true
- if(i){
-  quiz.wrong=i;quiz.queue.push(id);quiz.retry.push(id)
-  if(!reading){let m=db().mem[id]??={};m.usageMiss=true;m.weak=true;m.due=Date.now()+10*60000}
+ if(quiz.help){
+   // A correction closes this attempt, never the item. A fresh draw still has to pass.
+   quiz.queue.push(id)
+   if(!quiz.retry.includes(id))quiz.retry.push(id)
  }else{
-  quiz.ok.push(id)
-  if(reading)db().q[key(b,id)]=Date.now()
-  else {let m=db().mem[id]??={};m.use=Date.now();m.usageMiss=false;m.weak=!!m.assistedAfter}
-  chime('good')
+   quiz.ok.push(id)
+   if(reading)db().q[key(b,id)]=Date.now()
+   else {let m=db().mem[id]??={};m.use=Date.now();m.usageMiss=false;m.weak=!!m.assistedAfter}
  }
- persist();paint()
+ chime('good');paint()
+ const next=q('[data-act="st-nextQ"]')
+ if(next&&next.getBoundingClientRect().bottom>innerHeight)next.scrollIntoView({block:'nearest'})
+ Steps.restore('[data-act="st-nextQ"]')
 }
 function spellSet(ids,blend=false){
  if(!ids.length){note('暂时没有需要重练的词。');return}
@@ -662,7 +701,7 @@ function drawLetters(){
  qa('.st-key').forEach(el=>el.classList.toggle('lit',el.dataset.key===r.hint))
  savePoint()
  if(r.finished){
- q('#st-tools').innerHTML=`<div class="st-win">${r.help?'':'<span class="st-spark">✦</span> '}<b>${t.en}</b>　${ipaOf(t.clean)}<p>${t.pre}<mark>${t.options[0]}</mark>${t.post}</p>${btn('card','复习词卡',r.id)} ${btn('nextSpell',r.queue.length?'下一词':'看看成果','','st-primary')}</div>`
+ q('#st-tools').innerHTML=`<div class="st-win">${r.help?'':'<span class="st-spark">✦</span> '}<b>${t.en}</b>　${ipaOf(t.clean)}<p>${t.pre}<mark>${t.options[0]}</mark>${t.post}</p>${useSound(r.id)} ${btn('card','复习词卡',r.id)} ${btn('nextSpell',r.queue.length?'下一词':'看看成果','','st-primary')}</div>`
  q('.st-keys').hidden=true
  q('.st-spell .st-help').hidden=true
  }
@@ -815,6 +854,7 @@ function action(a,k,node){
  case 'quiz':beginQuiz(i);break
  case 'use':beginQuiz(null,units[u]);break
  case 'singleUse':beginQuiz(null,[i]);break
+ case 'clue':clue();break
  case 'choice':choice(i);break
  case 'nextQ':if(!quiz.done)return;remember();if(!grant())nextQ();break
  case 'spellEntry':case 'spell':u=i;spellSet(units[u],true);break

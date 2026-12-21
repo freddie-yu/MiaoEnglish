@@ -42,6 +42,12 @@ function begin(k){
  if(!Number.isInteger(k)||k<0||k>=(p()?30:21))return;
  if(page!=='shore')from=['studio','chart','result','adults'].includes(page)?page:'home';
  port=k;u=source(k);looking=false;
+ const saved=db().trips[k];
+ if(saved)for(const t of saved.tasks.filter(t=>t.kind==='apply'&&!t.done)){
+   // Keep attempts, clues and shuffled positions while refreshing corrected wording.
+   const [q,a,b,c,why]=C.problem(t.id,t.alternate)
+   Object.assign(t,{q,answers:[a,b,c],why})
+ }
  db().trips[k]??=build(k);
  view='run';persist();go('shore')
 }
@@ -178,7 +184,11 @@ function hearAgain(){
  let t=task();if(t&&soundKey(t))speak(soundKey(t))
 }
 function help(t){
+ if(t.help)t.peek=true;
  t.help=true;record(t,false);persist();paint()
+ const box=q('.sh-hint')
+ if(box&&box.getBoundingClientRect().bottom>innerHeight)box.scrollIntoView({block:'nearest'})
+ Steps.restore('.sh-hint')
 }
 function choose(k){
  const t=task(),r=run();if(page!=='shore'||view!=='run'||!t||t.done||looking||modal.open)return;
@@ -200,7 +210,7 @@ function choose(k){
  t.done=true;record(t,!t.help&&!t.selfRead);
  stopAll();chime('good');persist();paint()
  if(state.auto&&!state.readInstead){
-   if(t.kind==='apply')speak(t.alternate?C.sound(t.id):'shoreLine'+t.id)
+   if(t.kind==='apply')speak((t.alternate?'shoreUse':'shoreLine')+t.id)
    if(t.kind==='picture')speak('say'+t.id)
    if(t.kind==='spot')speak('shoreItem'+port)
  }
@@ -288,8 +298,8 @@ function applyTask(t){
  const w=word(t.id),d=t.id>=142;
  return `<div class="sh-focus"><span>${d?'岛上新词':t.review?`旧词新用 · Unit ${w.u+1}`:'帮小喵补全这句话'}</span></div>
  <h1 class="sh-context" lang="en">${t.q.replace('___',t.done?`<mark>${t.answers[0]}</mark>`:'<span class="sh-gap">___</span>')}</h1>
- <div class="sh-answers">${t.options.map((opt,i)=>pick(t,opt,`<i>${'ABC'[i]}</i><span lang="en">${t.answers[opt]}</span>`,opt===0)).join('')}</div>
- ${t.done?`<div class="sh-use"><span>${btn('card',w.en,t.id,'sh-term')} ${w.zh}</span>${Term.play(t.alternate?C.sound(t.id):'shoreLine'+t.id,t.alternate?'听词':'听整句')}</div><p class="sh-explain">${t.why}</p>`:''}`
+ <div class="sh-answers">${t.options.map((opt,i)=>pick(t,opt,`<i>${'ABC'[i]}</i><span lang="en">${t.answers[opt]}</span>${t.alternate&&C.caseLabel(t.id,t.answers[opt])?'<span class="sr-only">'+C.caseLabel(t.id,t.answers[opt])+'</span>':''}`,opt===0)).join('')}</div>
+ ${t.done?`<div class="sh-use"><span>${btn('card',w.en,t.id,'sh-term')} ${w.zh}</span>${Term.play((t.alternate?'shoreUse':'shoreLine')+t.id,'听整句')}</div><p class="sh-explain">${t.why}</p>`:''}`
 }
 function arrange(t){
  const x=content();
@@ -305,9 +315,9 @@ function bottom(t){
  if(t.kind==='hunt'){good='听到的都找到了！';clue='找找看，'+word(t.order[t.found.length]||t.order[0]).zh+' 在哪儿？'}
  if(t.kind==='picture'){const v=word(t.id);good=t.line==null?v.en:v.sent[t.line];clue=v.zh}
  if(t.kind==='order'){good='词块都对上了。试着自己读一遍！';clue=t.misses>1||t.peek?'下一块是 '+(x.parts[t.found.length]||''):'留意说话的人和动词，没选中的词块里有一个很相似。'}
- if(t.kind==='apply'){good=t.help?'这次用对了。下一站再见！':t.delayed?'隔天换题，你还会用！':'放进新句子里也对了！';clue=t.misses>1||t.peek?t.why:'试着换成中文想一想 · '+word(t.id).zh}
+ if(t.kind==='apply'){good=t.help?'这次用对了。下一站再见！':t.delayed?'隔天换题，你还会用！':'放进新句子里也对了！';clue=t.misses>1||t.peek?t.why:C.first(t.id,t.alternate)}
  if(t.done)return `<div class="sh-okay" role="status"><span>${icon('check',22)}${good}</span>${btn('next',r.pos===r.tasks.length-1?'收好成果':'下一步'+icon('play',15),'','primary')}</div>`
- return `<div class="sh-hint">${t.help?`<span role="status">${clue}</span>`:''}${!t.peek?btn('hint',icon('bulb',18)+(t.help?'再给一点线索':'给我提示'),'','hint'):''}</div>`
+ return `<div class="sh-hint" tabindex="-1">${t.help?`<span role="status">${t.wrong!=null?'<strong>再想想　</strong>':''}${clue}</span>`:''}${!t.peek&&(!t.help||t.kind==='apply'||t.kind==='order')?btn('hint',icon('bulb',18)+(t.help?'再给一点线索':'给我提示'),'','hint'):''}</div>`
 }
 function paint(){
  const t=task();if(!t||!q('#sh-body'))return;
@@ -444,7 +454,7 @@ function act(a,k,b){
  case 'listen':speak(p()?'shoreItem'+k:'say'+k);return;
  case 'next':next();return;
  case 'pick':choose(k);return;
- case 'hint':if(task()&&!task().done){task().peek=true;help(task())}return
+ case 'hint':if(task()&&!task().done){if(task().kind!=='apply')task().peek=true;help(task())}return
  }
 }
 document.addEventListener('keydown',e=>{

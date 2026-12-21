@@ -85,7 +85,7 @@ function latestPractice(){
    for(const [id,m] of Object.entries(state.studio?.mem||{})){
      const v=StudioData.terms[id];
      if(m.spell&&!m.weak)choices.push({at:m.spell,name:m.retained?'隔了一周，还能拼出来':m.recovered?'从需要提示到自己拼对':'你自己拼对了这个词',text:v.en,sound:'vocab'+id,u:v.u});
-     if(m.use&&!m.usageMiss)choices.push({at:m.use,name:'你会把它放进句子里了',text:v.pre+v.options[0]+v.post,sound:'vocab'+id,u:v.u,word:true})
+     if(m.use&&!m.usageMiss)choices.push({at:m.use,name:'你会把它放进句子里了',text:v.pre+v.options[0]+v.post,sound:'shoreUse'+id,u:v.u})
    }
    for(const [k,l] of Object.entries(state.studio?.lines||{})){
      const [b,n]=k.split('-').map(Number);
@@ -95,8 +95,8 @@ function latestPractice(){
  const hit=Shore.practiceRows().reverse().find(({e})=>e.ok&&!Shore.db().mem[e.id]?.weak)
  if(hit){
    const {e,v,detail}=hit;
-   const key=primary()?e.alternate?'vocab'+e.id:'shoreLine'+e.id:'say'+e.id+(e.line==null?'':'s'+e.line);
-   choices.push({at:e.at,name:e.delayed?'换了个说法，你还会':'在小岛上自己答对了',text:detail,word:e.alternate,sound:key,isle:primary()?v.u:v.week})
+   const key=primary()?(e.alternate?'shoreUse':'shoreLine')+e.id:'say'+e.id+(e.line==null?'':'s'+e.line);
+   choices.push({at:e.at,name:e.delayed?'换了个说法，你还会':'在小岛上自己答对了',text:detail,word:false,sound:key,isle:primary()?v.u:v.week})
  }
  return choices.sort((a,b)=>b.at-a.at)[0]
 }
@@ -112,7 +112,7 @@ function growthFirst(){
  }
  return `<section class="proof-first">${pic(ok?'prize':'reader')}<div><p class="overline">${ok?`上次练习 · ${fmt(ok.at)}`:r||st||sh?'接着上次的练习':last?'最近完成的练习':'学完来这里看变化'}</p>
  <h2>${ok?ok.proof?'隔了一周，你还会！':ok.cold?'换了句话，你还会！':'这个词，你自己答对了':r?currentTask:st?st.label:sh?sh.name:last?last.mode==='lesson'?J.dInfo(last.i).name:'词句练习完成了':'第一句，从今天开始'}</h2>
- ${ok?`<p lang="en">${ok.line==null||ok.kind==='meaning'?word(ok.id).en:word(ok.id).sent[ok.line]}</p>${play('say'+ok.id+(ok.line==null||ok.kind==='meaning'?'':'s'+ok.line),'再听一次')}`:r?`<p>上次停在「${r.tasks[r.pos].title}」 · 第 ${r.pos+1} / ${r.tasks.length} 步</p>`:'<p>今天学一句。隔天换个场景再试，看看自己还会不会。</p>'}
+ ${ok?`<p lang="en">${ok.line==null||ok.kind==='meaning'?word(ok.id).en:word(ok.id).sent[ok.line]}</p>${play('say'+ok.id+(ok.line==null||ok.kind==='meaning'?'':'s'+ok.line),'再听一次')}`:r?`<p class="proof-where"><span>上次停在「${r.tasks[r.pos].title}」</span><span>第 ${r.pos+1} / ${r.tasks.length} 步</span></p>`:'<p>今天学一句。隔天换个场景再试，看看自己还会不会。</p>'}
  </div><div class="t-actions">${r?btn('begin','继续学习','primary','',current()):weak.length?btn('review','试试换道题','primary'):st?Studio.resumeLink():sh?`<button class="primary" data-act="sh-begin" data-key="${sh.k}">回到小岛</button>`:last?btn('proof','看看上次的成果','primary'):btn('begin','去学第一句','primary','',current())}</div></section>`
 }
 return {homeView,growthFirst,usefulTask}

@@ -2359,12 +2359,12 @@ const StudioData={
    "pos": "名",
    "zh": "运动场",
    "clean": "sports field",
-   "pre": "We run on the ",
-   "post": " after school.",
+   "pre": "We run our outdoor races on the ",
+   "post": ".",
    "options": [
     "sports field",
-    "sporting fields",
-    "computer room"
+    "sports hall",
+    "reading room"
    ],
    "why": "在运动场上用 on，sports 末尾保留 s。",
    "orig": true,
@@ -2377,12 +2377,12 @@ const StudioData={
    "pos": "名",
    "zh": "礼堂",
    "clean": "hall",
-   "pre": "Our whole school meets in the ",
+   "pre": "The seats face the stage. Our whole school meets in the ",
    "post": " for the show.",
    "options": [
     "hall",
-    "boat",
-    "kitchen"
+    "art room",
+    "reading room"
    ],
    "why": "in the hall 表示在礼堂里，hall 也可以指大厅。",
    "orig": true,
@@ -2435,7 +2435,7 @@ const StudioData={
    "post": ".",
    "options": [
     "reading room",
-    "read room",
+    "reader room",
     "reads room"
    ],
    "why": "reading 修饰 room，说明房间的用途。",
@@ -2543,8 +2543,8 @@ const StudioData={
    "post": ", my cat can open doors!",
    "options": [
     "Believe it or not",
-    "Believe it and no",
-    "Believe or it"
+    "Believe it or no",
+    "Believe it or never"
    ],
    "why": "整个短语放在句首，用逗号引出让人惊讶的内容。",
    "orig": false,
@@ -2580,7 +2580,7 @@ const StudioData={
    "options": [
     "an art room",
     "a art room",
-    "an room art"
+    "an art rooms"
    ],
    "why": "art 开头是元音音素，单数前可以用 an。",
    "orig": true,
@@ -2615,8 +2615,8 @@ const StudioData={
    "post": " time at the zoo.",
    "options": [
     "great",
-    "large-sized",
-    "greatly"
+    "greatly",
+    "greatness"
    ],
    "why": "a great time 表示玩得开心，a great player 表示出色的球员。",
    "orig": true,
@@ -2669,8 +2669,8 @@ const StudioData={
    "post": " kind to us.",
    "options": [
     "is always",
-    "always be",
-    "always"
+    "always are",
+    "always be"
    ],
    "why": "always 通常在 be 后、实义动词前，如 always helps。",
    "orig": true,
@@ -2724,9 +2724,9 @@ const StudioData={
    "options": [
     "English",
     "english",
-    "Englands"
+    "England"
    ],
-   "why": "语言名称首字母大写。learn English 和 speak English 中间不用 the。",
+   "why": "语言名称的首字母要大写。英语是 English，England 是地名。",
    "orig": true,
    "id": 22,
    "part": 1
@@ -2814,7 +2814,7 @@ const StudioData={
    "options": [
     "hometown",
     "hometowns",
-    "home town's"
+    "hometown’s"
    ],
    "why": "my hometown 是我的家乡，教材里合写为一个词。",
    "orig": true,
@@ -2939,7 +2939,7 @@ const StudioData={
    "post": " India. 他来自印度。",
    "options": [
     "from",
-    "in the",
+    "at",
     "to"
    ],
    "why": "来自某国用 be from，国名首字母大写。",
@@ -3048,7 +3048,7 @@ const StudioData={
    "options": [
     "the North Pole",
     "the north pole",
-    "North the Pole"
+    "the North Pool"
    ],
    "why": "专名中 North 和 Pole 首字母大写，前面保留 the。",
    "orig": true,
@@ -3079,12 +3079,12 @@ const StudioData={
    "pos": "名",
    "zh": "床",
    "clean": "bed",
-   "pre": "It is late. Time to go to ",
+   "pre": "It is late. Put on your pyjamas. Time to go to ",
    "post": ".",
    "options": [
     "bed",
-    "beds",
-    "a beds"
+    "the kitchen",
+    "school"
    ],
    "why": "go to bed 指上床睡觉。文中 a bed of snow 把雪想成床。",
    "orig": true,
@@ -3102,7 +3102,7 @@ const StudioData={
    "options": [
     "an invitation",
     "a invitation",
-    "an invitees"
+    "an invitations"
    ],
    "why": "an invitation to 后面可以接活动名称。",
    "orig": true,
@@ -3246,7 +3246,7 @@ const StudioData={
    "options": [
     "love",
     "loves",
-    "loving is"
+    "loved"
    ],
    "why": "lots of love 里的 love 是名词。I love you 里用它作动词。",
    "orig": true,
@@ -3335,8 +3335,8 @@ const StudioData={
    "post": " my neighbourhood.",
    "options": [
     "in",
-    "at the in",
-    "on a"
+    "to",
+    "at"
    ],
    "why": "in my neighbourhood 表示在我家附近。注意英式拼写中的 ou。",
    "orig": true,
@@ -3349,12 +3349,12 @@ const StudioData={
    "pos": "名",
    "zh": "公园",
    "clean": "park",
-   "pre": "We play in the ",
+   "pre": "We play by the swings in the ",
    "post": " after school.",
    "options": [
     "park",
     "parked",
-    "parking a car"
+    "parking"
    ],
    "why": "in the park 中 park 是名词，也能作动词表示停车。",
    "orig": true,
@@ -3390,7 +3390,7 @@ const StudioData={
    "options": [
     "to the cinema",
     "at the cinema",
-    "to cinema the"
+    "to a cinemas"
    ],
    "why": "go to the cinema 表示去看电影。",
    "orig": true,
@@ -3404,11 +3404,11 @@ const StudioData={
    "zh": "超市",
    "clean": "supermarket",
    "pre": "I buy fruit ",
-   "post": ".",
+   "post": ". 我在那家超市买水果。",
    "options": [
     "at the supermarket",
-    "on a supermarkets",
-    "at supermarket the"
+    "at the restaurant",
+    "at the bakery"
    ],
    "why": "在超市购物常用 at the supermarket。",
    "orig": true,
@@ -3439,12 +3439,12 @@ const StudioData={
    "pos": "名",
    "zh": "小船",
    "clean": "boat",
-   "pre": "We travel ",
-   "post": " every summer.",
+   "pre": "There are no roads or bridges. We travel across the lake ",
+   "post": ".",
    "options": [
     "by boat",
-    "by a boat",
-    "by boats"
+    "by car",
+    "by train"
    ],
    "why": "by 后直接接交通方式。坐在船里可说 in a boat。",
    "orig": true,
@@ -3583,12 +3583,12 @@ const StudioData={
    "pos": "名",
    "zh": "农场",
    "clean": "farm",
-   "pre": "My aunt works ",
+   "pre": "My aunt grows vegetables ",
    "post": ".",
    "options": [
     "on a farm",
-    "on farms a",
-    "at farm a"
+    "in farm",
+    "on farm"
    ],
    "why": "在农场常说 on a farm，农民是 farmer。",
    "orig": true,
@@ -3620,11 +3620,11 @@ const StudioData={
    "zh": "水果",
    "clean": "fruit",
    "pre": "Would you like ",
-   "post": "?",
+   "post": "? 来点水果吗？",
    "options": [
     "some fruit",
-    "many fruit",
-    "a few fruit"
+    "a few fruit",
+    "a fruit of"
    ],
    "why": "水果总称通常不可数，谈多种水果时可用 fruits。",
    "orig": true,
@@ -3678,7 +3678,7 @@ const StudioData={
    "options": [
     "pieces of",
     "piece of",
-    "pieces at"
+    "pieces for"
    ],
    "why": "a piece of 表示一片或一块，复数给 piece 加 s。",
    "orig": false,
@@ -3749,8 +3749,8 @@ const StudioData={
    "post": " and in water.",
    "options": [
     "land",
-    "lands",
-    "a land of"
+    "landings",
+    "landed"
    ],
    "why": "on land 表示在陆地上，与 in water 相对。",
    "orig": false,
@@ -3947,8 +3947,8 @@ const StudioData={
    "post": ".",
    "options": [
     "us energy",
-    "our energy to",
-    "we energy"
+    "we energy",
+    "us energetic"
    ],
    "why": "give someone energy 表示给人能量，energy 通常不可数。",
    "orig": true,
@@ -4248,11 +4248,11 @@ const StudioData={
    "zh": "无论如何",
    "clean": "anyway",
    "pre": "It was raining, but we went ",
-   "post": ".",
+   "post": ". 尽管如此，我们还是去了。",
    "options": [
     "anyway",
-    "anyways of",
-    "any where to"
+    "always",
+    "never"
    ],
    "why": "anyway 可以放句末，表示尽管如此还是做了。",
    "orig": false,
@@ -4338,11 +4338,11 @@ const StudioData={
    "zh": "时间",
    "clean": "time",
    "pre": "",
-   "post": " is it now?",
+   "post": " is it now? It is eight o'clock.",
    "options": [
     "What time",
-    "How many time",
-    "What times of"
+    "How long",
+    "What day"
    ],
    "why": "What time is it 问几点。all the time 表示一直。",
    "orig": true,
@@ -4395,7 +4395,7 @@ const StudioData={
    "post": " seven o'clock.",
    "options": [
     "at",
-    "by the",
+    "in",
     "on"
    ],
    "why": "准确时刻前用 at，只有整点才用 o'clock。",
@@ -4445,12 +4445,12 @@ const StudioData={
    "pos": "名",
    "zh": "晚上",
    "clean": "evening",
-   "pre": "I read ",
+   "pre": "I often read ",
    "post": ".",
    "options": [
     "in the evening",
     "at the evening",
-    "in evening the"
+    "on the evening"
    ],
    "why": "通常用 in the evening，特定日期的晚上用 on。",
    "orig": true,
@@ -4467,8 +4467,8 @@ const StudioData={
    "post": " the party.",
    "options": [
     "for",
-    "of",
-    "with to"
+    "at",
+    "on"
    ],
    "why": "prepare for 后接事情。prepare to 后接要做的动作。",
    "orig": false,
@@ -4499,12 +4499,12 @@ const StudioData={
    "pos": "名",
    "zh": "圆形",
    "clean": "circle",
-   "pre": "The children stand ",
+   "pre": "Everyone is the same distance from the centre. The children stand ",
    "post": ".",
    "options": [
     "in a circle",
-    "in circle a",
-    "on circles a"
+    "at a circle",
+    "in a square"
    ],
    "why": "in a circle 表示围成一圈，draw a circle 表示画圆。",
    "orig": false,
@@ -4522,7 +4522,7 @@ const StudioData={
    "options": [
     "to me",
     "me",
-    "for I"
+    "to I"
    ],
    "why": "explain something to someone 是向某人解释某事。",
    "orig": false,
@@ -4539,8 +4539,8 @@ const StudioData={
    "post": ".",
    "options": [
     "on the earth",
-    "on earth the",
-    "at earth the"
+    "in the earth",
+    "at the earth"
    ],
    "why": "和月球对照时用 on the earth。课本在此用小写 earth。",
    "orig": true,
@@ -4554,11 +4554,11 @@ const StudioData={
    "zh": "月球",
    "clean": "the moon",
    "pre": "Look ",
-   "post": "!",
+   "post": "! It is so bright tonight.",
    "options": [
     "at the moon",
-    "the moon at",
-    "to moon the"
+    "the moon",
+    "at moon"
    ],
    "why": "look at 表示看，moon 前保留 the。",
    "orig": true,
@@ -4576,7 +4576,7 @@ const StudioData={
    "options": [
     "at night",
     "in night",
-    "at the nights"
+    "on night"
    ],
    "why": "泛指在夜里用 at night，晚安是 Good night。",
    "orig": true,
@@ -4612,7 +4612,7 @@ const StudioData={
    "options": [
     "sunny",
     "sun",
-    "sunnyly"
+    "sunned"
    ],
    "why": "sun 是名词，双写 n 加 y 得到形容词 sunny。",
    "orig": true,
@@ -4697,12 +4697,12 @@ const StudioData={
    "pos": "形",
    "zh": "多雪的",
    "clean": "snowy",
-   "pre": "Wear boots on ",
+   "pre": "Wear boots on cold, ",
    "post": " days.",
    "options": [
     "snowy",
     "snows",
-    "snowing a"
+    "snowed"
    ],
    "why": "snowy 修饰 days。正在下雪可说 It is snowing。",
    "orig": true,
@@ -4720,7 +4720,7 @@ const StudioData={
    "options": [
     "What is the weather like",
     "How is the weather like",
-    "What weather are"
+    "What does the weather like"
    ],
    "why": "weather 通常不可数。也可以问 How's the weather?",
    "orig": true,
@@ -4737,7 +4737,7 @@ const StudioData={
    "post": ".",
    "options": [
     "weather reports",
-    "weathers report",
+    "weathers reports",
     "weather report"
    ],
    "why": "weather 修饰 report，复数只变 report。",
@@ -4770,11 +4770,11 @@ const StudioData={
    "zh": "天气预报员",
    "clean": "weather reporter",
    "pre": "A ",
-   "post": " tells us about tomorrow's weather on TV.",
+   "post": " holds a microphone and tells us about the weather on TV.",
    "options": [
     "weather reporter",
-    "weather report",
-    "weather"
+    "weather map",
+    "weather report"
    ],
    "why": "report 是报告，reporter 是播报的人。",
    "orig": true,
@@ -4827,8 +4827,8 @@ const StudioData={
    "post": " rain.",
    "options": [
     "of",
-    "at",
-    "for to"
+    "on",
+    "from"
    ],
    "why": "a sign of 后接名词，no sign of 表示没有某事的迹象。",
    "orig": true,
@@ -4864,7 +4864,7 @@ const StudioData={
    "options": [
     "heavy rain",
     "heavily rain",
-    "big rainy"
+    "heavy rainy"
    ],
    "why": "heavy 修饰名词 rain。修饰下雨这个动作用 rain heavily。",
    "orig": true,

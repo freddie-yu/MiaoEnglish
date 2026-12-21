@@ -141,15 +141,16 @@ function adults(){
  const ask=primary()?replyCards[id][1]+'。先播放问题，请孩子用英语回答。':'请孩子听后，从两张图中找出对应的东西。';
  const aim=primary()?[`听原声，找出和问题有关的一句话。`, `合书替换一个人物、地点或时间，再说一次。`,`把昨天卡住的表达放进本周任务，独立试一次。`]:['先听英语，再独立指向图片。','模仿一个动作，轮流下指令。','放下屏幕，在家里把听过的词用一次。'];
  const wins=a.delayed.filter(e=>e.ok).length;
+ const challenge=escapeText(script.tryNext).replace(/([A-Za-z]+(?: [A-Za-z’'…]+){0,3} …\?)/g,'<span class="together" lang="en">$1</span>');
  return `<main class="wrap adult-area">
   <div class="term-head"><div><h1>家长与老师</h1><p>${escapeText(state.name)} · ${age()} · 第 ${w.index+1} 周 · 仅本机记录</p></div><div class="tab-control">${['home','teach'].map((key,ix)=>`<button data-act="t-panel" data-key="${key}" aria-pressed="${key===panel}">${ix?'备课与观察':'家庭陪练'}</button>`).join('')}</div></div>
   ${teaching?'<p class="view-hint">选周和任务只做预览，孩子的课程进度不变。</p>'+previewPicker(w,i):''}
   <div class="adult-grid">
    <article class="first-guidance"><p class="overline">${teaching?'课堂活动 · '+w.title:'今晚陪练 · 先试 2 分钟'}</p><h2>${d.name}</h2>
-   ${teaching?`<p class="observe-target"><b>观察目标</b> ${script.tryNext}</p><p>${d.doit===script.tryNext?'':d.doit}</p>`:`<div class="adult-script">
+   ${teaching?`<p class="observe-target"><b>观察目标</b> ${challenge}</p><p>${d.doit===script.tryNext?'':d.doit}</p>`:`<div class="adult-script">
     <div class="family-opening"><span>你先说</span>${play(script.sound,'听提问')}</div>
     <b lang="en">${script.ask}</b>
-    <p><strong>${primary()?'换个条件再试':'等孩子试一试'}</strong>${script.tryNext}</p>
+    <p><strong>${primary()?'换个条件再试':'等孩子试一试'}</strong>${challenge}</p>
     <details><summary>听听可以怎么答</summary><div class="teacher-example"><span lang="en">${script.model}</span>${play(script.demo,'听示例')}</div></details>
    </div>`}
    ${teaching?`${d.clip?btn('pages','四上 · 第 '+d.pp.join('、')+' 页','text-btn',d.pp.join(',')):''}<div class="teaching-steps">${aim.map((l,n)=>`<p><b>${primary()?[5,7,8][n]:[3,4,5][n]} 分钟</b>${l}</p>`).join('')}</div><p>本周作品 · ${w.work}</p>${teachingAudio(i,d)}`:''}

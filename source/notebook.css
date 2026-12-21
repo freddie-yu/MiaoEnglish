@@ -151,7 +151,9 @@ button.st-isle:hover{background:#dcf3cb;transform:translateY(-2px)}
 .st-answers .st-choice:disabled{opacity:1;background:#f6f3e9;color:#736047}
 .st-answers .st-choice.right{background:#ddf5de;border-color:#72b98f;color:#095740}
 .st-answers .st-choice.miss{background:#ffefcc;border-color:#dfa23c;color:#784415}
-.st-answers .st-choice:hover:not(:disabled){transform:translateY(-2px)}
+.st-answers .st-choice:hover:not(:disabled,.miss){border-color:#8caa94;transform:translateY(-2px)}
+.st-answers .st-choice.miss:not(:disabled){background:#fff1cf;border-color:#dd9e35;color:#75431b;box-shadow:none}
+.st-answers .st-choice:focus-visible{outline:3px solid #047065;outline-offset:3px}
 .st-main .st-explain{padding:18px 22px;margin-top:18px}
 .st-main .st-explain p{margin:8px 0 15px}
 .st-bar,.st-main .st-bar{background:#ebe9d6;height:10px;border-radius:50px}
@@ -477,4 +479,19 @@ dialog#modal .st-band :is(h2#dialog-title,h2#st-test-title){
  #st-postcard{padding:12px}
  #st-postcard b{font-size:1.14rem}
 }
+.st-use-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.st-folio .st-use-top .st-btn{font-size:.93rem;min-height:44px;padding:8px 12px}
+.st-help-control,.st-coach{margin-top:17px}
+.st-coach{display:grid;gap:10px;background:#fff1ce;color:#76481b;text-align:left;border-radius:20px;padding:16px 20px;line-height:1.6;scroll-margin-bottom:24px}
+.st-coach small{font-size:.91rem;font-weight:650;color:#75431b}
+.st-coach p{margin:9px 0 0}
+.st-coach .st-btn.st-tint{background:#fffdf4;min-height:44px;justify-self:start}
+.st-main .st-source-lines{margin-top:10px;padding:12px 14px;background:var(--sheet,#fffdf6);border:1px solid #e1dbbd;border-radius:16px;text-align:left;color:var(--ink)}
+.st-main .st-source-lines small{font-size:.93rem;color:#775422}
+.st-main .st-source-lines .st-transcript{display:flex;align-items:center;gap:9px;padding:9px 0;line-height:1.55;font-weight:680;font-size:1.11rem}
+.st-main .st-source-lines .st-transcript .st-mini{flex:none;width:44px;min-width:44px;min-height:44px}
+.st-explain details summary{cursor:pointer;text-align:left;min-height:44px;color:#066356;font-size:1rem;padding:8px 0;font-weight:750}
+.st-explain .st-row{margin-top:12px}
+@media (max-width:480px){.st-main .st-source-lines{padding:12px 10px}.st-coach{padding:13px 15px}.st-main .st-source-lines .st-transcript{font-size:1.06rem}}
+
 

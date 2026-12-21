@@ -85,7 +85,19 @@ for(const [k,t] of C.ports.entries()){
    for(const type of ['Item','Word','Task','End'])audio('shore'+type+k)
 }
 assert.equal(fresh.size,172)
-for(const id of fresh)audio('shoreLine'+id)
+let guided=0
+for(const id of fresh){
+ audio('shoreLine'+id)
+ for(const alt of id<142?[false,true]:[false]){
+   const [prompt,answer,b,c,why]=C.problem(id,alt),clue=C.first(id,alt)
+   assert(clue&&clue.length>6&&clue!==why&&!clue.includes('___'),String(id))
+   assert.equal(prompt.split('___').length,2)
+   assert.equal(new Set([answer,b,c].map(o=>normalize(o+(alt?C.caseLabel(id,o):'')))).size,3,'Unique, including screen reader names: '+id)
+   if(alt)audio('shoreUse'+id)
+   guided++
+ }
+}
+assert.equal(guided,314)
 const past=Object.assign(H.db().mem,{0:{due:0,weak:true,last:100,port:0,alternate:false}})
 const review=H.build(29).tasks.find(t=>t.review)
 assert(review?.id===0&&review.alternate)
