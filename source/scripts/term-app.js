@@ -162,7 +162,7 @@ function adults(){
     <p class="small">观察一次实际表达。记录与程序答题分开，随时可改。</p>
     <div class="observe-choices">${['自己说出','跟着提示说','下次再试'].map((txt,j)=>`<button data-act="t-observe" data-key="${id}" data-idx="${j}" aria-pressed="${s.observations[id]?.value===j}">${txt}</button>`).join('')}</div></article>
    ${primary()?'<article class="wide studio-report-row">'+Studio.report(w.unit)+'</article>':''}
-   <article class="wide"><div class="term-head"><h2>隔周还会用吗？</h2>${btn('print','打印本页','outline-btn')}</div><p>${a.delayed.length?`有 ${a.delayed.length} 次练习满足条件，其中 ${wins} 次首次答对。`:'还没有相隔满 7 天的换题记录。'} 同一项距上次练习满 7 天，题目换了语境，才计入。${primary()?'补句和拼写分别标记。':'听懂选图与自己开口分开看。'}</p>
+   <article class="wide"><div class="term-head"><h2>主课的隔周复习</h2>${btn('print','打印本页','outline-btn')}</div><p>${a.delayed.length?`有 ${a.delayed.length} 次练习满足条件，其中 ${wins} 次首次答对。`:'主课还没有相隔满 7 天的换题记录。'} 同一项距上次练习满 7 天，题目换了语境，才计入。${primary()?'补句和拼写分别标记。':'听懂选图与自己开口分开看。'}</p>
    <div class="metric-cards">${[[completed(),'完成主课'],[a.works.length,'自报做过生活任务'],[a.weak.length,'有过困难，待再试'],[a.recovered.length,'提示后隔天换题答对']].map(x=>`<div><strong>${x[0]}</strong>${x[1]}</div>`).join('')}</div>
    ${oldAndNew()}${primary()&&Object.values(s.days).some(r=>r.chapter!=null)?`<h3>蓝皮书的故事</h3><p>读完 ${Object.values(s.days).filter(r=>r.chapter!=null).length} 章，其中 ${Object.values(s.days).filter(r=>r.chapter).length} 章在最近一次阅读时首次答对。可自行选择听读。</p>`:''}
    <h3>近期练习</h3>${s.log.length?s.log.slice(-8).reverse().map(evidence).join(''):'<p>练过第一题，这里就有具体记录。</p>'}
@@ -202,8 +202,17 @@ function exportRecords(){
   const s=state.studio;
   for(const [id,m] of Object.entries(s.mem)){
    const t=StudioData.terms[id];if(!t)continue;
-   if(m.use)cells.push([new Date(m.use).toLocaleString('zh-CN'),pathLabels[route],2*t.u+2,'',t.en,t.pre+t.options[0]+t.post,'单元用法已完成']);
-   cells.push([m.spell?new Date(m.spell).toLocaleString('zh-CN'):'',pathLabels[route],2*t.u+2,'',t.en,m.recovered?'曾用提示，后独立完成':m.weak?'需要再练':'',m.spell?'独立拼对':'尚待独立拼写'])
+   const push=(at,detail,title,gap='',changed='')=>cells.push([at?new Date(at).toLocaleString('zh-CN'):'',pathLabels[route],2*t.u+2,'',t.en,detail,title,gap,'',changed,'','','','','文字'])
+   const usage=m.useEvidence,spelling=m.spellEvidence
+   if(m.use){
+     const source=m.useIsland??(!m.usageMiss&&m.lastIsland)
+     const proof=usage?.at===m.use
+     push(m.use,Studio.exampleOf(id,source).line,m.usageMiss?'单元用法上次答对，待再练':proof?'单元用法隔周换句答对':'单元用法已完成',proof?usage.gap:'',proof?'是':'')
+     if(usage&&!proof)push(usage.at,Studio.exampleOf(id,usage.island).line,'单元用法隔周换句答对',usage.gap,'是')
+   }else if(m.usageMiss)push(null,'需要再练','单元用法待独立完成')
+   const noted=spelling&&spelling.at===m.spell
+   push(m.spell,m.assistedAfter?'需要再练':m.recovered?'曾用提示，后独立完成':'',!m.spell?'尚待独立拼写':noted?'隔周独立拼对':'独立拼对',noted?spelling.gap:'')
+   if(spelling&&!noted)push(spelling.at,'','隔周独立拼对',spelling.gap)
   }
   for(const [key,r]of Object.entries(s.lines)){
    const [b,i]=key.split('-').map(Number),book=StudioData.books[b];

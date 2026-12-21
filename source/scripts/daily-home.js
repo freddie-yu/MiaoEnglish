@@ -84,8 +84,11 @@ function latestPractice(){
  if(primary()){
    for(const [id,m] of Object.entries(state.studio?.mem||{})){
      const v=StudioData.terms[id];
-     if(m.spell&&!m.weak)choices.push({at:m.spell,name:m.retained?'隔了一周，还能拼出来':m.recovered?'从需要提示到自己拼对':'你自己拼对了这个词',text:v.en,sound:'vocab'+id,u:v.u});
-     if(m.use&&!m.usageMiss)choices.push({at:m.use,name:'你会把它放进句子里了',text:v.pre+v.options[0]+v.post,sound:'shoreUse'+id,u:v.u})
+     if(m.spell&&!m.assistedAfter)choices.push({at:m.spell,name:m.spellEvidence?.at===m.spell?'隔了一周，还能拼出来':m.recovered?'从需要提示到自己拼对':'你自己拼对了这个词',text:v.en,sound:'vocab'+id,u:v.u});
+     if(m.use&&!m.usageMiss){
+       const {line,sound}=Studio.exampleOf(id,m.useIsland??m.lastIsland)
+       choices.push({at:m.use,name:m.useEvidence?.at===m.use?'隔周换一句，你还会用':'你会把它放进句子里了',text:line,sound,u:v.u})
+     }
    }
    for(const [k,l] of Object.entries(state.studio?.lines||{})){
      const [b,n]=k.split('-').map(Number);

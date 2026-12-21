@@ -510,5 +510,13 @@ dialog#modal .st-band :is(h2#dialog-title,h2#st-test-title){
 @media(max-width:360px){
  .st-main .st-keys.wide-keys{margin-inline:-9px}
 }
+.st-report .st-recall{border-radius:16px;background:#edf6e8;margin:16px 0 10px;padding:16px 18px;color:#284c40;line-height:1.5}
+.st-report .st-recall strong{display:block;font-size:1.035rem;margin-bottom:9px}
+.st-report .st-recall>div{display:flex;align-items:baseline;gap:12px;margin:8px 0;line-height:1.4}
+.st-report .st-recall small{flex:0 0 auto;color:#446757;font-size:.88rem;font-weight:700}
+.st-report .st-recall [lang=en]{font-size:1.13rem;font-weight:750;overflow-wrap:anywhere}
+.st-report .st-recall mark{background:#ffebaa;color:#583b17;border-radius:.33em;padding-inline:.12em}
+.st-report .st-recall button{margin-top:5px;background:#fffef8}
+@media(max-width:420px){.st-report .st-recall{padding:15px 13px}.st-report .st-recall>div{gap:9px}}
 
 

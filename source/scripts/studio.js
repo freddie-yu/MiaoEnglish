@@ -65,9 +65,25 @@ function evidence(){
  ${resumeLink()}
  </section>`
 }
+// Use the same sentence and recording in the exercise, the family view and export.
+function exampleOf(id,island=false){
+ const [sentence,answer]=ShoreBook.problem(id,!island)
+ return {line:sentence.replace('___',answer),html:sentence.replace('___','<mark>'+answer+'</mark>'),sound:(island?'shoreLine':'shoreUse')+id}
+}
+function latestTransfer(ids){
+ const id=ids.filter(i=>mem(i).useEvidence).sort((a,b)=>mem(b).useEvidence.at-mem(a).useEvidence.at)[0]
+ if(id==null)return ''
+ const {gap,island}=mem(id).useEvidence
+ const before=exampleOf(id,!island),after=exampleOf(id,island)
+ return `<section class="st-recall"><strong>隔了 ${gap} 天，还会用 ${terms[id].en}</strong>
+ <div><small>上次</small><span lang="en">${before.html}</span></div>
+ <div><small>再试</small><span lang="en">${after.html}</span></div>
+ ${useSound(id,'听这次的句子',island)}</section>`
+}
 function report(no){
  const recovered=all.filter(id=>mem(id).recovered),retained=all.filter(id=>mem(id).retained),transfer=all.filter(id=>mem(id).useRetained),weak=all.filter(id=>mem(id).weak)
  return `<section class="st-report"><h2>四上 · 单元掌握记录</h2><p>跟读复原 ${Object.keys(db().lines).length} 句，其中录音回听 ${Object.values(db().lines).filter(l=>l.mode==='record').length} 句。其余由孩子或同伴确认开口。理解题 ${Object.keys(db().q).length} / 100。</p><p>独立拼对 ${all.filter(id=>mem(id).spell).length} / ${all.length} · 从提示到独立 ${recovered.length} · 一周后仍能拼对 ${retained.length}${transfer.length?` · 隔周换句也会用 ${transfer.length}`:''}</p>
+ ${latestTransfer(transfer)}
  ${weak.length?`<p>下次一起试　${weak.slice(0,12).map(id=>btn('card',terms[id].en,id,'st-mini')).join(' ')}</p>`:''}<details><summary>查看 10 个单元</summary>${units.map((ids,n)=>{const s=info(n);return `<p>${btn('map','Unit '+(n+1),n,'st-mini')} 跟读 ${s.read}/${s.max}　理解 ${s.qa}/10　用法 ${s.use}/${s.total}　拼写 ${s.typed}/${s.total}　${complete(n)?'已通关':''}</p>`}).join('')}<small>独立拼对指在一轮中无提示、无错字完成。跟读记录包含听完、开口确认和句子还原，未进行发音评分。周课表记录到课学习，单元通关另按以上四项核验。</small></details>${entry(no)}</section>`
 }
 function lessonLink(d){
@@ -640,7 +656,7 @@ function markAssisted(){
  if(quiz.help)return
  if(!quiz.reading){
    const m=db().mem[quiz.id]??={}
-   m.usageMiss=true;m.weak=true;m.lastIsland=!!quiz.island;m.useRetained=false
+   m.usageMiss=true;m.weak=true;m.lastIsland=!!quiz.island;m.useRetained=false;delete m.useEvidence
    m.useLevel=0;m.useDue=Date.now()+10*60000
  }
 }
@@ -667,13 +683,16 @@ function choice(i){
    if(reading)db().q[key(b,id)]=Date.now()
    else {
      const m=db().mem[id]??={},now=Date.now(),changed=!!m.lastIsland!==!!quiz.island
-     if(m.use&&now-m.use>=7*day&&!m.usageMiss&&changed)m.useRetained=true
+     if(m.use&&now-m.use>=7*day&&!m.usageMiss&&changed){
+       m.useRetained=true
+       m.useEvidence={at:now,gap:Math.floor((now-m.use)/day),island:!!quiz.island}
+     }
      if(!m.useDue||m.usageMiss||now-(m.useLast||m.use)>=day){
        m.useLast=now
        m.useLevel=Math.min(reviewIntervals.length,(m.useLevel||0)+1)
        m.useDue=now+reviewIntervals[m.useLevel-1]*day
      }
-     m.use=now;m.lastIsland=!!quiz.island;m.usageMiss=false;m.weak=!!m.assistedAfter
+     m.use=now;m.lastIsland=m.useIsland=!!quiz.island;m.usageMiss=false;m.weak=!!m.assistedAfter
    }
  }
  chime('good');paint()
@@ -704,7 +723,7 @@ function nextSpell(){
 function assist(id){
  round.help=true
  let m=db().mem[id]??={}
- m.weak=true;m.assisted=true;m.assistedAfter=true;m.retained=false;m.due=Date.now()+10*60000;m.level=0;persist()
+ m.weak=true;m.assisted=true;m.assistedAfter=true;m.retained=false;delete m.spellEvidence;m.due=Date.now()+10*60000;m.level=0;persist()
 }
 function spellPanel(){
  const r=round,t=terms[r.id]
@@ -776,7 +795,10 @@ function letter(k){
   }else{
    if(m.assistedAfter){r.recovered.push(id);m.recovered=true}
    m.firstSpell??=m.spell||now
-   if(m.spell&&now-m.spell>=7*day&&!m.assistedAfter)m.retained=true
+   if(m.spell&&now-m.spell>=7*day&&!m.assistedAfter){
+     m.retained=true
+     m.spellEvidence={at:now,gap:Math.floor((now-m.spell)/day)}
+   }
    m.assistedAfter=false
    m.weak=!!m.usageMiss;m.spell=now
    if(!m.last||now-m.last>=day||m.assisted&&m.level===0){
@@ -944,6 +966,6 @@ document.addEventListener('change',e=>{
  if(e.target.id==='st-unit')startMap(+e.target.value,onWordPage)
  if(e.target.id==='st-archive'){stopAll();q('#st-audio').src=audioURL('tb'+e.target.value)}
 })
-return {entry,evidence,report,lessonLink,exitLink,todayLink,action,render,complete,info,grant,back,pending,resumeLink,suspend,savePoint,infoFor:info,titles,due,returnToUnit,onWords:()=>onWordPage}
+return {entry,evidence,exampleOf,report,lessonLink,exitLink,todayLink,action,render,complete,info,grant,back,pending,resumeLink,suspend,savePoint,infoFor:info,titles,due,returnToUnit,onWords:()=>onWordPage}
 })();
 
