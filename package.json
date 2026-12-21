@@ -8,7 +8,7 @@
   "scripts": {
     "restore": "node tools/restore.cjs",
     "build": "node tools/build.cjs",
-    "test": "node tools/build.cjs && node tools/browser-test.cjs",
+    "test": "node tools/release-test.cjs && node tools/build.cjs && node tools/browser-test.cjs",
     "offline": "npm run restore && node source/pack.cjs",
     "plan": "node source/lesson-plan.cjs"
   },

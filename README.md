@@ -42,7 +42,7 @@ npm test
 
 ## 发布
 
-默认分支为 master。每次推送和 PR 都会运行 GitHub Actions。Vercel 项目 miaoenglish-web 与仓库相连，其他分支生成预览，master 自动构建正式试用站。生产构建会向 GitHub 公开接口核对当前提交的 CI 结果，只有相同提交的测试成功才会放行。检查失败或超时会保留上个正常版本。无需把 Vercel 凭据放入仓库。
+默认分支为 master。每次推送和 PR 都会运行 GitHub Actions。Vercel 项目 miaoenglish-web 与仓库相连，其他分支生成预览，master 自动构建正式试用站。生产构建会向 GitHub 公开接口核对当前提交的 CI 结果，只有相同提交的测试成功才会放行。检查失败或超时会保留上个正常版本。CI 任务最长运行 10 分钟，发布检查最多等 12 分钟，给排队与结果同步留出时间。无需把 Vercel 凭据放入仓库。
 
 GitHub 状态接口被限流、网络超时或测试失败时，先检查 Actions 和 Vercel 构建日志。修复后重新推送，或在该提交的 CI 成功后重新部署。查看 [version.json](https://miaoenglish-web.vercel.app/version.json) 可对照生产提交与构建指纹。
 
