@@ -4,6 +4,7 @@ const shuffled=arr=>{
   const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a
 };
 function startRun(review){
+  ClassicBack.clear();
   const l=unit();
   if(!run()){
     const picks=l.keys.map((k,i)=>shuffled(l.keys.filter((_,j)=>j!==((i+3)%4))));
@@ -32,10 +33,10 @@ function target(){
 }
 function progress(){
   const r=run(),n=solved(r),max=totalSteps(r);
-  return `<button data-act="pause" class="round" title="暂停学习" aria-label="暂停学习">${icon('close',26)}</button>
+  return `${Steps.prev((r.previous||[]).length?'上一题':'返回')}
   <div class="stepper" role="progressbar" aria-label="本课进度" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="${max}">
     <div class="segments">${Array.from({length:max},(_,i)=>`<i class="${i<n?'clear':i===n&&!r.done?'current':''}"></i>`).join('')}</div><span>${n} / ${max}</span>
-  </div>${moreSettings}`
+  </div><aside>${moreSettings}<button data-act="pause" class="round" title="暂停学习" aria-label="暂停学习">${icon('pause',22)}</button></aside>`
 }
 function practice(){
   const active=phase();
@@ -56,9 +57,10 @@ function practice(){
 function drawTask(autoplay=false){
   const r=run(),w=target(),p=phase();
   if(p===3)return drawReading(autoplay);
+  if(state.readInstead&&!r.done&&p<2)r.assisted=true;
   q('.study-top').innerHTML=progress();
   q('#task').innerHTML=[pictureTask,soundTask,puzzleTask][p](r,w);
-  if(autoplay&&state.auto&&!r.done&&(p!==2||r.step===8))speak(w.key+(p===2?'_s':''))
+  if(autoplay&&state.auto&&!state.readInstead&&!r.done&&(p!==2||r.step===8))speak(w.key+(p===2?'_s':''))
 }
 function helpText(w){
   const p=phase();
@@ -83,7 +85,7 @@ function panel(r,w){
 }
 function pictureTask(r,w){
   if(unit().pair?.includes(r.step))return hearTwo(r,w);
-  return `<h1>听一听，选出对应的图片</h1>
+  return `<h1>${state.readInstead?w.en:'听一听，选出对应的图片'}</h1>
     <div class="listen-word">${hear(w.key,29)}<strong lang="en">${w.en}</strong><button class="slower" data-act="slow" data-key="${w.key}">慢速听</button></div>
     ${learningCue(w)}<div class="choices">${r.picks[r.step].map((k,i)=>{
       const v=words[k],yes=k===w.key&&r.done;
@@ -92,7 +94,7 @@ function pictureTask(r,w){
 }
 function soundTask(r,w){
   const found=Object.keys(r.ear);
-  return `<div class="listen-intro"><h1>小喵说的是哪个？</h1><p>听单词，点一下岛上的东西。</p></div>
+  return `<div class="listen-intro"><h1>${state.readInstead?w.en:'小喵说的是哪个？'}</h1><p>${state.readInstead?'看单词':'听单词'}，点一下岛上的东西。</p></div>
    <div class="hear-group"><button class="hear-now" data-key="${w.key}" data-act="play">${icon('speaker',25)}再听一遍</button><button class="slower" data-key="${w.key}" data-act="slow">慢速听</button></div>
    <div class="small-choices" aria-label="也可以按下方图片来选择">${unit().keys.map((k,i)=>`<button class="pick-icon ${r.wrong===k?'oops':''} ${found.includes(k)?'got':''}" data-act="answer" data-key="${k}" ${r.done?'disabled':''} aria-label="${i+1} ${words[k].zh}">${pic(k)}${found.includes(k)?`<i>${icon('check',13)}</i>`:''}</button>`).join('')}</div>
    ${panel(r,w)}`
@@ -115,7 +117,7 @@ function markResult(what){
   stopAll();chime('good');
   if(phase()===1)scene?.found(w.key);
   persist();drawTask();
-  if(state.auto&&what!=='ear')speak(w.key+(what==='puzzle'?'_s':''));
+  if(state.auto&&!state.readInstead&&what!=='ear')speak(w.key+(what==='puzzle'?'_s':''));
   const next=q('[data-act="next"]');
   if(next&&next.getBoundingClientRect().bottom>innerHeight)next.scrollIntoView({behavior:state.quiet?'auto':'smooth',block:'nearest'});
 }
@@ -123,9 +125,10 @@ function answerWord(k){
   if(page!=='study'||!run()||modal.open||phase()>1)return;
   const r=run(),w=target();
   if(r.done){speak(k);return}
+  if(!ClassicBack.ready(w.key))return;
   if(w.key===k){markResult(phase()===0?'read':'ear');return}
   r.assisted=true;r.wrong=k;persist();drawTask();
-  if(state.auto)speak(w.key,{slow:true})
+  if(state.auto&&!state.readInstead)speak(w.key,{slow:true})
 }
 function place(idx){
   const r=run(),w=target();if(r.done)return;
@@ -141,12 +144,14 @@ function place(idx){
 }
 function goNext(){
   const r=run();if(!r?.done)return;
+  if(ClassicBack.forward(r))return;
+  ClassicBack.remember(r);
   if(extraActive()){moveOutsideExtra(r);return}
   if(r.step===9||(r.review&&r.step===7)){
     recap={at:Date.now(),u:state.unit,ear:r.ear,read:r.read,story:r.story,typing:r.typing,built:r.review?null:r.built,target:unit().keys[unit().build[1]]};
-    state.history.push(recap);delete state.runs[state.unit];persist();celebrate=true;go('win');return
+    state.lastTrip={at:recap.at,record:r};state.history.push(recap);delete state.runs[state.unit];persist();celebrate=true;go('win');return
   }
-  const old=phase();r.step++;r.done=false;r.chosen=0;r.hint=false;r.wrong=null;r.assisted=false;
+  const old=phase();r.listenedKey=null;r.step++;r.done=false;r.chosen=0;r.hint=false;r.wrong=null;r.assisted=false;
   if(extraActive())openExtra();
   stopAll();persist();
   if(phase()!==old){go('study');return}
@@ -185,7 +190,7 @@ document.addEventListener('keydown',e=>{
   if(page!=='study')return;
   if(e.key==='Escape'){takeBreak();return}
   if(phase()===4)return;
-  if(e.key==='Enter'&&run().done&&document.activeElement===document.body){goNext();return}
+  if(e.key==='Enter'&&run().done&&['BODY','MAIN'].includes(document.activeElement.tagName)){goNext();return}
   const digit=Number(e.key);
   if(digit>0&&digit<5)qa('.choice,.pick-icon,.tile,.reply')[digit-1]?.click()
 })
@@ -204,7 +209,7 @@ function finishView(){
   const intro=!h.built?'听力复习完成':doneAll?'六座小岛都亮了！':l.scene+'亮了！';
   root.innerHTML=`<main class="finale${celebrate?' new':''}">
    <div class="night-sky"></div><div class="stars"></div>
-   <div class="win-top"><button data-act="home">${icon('home',20)}学习首页</button><span><button data-act="inspect" aria-pressed="false">${icon('cube',20)}探索小岛</button>${moreSettings}</span></div>
+   <div class="win-top">${recap.at===state.lastTrip?.at?Steps.prev('回看上题'):''}<button data-act="home">${icon('home',20)}学习首页</button><span><button data-act="inspect" aria-pressed="false">${icon('cube',20)}探索小岛</button>${moreSettings}</span></div>
    <div class="victory"><section class="unlocked"><div class="win-title"><small>${icon('spark',20)}${celebrate?intro:l.scene}</small><h1 lang="en">${count===4?'Fantastic!':'Well done!'}</h1></div>
    <div id="reward-island"></div>
    <div class="play-guide"><span>${icon('drag',19)}左右拖动，点物品听英语</span><button data-act="fireworks" title="再放一次烟花">${icon('spark',19)}放烟花</button></div>

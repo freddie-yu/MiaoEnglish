@@ -5,7 +5,7 @@ const entries=require('../media/index.json');
 const hash=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const seen=new Set();
 for(const [key,meta] of Object.entries(entries)){
- assert(/^[a-z]+-\d\d\.tar\.gz$|^(three\.min\.js|nunito\.woff2)$/.test(key),'Invalid media container');
+ assert(/^[a-z]+-\d\d\.tar\.gz$|^(three\.min\.js|nunito\.woff2|noto-sc\.woff2)$/.test(key),'Invalid media container');
  const buf=fs.readFileSync(path.join(media,key));
  assert.equal(hash(buf),meta.sha256,`Checksum failed for ${key}`);
  if(!meta.files){fs.writeFileSync(path.join(source,'lib',key),buf);continue}

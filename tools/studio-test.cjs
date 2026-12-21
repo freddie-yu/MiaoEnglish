@@ -1,8 +1,8 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const text=n=>fs.readFileSync('source/scripts/'+n+'.js','utf8')
-const context={state:{},document:{addEventListener(){}},window:{}}
-const model=vm.runInNewContext(['course','paths','resources','phonics','term-sounds','studio-sounds','studio-data','studio-print','studio-plan','studio'].map(text).join('\n')+`
+const context={state:{},document:{addEventListener(){}},window:{addEventListener(){}}}
+const model=vm.runInNewContext(['course','paths','resources','phonics','term-sounds','studio-sounds','studio-data','studio-print','studio-plan','outfit','studio'].map(text).join('\n')+`
 ;({Studio,StudioData,PrintPassages,partsFor,tonesUS,studioPlan})`,context)
 const {Studio,StudioData:{terms,books,units,labels},PrintPassages,partsFor,tonesUS}=model
 assert.equal(books.length,20)

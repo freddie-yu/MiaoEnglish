@@ -149,62 +149,7 @@ function make(host,opt={}){
       path(tail,skin,[[0,0,0],[.89,-.19,-.06],[1.44,.31,0],[1.61,.81,.1]],.19);
       ball(tail,cream,1.59,.8,.1,.21,.243,.206);batch(tail);
       // Child objects are batched with their parent so they move with the head and paws.
-  if(kitty&&opt.wear){
-   const {hat,neck,ears,eyes}=opt.wear;
-   if(hat){
-    const hatGroup=group(h,-.11,1.02,.15);hatGroup.rotation.z=.12;
-    const color=({1:0x283f83,4:0xf76a8c,6:0xb66e3d,7:0xfff1da,10:0xffc32e})[hat]
-    if(hat===1){
-     cyl(hatGroup,color,0,.02,0,.56,.56,.32)
-     box(hatGroup,0x354877,0,.19,0,1.22,.095,1.22,.04).rotation.y=.72
-     path(hatGroup,gold,[[0,.26,0],[.75,.25,.09],[.83,.11,.11],[.83,-.22,.12]],.028)
-     ball(hatGroup,gold,.83,-.23,.12,.065,.14,.065)
-     star(hatGroup,0,.035,.58,.116,gold)
-    }else if(hat===4){
-     cyl(hatGroup,color,0,.31,0,.012,.52,1.03)
-     for(let j=0;j<3;j++)ring(hatGroup,0xfff0b6,0,-.1+j*.235,0,.47-j*.116,.047).rotation.x=pi/2
-     ball(hatGroup,gold,0,.88,0,.146)
-    }else{
-     ball(hatGroup,color,0,.035,0,.648,.36,.64)
-     cyl(hatGroup,color,0,-.096,0,.58,.86,.189)
-     if(hat===6){
-      cyl(hatGroup,0x593b22,0,.42,0,.06,.08,.22).rotation.z=-.25
-      ball(hatGroup,0x67a23d,.19,.48,.13,.242,.09,.115).rotation.z=.38
-      for(let j=0;j<12;j++)ball(hatGroup,0xeeb265,.61*Math.sin(tau*j/12),.085,.61*Math.cos(tau*j/12),.055)
-     }else if(hat===7){
-      for(let i=0;i<10;i++)ball(hatGroup,white,.57*Math.sin(tau*i/10),.057,.57*Math.cos(tau*i/10),.148)
-      ball(hatGroup,red,.07,.4,.1,.2,.223,.19)
-      ball(hatGroup,0x58ac42,.1,.607,.15,.158,.048,.106)
-     }else{
-      ;[0xee6577,0xff9e42,0x83cf6a,blue].forEach((col,i)=>ring(hatGroup,col,0,.03,.65,.22-i*.05,.028,pi))
-      ball(hatGroup,white,-.2,.03,.66,.105,.06,.05)
-      ball(hatGroup,white,.2,.03,.66,.105,.06,.05)
-     }
-    }
-   }
-   if(eyes){
-    for(let i of [-1,1])ring(h,0x473c86,i*.49,.112,1.122,.345,.042)
-    box(h,0x473c86,0,.153,1.125,.27,.064,.063,.02)
-    star(h,.717,.36,1.175,.117,gold)
-   }
-   if(ears){
-    ring(h,0x944e3b,0,.14,-.09,1.27,.066,pi)
-    for(let i of [-1,1]){
-     ball(h,0x97553c,i*1.198,.237,.12,.282,.434,.46)
-     ball(h,0xffc896,i*1.229,.257,.435,.188,.265,.159)
-     ball(h,navy,i*1.227,.282,.58,.068)
-    }
-   }
-   if(neck===2||neck===11){
-    for(const i of [-1,1])ball(g,neck===2?0xe74365:0x8e65e9,i*.247,.889,.91,.29,.214,.117).rotation.z=i*.19
-    star(g,0,.89,1.05,.159,gold)
-   }else if(neck===5){
-    slab(g,0x25bdb2,[[-.51,1.05],[.51,1.05],[0,.443]],.909,.04,.02)
-    path(g,white,[[-.38,.97,.98],[0,.562,.98],[.38,.97,.98]],.041)
-   }else if(neck===8){
-    ring(g,gold,0,.75,.958,.23,.051);ball(g,0x14ba8b,0,.75,.965,.214,.214,.075);star(g,0,.75,1.051,.123,white)
-   }
-  }
+  if(kitty&&opt.wear)Outfit.mount(opt.wear,{head:h,body:g},{group,box,cyl,ball,ring,star,slab,path,white,gold,red,blue,navy,pi,tau});
       head=h;[leftPaw,rightPaw]=arms;batch(h);batch(g);arms.forEach(batch)
     }
     return groupBody
@@ -367,10 +312,13 @@ function make(host,opt={}){
     }
   }
   const bookMaps=[];
+  const brushes={group,box,ball,cyl,ring,path,slab,star};
   function object(p,key){
     const a=group(p),b=group(a);
+    const miniature=opt.miniatures?.[key];
+    if(miniature)return object(p,miniature)
     if(opt.labels?.[key]){
-      const idx=Object.keys(opt.labels).indexOf(key),color=[0x3284ef,0xe96c50,0x24b694,0x9862db][idx%4];
+      const idx=Object.keys(opt.labels).indexOf(key),color=[0x198480,0xc9533a,0x338560,0x8864a2][idx%4];
       box(b,color,0,0,-.12,1.84,1.5,.16,.085);
       box(b,0xfff5d1,.04,0,.012,1.66,1.35,.18,.06);
       box(b,color,0,0,.158,1.84,1.5,.136,.078);
@@ -488,7 +436,7 @@ function make(host,opt={}){
         }
         box(b,0xaddef5,.931,-.225,0,.085,.109,.797,.041);b.rotation.y=-.337;break
       }
-      default:extraShape(b,key)
+      default:if(HarborArt.keys.includes(key))HarborArt.craft(b,key,brushes);else extraShape(b,key)
     }
     batch(a);return a
   }
@@ -520,7 +468,7 @@ function make(host,opt={}){
     batch(p);loops.push([p,x,y])
   }
   function build(){
-    const base=group(world),cover=[0x91d852,0x5ed8a1,0x8fda64][u%3];
+    const base=group(world),cover=[0x75cd90,0xb5d56a,0x7edcc9,0xf2aa86,0x67cbba,0xe6b653,0xacd37d,0xbada6a,0x98b8ef,0xa6dfed][opt.theme]||[0x91d852,0x5ed8a1,0x8fda64][u%3];
     // Rounded, terraced floating island with a grassy shelf and pebble edges.
     cyl(base,0xc87e4e,0,-.69,0,4.73,3.63,1.078,56).scale.z=.807;
     ball(base,0xc47b55,0,-.925,0,3.94,.767,3.08);
@@ -535,8 +483,13 @@ function make(host,opt={}){
       if(win)ball(base,j%2?0xffdf3d:0xff9e2e,4.6*X,-.566,3.78*Z,.109)
     }
     const leaves=[[0x49b54e,0x72c33e],[0x2bafa2,0x54c481],[0xfa83ac,0xd772ec]][u%3];
-    tree(base,-2.86,-1.87,1.064,leaves[0]);tree(base,-3.9,-1.141,.64,leaves[1]);
-    tree(base,3.69,-1.23,.83,leaves[0]);tree(base,2.56,-2.193,.999,leaves[1]);
+    if(Number.isInteger(opt.theme)){
+      HarborArt.landmarks(base,opt.theme,brushes)
+      tree(base,-3.84,-1.437,.48,leaves[1]);tree(base,3.85,-1.336,.504,leaves[0])
+    }else{
+      tree(base,-2.86,-1.87,1.064,leaves[0]);tree(base,-3.9,-1.141,.64,leaves[1]);
+      tree(base,3.69,-1.23,.83,leaves[0]);tree(base,2.56,-2.193,.999,leaves[1]);
+    }
     for(let side of [-1,1]){
       for(let j=0;j<5;j++){
         ball(base,j%2?0x27a55e:0x60c457,(1.28+j*.698)*side,.198,-1.22+.13*j,.497,.423,.54);
@@ -749,14 +702,16 @@ function simple(host,opt){
   const {model,select,unit:u,solved=[]}=opt;
   if(opt.studio){
     host.innerHTML='<div class="st-fallback">'+pic('face')+'<span>'+[opt.wear?.hat?'♛':'',opt.wear?.eyes?'◉ ◉':'',opt.wear?.neck?'★':''].join(' ')+'</span></div>'
+  }else if(Number.isInteger(opt.theme)&&!model&&!opt.illustrations){
+    host.innerHTML='<div class="sh-static">'+pic('shore-isle'+opt.theme,'','立体小岛静态图')+'</div>';
   }else if(opt.theater){
     if(opt.labels){
       host.innerHTML='<div class="theater-grid">'+opt.ensemble.map(k=>'<button data-act="t-showBook" data-key="'+k+'">'+opt.labels[k]+'</button>').join('')+'</div>'
     }else host.innerHTML='<div class="theater-grid">'+(opt.ensemble||Object.keys(words)).map(k=>'<button data-act="spot" data-key="'+k+'" aria-label="'+words[k].zh+'">'+pic(k)+'</button>').join('')+'</div>'
   }else if(model){
-    host.innerHTML=opt.labels?.[model]?'<strong class="term-book">'+opt.labels[model]+'</strong>':pic(model);host.onclick=()=>select(model)
+    host.innerHTML=opt.labels?.[model]?'<strong class="term-book">'+opt.labels[model]+'</strong>':pic(HarborArt.keys.includes(model)?'shore-'+model:model);host.onclick=()=>select?.(model)
   }else{
-    const art=k=>opt.qty?.[k]>1?'<span class="count-art">'+pic(k).repeat(opt.qty[k])+'</span>':opt.labels?.[k]?'<b>'+opt.labels[k]+'</b>':pic(k);
+    const art=k=>opt.illustrations?.[k]?'<span class="reward-art">'+opt.illustrations[k]+'</span>':opt.qty?.[k]>1?'<span class="count-art">'+pic(k).repeat(opt.qty[k])+'</span>':opt.labels?.[k]?'<b>'+opt.labels[k]+'</b>':pic(k);
     host.innerHTML='<div class="fallback-world"><div class="fallback-dish"></div>'+pic(opt.win?'prize':'face','fallback-pet')+'<div class="small-choices">'+(opt.choices||course[u].keys).map(k=>'<button aria-label="'+(opt.labels?.[k]||words[k]?.zh||k)+'" class="pick-icon '+(solved.includes(k)?'got':'')+'" data-fallback="'+k+'">'+art(k)+'</button>').join('')+'</div></div>';
     host.onclick=e=>{const k=e.target.closest('[data-fallback]')?.dataset.fallback;if(k)select(k)}
   }

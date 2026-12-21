@@ -1,0 +1,153 @@
+'use strict';
+// One two-minute home exchange per teaching day. The follow-up deliberately
+// changes one condition. The sample is from the lesson, never the only valid reply.
+const TalkTogether=(()=>{
+const primary=[
+ // Starter
+ ['You forgot your book. What can you ask me?', '把书换成红蜡笔，听孩子会不会用 May I use …? 来借。'],
+ ['Sorry, I spoke too fast. What can you say?', '把最后一个词换成 pen，再请对方重复一遍。'],
+ ['Ten pencils here and ten there. How many pencils?', '换成两组五支笔，听孩子会不会说数量和复数。'],
+ ['What day is it today? When do you read?', '把读书日换成周三，听听星期前面有没有 on。'],
+ ['You did not hear me. What can you say?', '先说得很轻，等孩子请你重复，再交换角色。'],
+ // 1
+ ['Show me two places in your school.', '换一张校园图，听孩子能不能介绍另两个地方。'],
+ ['Where can we meet to play football on Monday?', '把时间换成周五，留意地点和日期前的 on。'],
+ ['I need a quiet place to read. Where can I go?', '把想看书换成想运动，再请孩子指路。'],
+ ['Where should we meet? What should I bring?', '把集合地点换成图书馆，看两条信息是否都说清了。'],
+ ['What place do you like at school? Why?', '换一个最爱的地方，再用 because 说理由。'],
+ ['I need a computer. Is the reading room a good place?', '换成需要画笔，听孩子能不能重新推荐地点。'],
+ ['Where do you draw? Where do you read?', '把动作换成 play football，让地点跟着变。'],
+ ['Does your school building have a hall?', '改成问有没有美术教室，留意 has no 和 does not have。'],
+ ['What are the desks made of? What is missing from this school?', '指着自家的桌子，照样介绍材料。'],
+ ['Show me your favourite room. What do you do there?', '拿走地图，让孩子再说一次地点和用途。'],
+ // 2
+ ['What do you like about your friend? Where do you meet?', '换一个同学，让孩子说出一个具体特点。'],
+ ['Why do you think Ben is polite?', '把书换成铅笔，让孩子演出先征求同意。'],
+ ['How does your friend help you?', '把他换成他们，听听 helps 会不会变成 help。'],
+ ['Why is your classmate interesting?', '说一个能证明这位同学有趣的小例子。'],
+ ['Tell me two good things about a classmate.', '先说两个特点，再用一件事证明其中一个。'],
+ ['Do you and your friend like the same games?', '换成两种食物，试着分别用 different 和 both。'],
+ ['James is afraid. How do his friends help him?', '把主角换成自己，再说朋友做了什么。'],
+ ['How often does he help you learn English?', '换成帮忙整理书，留意 often 和 helps 的位置。'],
+ ['Who often cleans the board? Who always helps?', '把两人的频率交换，听听句意有没有变。'],
+ ['Tell me what your friend often does and always does.', '去掉提示，让孩子用一件小事说明朋友的优点。'],
+ // 3
+ ['Describe an animal. Let me guess!', '用食物和颜色做线索，最后才说出动物名。'],
+ ['What is one monkey doing? What are two monkeys doing?', '伸出一根或两根手指，听 is 和 are 能不能跟着变。'],
+ ['What are the elephants doing? And the baby?', '改成一只大象，注意主语和动词能否配对。'],
+ ['What is the mother doing for her baby?', '交换母子角色，说清谁在帮谁。'],
+ ['What can you see by the river?', '换一张动物图，描述一家人正在做的事。'],
+ ['What does a polar bear eat? What about a panda?', '反过来问食物属于哪种动物，留意 eats。'],
+ ['What is in your hometown? What do elephants need?', '改说家附近的公园，补一句动物需要什么。'],
+ ['How does the mother hold her baby?', '换成用手牵住孩子，试着替换身体部位。'],
+ ['Why can a polar bear stay warm?', '拿起一件外套，试试用 because 解释自己怎么保暖。'],
+ ['Tell me about an animal without saying its name.', '至少说出住处和食物，让家长猜。'],
+ // 4
+ ['Can you invite your friends to a birthday party?', '把朋友换成同桌，开头的称呼也跟着换。'],
+ ['When and where is your birthday party?', '把九点换成十点，周一换成周五。'],
+ ['What is the first activity at the party?', '换一种开场游戏，告诉我我们可以一起做什么。'],
+ ['What can we share? How can I help?', '把蛋糕换成苹果，再请家人帮忙。'],
+ ['Tell me where to go, when to arrive and what to bring.', '家长故意复述错时间，让孩子听出来并纠正。'],
+ ['Can you thank someone in your family?', '换一个家人，补上具体要感谢的事。'],
+ ['What is different about the two bowls of noodles?', '指向过去那一碗，留意孩子是否改用 had。'],
+ ['What would you put in Dad’s noodles? Why?', '改给另一位家人做面，换一种喜欢的配料。'],
+ ['What is a birthday tradition in your family?', '换一个节日，介绍自己家的真实习惯。'],
+ ['Tell me about your party. What can we do together?', '换地点和活动，重新说一遍邀请。'],
+ // 5
+ ['What is near your school? What can you do there?', '换成家附近的一个地方，说明它的用途。'],
+ ['Ask me about a bakery near the park.', '把面包店换成图书馆，家长这次答没有。'],
+ ['Can you ask me about a museum in this town?', '看儿童地图，换一个建筑来提问。'],
+ ['Can you ask about one bridge? Now ask about two.', '轮流举一根和两根手指，听 Is there 和 Are there。'],
+ ['Describe a museum and two bridges on your map.', '增减一座桥，听孩子能否调整 is 和 are。'],
+ ['What do you like about your neighbourhood?', '换一条街，说清两个地点的相对位置。'],
+ ['How do people travel in Venice? How do you go to the cinema?', '改问怎样去学校，比较 by 和 walk to。'],
+ ['Ask if there are any bridges near the supermarket.', '先回答没有，再假设出现一座桥。'],
+ ['Tell me about a shop you like. What does it sell?', '换成真正去过的店，试着说出地点和商品。'],
+ ['Compare your neighbourhood with Venice.', '找一个共同点、一个不同点，各说一句。'],
+ // 6
+ ['What season is it? What colour are the trees?', '换成春天，让季节和树叶颜色一起变。'],
+ ['Where shall we meet? What can we do on the farm?', '换一个集合点，听孩子能否说清地点和活动。'],
+ ['Look at that leaf! What is happening?', '把一片叶子换成很多片，听 is 和 are 的变化。'],
+ ['What do some birds do in autumn? How do polar bears stay warm?', '先说动物，再让孩子说它应对寒冷的办法。'],
+ ['Where are we? Tell me about the leaves.', '说出看到的变化，再用 How 表达感受。'],
+ ['Where did this apple come from? Where is it now?', '把苹果换成梨，接着说它从哪里来、现在在哪里。'],
+ ['What can you do in autumn? Which activity do you like?', '把摘苹果换成看鸟，留意 like 后面的动词。'],
+ ['How many trees were here before? What about now?', '把前后的数量颠倒，区分过去和现在。'],
+ ['Look up! What colour is the sky?', '先描述，再把同一句改成感叹句。'],
+ ['Can you say a short poem about autumn?', '换一个颜色或动物，让诗里出现自己的观察。'],
+ // 7
+ ['What do you have for breakfast?', '说出今天真正吃的东西，再把问题问回家人。'],
+ ['What do we have? Can you offer me something?', '把面包换成牛奶，留意不可数名词前的 some。'],
+ ['What does James like? What do you like?', '把 James 换成 I，听 likes 会不会变成 like。'],
+ ['Which two things do you like together?', '换两种食物，试着用 them 指代两样东西。'],
+ ['What is on the table? Ask me what I want.', '拿走一项食物，重新做一次点单。'],
+ ['How can you ask me how often I eat a banana?', '亲子交换提问，把每周两次换成一次。'],
+ ['Pretend you are a drink. What are you made from?', '把橙汁换成苹果汁，说清由哪种水果制成。'],
+ ['Ask me about my menu. Then tell me what you like and why.', '用 because 说一个自己的理由。'],
+ ['How often do you and Ben eat eggs?', '交换频率，听第三人称单数的 eats。'],
+ ['What do you and Mia both like? How often do you eat it?', '换一个人比较饮食，说一个相同点和一个不同点。'],
+ // 8
+ ['The toy is broken. What happened? What should you do?', '扮演打坏玩具的人，说清发生了什么和应该怎么做。'],
+ ['You broke my toy. What can you say to me?', '听孩子能否说明事实、道歉并提出补救办法。'],
+ ['We agreed to meet on Monday. What will you do?', '换地点和日期，听孩子能否说清承诺。'],
+ ['You need my pencil. When will you give it back?', '换成借书，说出明确的归还时间。'],
+ ['I am afraid to tell the truth. What should I do?', '先建议，再说一句愿意陪对方做的事。'],
+ ['You are not sure you heard me. What should you do?', '换成听错了集合地点，练习主动确认。'],
+ ['What is in the boy’s pot? Who does the king choose?', '说出看似奇怪的结果，试着解释原因。'],
+ ['Why can’t the seed grow? What is the boy like?', '换成能发芽的种子，说说会有什么不同。'],
+ ['You water your pot every day. What happens?', '把 I 换成 he，听 water 会不会加 s。'],
+ ['Tell me the story of the empty pot.', '合上书，用结果、行动和道理讲三句话。'],
+ // 9
+ ['Ask me the time. Now look at the clock and answer.', '把时钟拨到九点，重新问答。'],
+ ['Where does the short hand point?', '把短针转到另一个数字，重新说出位置。'],
+ ['The short hand is between seven and eight. The long hand is on six. What time is it?', '把短针换到八和九之间，留意 half past 后的数字。'],
+ ['What time do you have breakfast? How often do you drink milk?', '换成晚饭和另一种饮料，注意区分时间和频率。'],
+ ['Can we meet in the library? Tell me the time.', '换地点和时间，听 in 和 at 是否合适。'],
+ ['It is eleven thirty. What time will it be in thirty minutes?', '借助表盘，用 half past 说起点，再算半小时以后。'],
+ ['It is three fifty. How long until four?', '试着用 to 再说一次 3:50。'],
+ ['It is evening in Shanghai. What is Lily doing?', '把 Lily 换成两位同学，听 is 和 are。'],
+ ['Is it always night everywhere at the same time?', '说两个地方，比较这一刻的白天和夜晚。'],
+ ['We have ten minutes until four. When and where shall we meet?', '把集合时间推后五分钟，重新说出邀请。'],
+ // 10
+ ['It is sunny. Where and when can we play?', '改成雨天，听孩子会不会调整场地。'],
+ ['It is raining. Can we still meet? Where and when?', '改成晴天，再设计一个室外计划。'],
+ ['What is the weather like in your town? How warm is it?', '把气温换成一度，听 degree 是否用单数。'],
+ ['It is windy. What can you do outside?', '换一种天气，让活动和天气相符。'],
+ ['Where do we play on sunny days? What about rainy days?', '把集合地点换掉，再说一遍两套方案。'],
+ ['It is snowy. What should I take?', '把雪天换成雨天，调整要带的物品。'],
+ ['Why does the lamb go home?', '先说天气变化，接着说小羊做出了什么决定。'],
+ ['Can you give me a weather report for Shanghai?', '换一座城市，给出地点和两条天气信息。'],
+ ['It is one degree here and fifteen there. Can you report both temperatures?', '再换一组数字，听 degree 和 degrees。'],
+ ['Give a weather report for two cities. Then make a plan with me.', '临时改变天气，听孩子能否重选时间、地点和随身物品。']
+]
+const little=[
+ ['What would you like?','What else would you like?','Would you like an egg?','What fruit would you like?','Can I take your order?'],
+ ['Who is at the door?','Who is barking?','What is next to the egg?','What can you see in the water?','Say hello to two friends.'],
+ ['Which toy would you like?','What goes fast?','Who do you hug?','What flies up high?','Give me two toys.'],
+ ['What colour is the apple?','Pick a colour.','What colour do you see?','What colour is the duck?','Show me two colours.'],
+ ['What would you like?','What do you want?','What do you see?','What tastes sour?','Pick two fruits.'],
+ ['What shall we open?','What do you need to draw?','What do you need to rub it out?','Where do you put your books?','Pack two things for school.'],
+ ['Who wants an apple?','Who has an egg?','What do you see on the farm?','Who can swim?','Can you show me two animals?'],
+ ['What goes on your head?','What is in the cup?','Where is your bag?','What do you have?','What do you need in the sun?'],
+ ['What sails on the sea?','Where is the sand?','What did you find for me?','Who is swimming?','What do you see at the beach?'],
+ ['Say good night to the moon.','What is shining?','Where will your cat sleep?','Say good night to your bear.','What do you see? Who is going to sleep?'],
+ ['What colour is the apple?','What colour is the pear?','What colour is the lemon?','What colour is the peach?','Pick two fruits and tell me their colours.'],
+ ['How many balls?','How many ducks?','How many stars?','How many eggs?','Count the ducks and the stars.'],
+ ['What can you do like a rabbit?','What can you do like a fish?','How does a dog move?','How does a duck move?','Show me two things you can do.'],
+ ['Where is the ball?','Where is the book?','Where is the pencil?','Where is the car?','Where did you put the book?'],
+ ['Ask me for some bread.','Ask me for some milk.','Ask me for an egg.','Ask me for an apple.','Ask me for two things.'],
+ ['I like red. And you?','I like blue. And you?','I like green. And you?','I like red. What about you?','What colour do you like?'],
+ ['It is windy. What can we do?','It is sunny. What do you need?','It is raining. Where can we go?','It is hot. What do you want?','What can we wear on a sunny day?'],
+ ['How are you?','How do you feel?','Would you like a snack?','How do you feel today?','Can you ask me how I feel?'],
+ ['Whose book is this?','You found a bag. What can you ask?','Is this our ball?','Whose cup is this?','Can you give the bag back?'],
+ ['How do we cross the sea?','How do we get to the park?','What did you find?','What do you see in the sky?','Tell me about your trip.'],
+ ['Hello! Who are you?','What do you have?','What can you give me?','What do you see in the sky?','Who are you? What do you have? What can you see?']
+].flat()
+function script(info){
+ const {n,j,d,demo}=info,k=n-(j===5?2:0),school=Journey.primary()
+ const [ask,tryNext]=school?primary[k]:[little[k],d.doit]
+ return {ask,tryNext:j<5?tryNext:d.doit,sound:'shoreHome'+(school?'P':'L')+k,model:d.model,demo}
+}
+return {primary,little,script}
+})();
+

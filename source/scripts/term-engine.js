@@ -39,6 +39,7 @@ const Journey=(()=>{
    const due=openDue(now);
    const weak=pool.filter(k=>m[k].weak&&m[k].session!==i).sort((a,b)=>m[a].last-m[b].last);
    put(due.find(k=>m[k].weak)||weak[0]);
+   if(typeof Shore!=='undefined')put(Shore.forLesson()[0]);
    put(due.find(k=>now-m[k].last>=7*dayMs));
    put(due[0]);if(max>2)put(weak[1]);
    due.forEach(put);
@@ -65,14 +66,17 @@ const Journey=(()=>{
    const s=data(),m=s.mem[t.id]??={first:now,seen:0,fail:0,streak:0,weak:false,hits:0};
    const gap=m.last==null?0:Math.max(0,Math.floor((now-m.last)/dayMs));
    const changed=t.line!=null&&t.line!==m.line;
-   const cold=gap>=1&&!!t.review&&changed;
+   const cold=gap>=1&&!!t.review&&changed&&!t.selfRead;
    const renewed=ok&&cold&&m.weak;
    const proof=ok&&cold&&gap>=7;
    if(!ok){
      m.weak=true;m.fail++;m.streak=0;m.due=now+dayMs;m.err=t.kind;m.lastError=now;m.retained=0
+   }else if(t.selfRead){
+     // Reading is real practice, but it is not evidence that a listening difficulty has gone away.
+     m.due=Math.min(m.due||Infinity,now+dayMs);
    }else{
      m.hits++;
-     if(!m.seen||gap>=1){
+     if(!m.seen||gap>=1||(!m.weak&&m.hits===1)){
        m.streak=Math.min(intervals.length,(m.streak||0)+1);
        m.due=now+intervals[m.streak-1]*dayMs;
        if(gap>=1)m.weak=false
@@ -83,7 +87,7 @@ const Journey=(()=>{
    }
    m.last=now;m.seen++;m.session=r.i;m.kind=t.kind;m.ok=ok;
    if(t.line!=null)m.line=t.line;
-   const ev={id:t.id,at:now,i:r.i,kind:t.kind,line:t.line,ok,gap,review:!!t.review,cold,renewed,proof};
+   const ev={selfRead:!!t.selfRead,id:t.id,at:now,i:r.i,kind:t.kind,line:t.line,ok,gap,review:!!t.review,cold,renewed,proof};
    r.records.push(ev);s.log.push(ev);
    if(s.log.length>3600)s.log.splice(0,s.log.length-3600);
    persist()
@@ -160,7 +164,8 @@ const Journey=(()=>{
  function finish(r){
     const s=data(),now=Date.now(),i=r.i;
     const before=mastered().length;
-    const record={i,at:now,real:r.real,note:r.note||'',duration:Math.round(r.seconds),records:r.records,mode:r.mode,echo:r.echo,track:r.track,reply:r.reply,chapter:r.chapter};
+    if(r.committed)return s.last;
+    const record={selfRead:r.tasks.filter(t=>t.selfRead).length,i,at:now,real:r.real,note:r.note||'',duration:Math.round(r.seconds),records:r.records,mode:r.mode,echo:r.echo,track:r.track,reply:r.reply,chapter:r.chapter};
     if(r.mode==='lesson'){
       const old=s.days[i];
       if(r.reply)(s.oral??={})[r.reply.target]={...r.reply,i,at:now};
@@ -171,9 +176,14 @@ const Journey=(()=>{
         const remaining=Array.from({length:147},(_,k)=>k).filter(k=>k%7<5&&!s.days[k]);
         s.cursor=remaining.find(k=>k>i)??remaining[0]??i
       }
-    }else delete s.runs.drill;
+      delete s.lessonReplay;
+    }else{
+      if(s.recent?.mode==='lesson')s.lessonReplay=s.recent;
+      delete s.runs.drill
+    }
     record.weekUp=mastered().length>before;
-    s.last=record;persist();return record
+    s.last=record;delete s.runs.replay;
+    s.recent={...r,committed:true,pos:r.tasks.length-1};persist();return record
  }
  function prompt(id){
     const v=word(id),groups=partsFor(v.clean),letters=v.clean.replaceAll(' ','');

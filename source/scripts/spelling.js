@@ -69,10 +69,27 @@ function spellPicker(){
     return `<button data-act="spellUnit" data-idx="${i}" class="unit-row ${state.spellUnit===i?'selected':''}">${pic(l.id)}<span><strong>${l.zh}</strong><small>无提示拼对 ${keys.length} / 4</small></span>${state.spellUnit===i?icon('check',22):''}</button>`
   }).join('')}</div>`,'spell-picker')
 }
+function freeMenu(){
+ const m=state.spellMode,n=dueTokens().length;
+ showModal(`<h2 id="dialog-title">自由拼写</h2>
+ <p class="week-desc">选一个玩法，练四个词就可以休息。每种玩法分别记进度。</p>
+ <div class="tab-control">${Object.entries(spellingNames).map(([mode,name])=>`<button data-act="spellMode" data-key="${mode}" aria-pressed="${m===mode||(m==='single'&&mode==='word')}">${name}${mode==='review'&&n?' · '+n:''}</button>`).join('')}</div>
+ <button data-act="spellPicker" class="outline-btn full free-choice">换一课 · ${course[state.spellUnit].zh} ${icon('down',16)}</button>
+ ${Term.portal('spell')}${route==='primary'?Studio.entry(0,true):''}
+ <button class="primary full" data-act="close">接着拼</button>`,'free-menu')
+}
 function spellPage(){
   if(state.spellMode==='single'&&!currentRound())state.spellMode='word';
   if(!currentRound())startRound();
   const r=currentRound(),m=state.spellMode,n=dueTokens().length;
+  if(r&&!r.finished){
+   document.body.dataset.practice='spell';
+   root.innerHTML=`<header class="daily-head free-title">${Steps.prev(r.index?'上一题':'返回')}
+      <button class="free-btn" data-act="freeMenu" aria-haspopup="dialog" aria-label="换课或拼写模式">${m==='review'?'易错词':course[state.spellUnit].zh} · ${spellingNames[m]||'单词'}${icon('down',16)}</button>
+      <aside>${moreSettings}<button data-act="spellPause" class="round" aria-label="暂停拼写">${icon('pause',22)}</button></aside>
+    </header><main class="wrap spell-page"><div id="spell-stage"></div></main>`;
+   displayPuzzle(r.p,r.index,r.tokens.length);return
+  }
   root.innerHTML=nav()+`<main class="wrap spell-page">${route==='primary'?Studio.entry(0,true):''}
   ${Term.portal('spell')}<header class="sp-head"><div><h1>拼写乐园</h1><button data-act="spellPicker" class="unit-btn">${course[state.spellUnit].zh}${icon('down',16)}</button></div>
     <div class="tab-control">${Object.entries(spellingNames).map(([mode,name])=>`<button data-act="spellMode" data-key="${mode}" aria-pressed="${m===mode||(m==='single'&&mode==='word')}">${name}${mode==='review'&&n?' · '+n:''}</button>`).join('')}</div>
@@ -82,8 +99,8 @@ function spellPage(){
     q('#spell-stage').innerHTML=`<div class="empty">${pic('prize')}<h2>暂时没有要复习的拼写</h2><p>用过提示或输错过的题会留在这里。拼对后，明天再来试一次。</p><button class="primary" data-act="spellMode" data-key="word">练单词</button></div>`;
     return
   }
-  if(r.finished){roundReward(r);return}
-  displayPuzzle(r.p,r.index,r.tokens.length);
+  q('#spell-stage').insertAdjacentHTML('beforebegin','<div class="spell-back">'+Steps.prev((r.finished||r.index)?'上一题':'返回')+'</div>');
+  roundReward(r)
 }
 function displayPuzzle(p,index,max){
   const t=toPrompt(p.token),term=t.mode==='word'?'单词':'词组';
@@ -115,7 +132,7 @@ function displayPuzzle(p,index,max){
   input.addEventListener('beforeinput',e=>{if(e.inputType==='deleteContentBackward'){e.preventDefault();eraseLetter()}});
   q('.type-area').addEventListener('click',ev=>{if(!p.done&&!ev.target.closest('button'))input.focus({preventScroll:true})});
   paintPuzzle(p,t);if(!p.done)input.focus({preventScroll:true});
-  if(page==='study'&&state.auto&&!p.done)speak(t.pronounce)
+  if(page==='study'&&state.auto&&!state.readInstead&&!p.done)speak(t.pronounce)
 }
 function keepPuzzleVisible(){
   requestAnimationFrame(()=>{
@@ -188,7 +205,7 @@ function inputText(value){
   releaseAudio();stopAll();
   for(const c of chars){
     p.clue='';
-    if(t.letters[p.pos]!==c){p.errorCount++;p.last=c;break}
+    if(t.letters[p.pos]!==c){p.errorCount++;p.last=c;if(page==='daily')Lesson.missed();break}
     p.pos++;p.last='';
     if(p.pos===t.letters.length){
       if(t.entry)Lesson.typed(p);else recordSpell(p);
@@ -200,7 +217,7 @@ function inputText(value){
   persist();paintPuzzle(p,t);
   if(p.done){
     const last=t.flat.at(-1);
-    const whole=()=>{chime('good');if(state.auto)speak(t.pronounce)};
+    const whole=()=>{chime('good');if(state.auto&&!state.readInstead)speak(t.pronounce)};
     if(state.phonemeAuto&&last?.phones.length)playParts(last.phones,q(`[data-part="${last.end}"]`,q('#display-letters')),whole);
     else whole();
     return
@@ -217,7 +234,7 @@ function eraseLetter(){
 }
 function spellHint(){
   const p=activePuzzle();if(!p||p.done)return;
-  const t=toPrompt(p.token);p.hints++;p.clue=t.letters[p.pos];p.last='';
+  const t=toPrompt(p.token);p.hints++;p.clue=t.letters[p.pos];p.last='';if(page==='daily')Lesson.missed();
   speak(audioFor(p.clue.toUpperCase()));persist();paintPuzzle(p,t)
 }
 function blend(){
@@ -234,9 +251,11 @@ function blend(){
 function advancePuzzle(){
   const p=activePuzzle();if(!p?.done)return;
   stopAll();if(page==='daily'){Lesson.next();return}if(page==='study'){goNext();return}
-  const r=currentRound();r.answers.push({token:p.token,ok:p.ok,improved:p.improved});
+  const r=currentRound();
+  (r.stages??=[])[r.index]=p;
+  if(!r.answers[r.index])r.answers[r.index]={token:p.token,ok:p.ok,improved:p.improved};
   if(++r.index>=r.tokens.length)r.finished=true;
-  else r.p=freshPuzzle(r.tokens[r.index]);
+  else r.p=SpellBack.problem(r);
   persist();go('spell')
 }
 function roundReward(r){
@@ -266,6 +285,10 @@ function spellAction(a,k,i,b){
       state.spellMode=k;
       if(currentRound()?.finished){delete state.rounds[roundKey()]}
       persist();go('spell');break;
+    case 'freeMenu':freeMenu();break;
+    case 'spellPause':
+      showModal(`<h2 id="dialog-title">休息一下</h2><p class="week-desc">${volatile?'请保留这个页面。':'字母留在这里了。再进自由拼写，可以接着拼。'}</p>
+      <button data-act="close" class="primary full">接着拼</button><div class="t-actions"><button data-act="freeMenu" class="outline-btn">换一组</button><button data-act="home" class="text-btn">回到首页</button></div>`);break;
     case 'spellPicker':spellPicker();break;
     case 'keyboard':{
       const p=activePuzzle();state.simpleKeys=!state.simpleKeys;if(p)p.mode=state.simpleKeys?'tiles':'keys';
@@ -289,7 +312,7 @@ function spellAction(a,k,i,b){
 }
 document.addEventListener('keydown',e=>{
   const p=activePuzzle();if(!p||modal.open||e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return;
-  if(p.done){if(e.key==='Enter'&&!e.repeat&&document.activeElement===document.body){e.preventDefault();advancePuzzle()}return}
+  if(p.done){if(e.key==='Enter'&&!e.repeat&&['MAIN','BODY'].includes(document.activeElement.tagName)){e.preventDefault();advancePuzzle()}return}
   if(e.key==='Backspace'){e.preventDefault();eraseLetter();return}
   if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();return}
   if(/^[a-z]$/i.test(e.key)){e.preventDefault();if(!e.repeat)inputText(e.key)}

@@ -7,6 +7,7 @@ const read=p=>fs.readFileSync(path.join(src,p),'utf8');
 const node=p=>execFileSync(process.execPath,[p],{stdio:'inherit'});
 node('tools/restore.cjs');
 node('tools/studio-test.cjs');
+node('tools/shore-test.cjs');
 for(const name of ['verify','verify-term','simulate-term'])node('source/'+name+'.cjs');
 const html=read('index.html');
 const deps=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]);
@@ -18,7 +19,7 @@ if(fs.existsSync(dest)){
  fs.rmSync(dest,{recursive:true})
 }
 const media=require('../media/index.json');
-const files=new Set(['index.html','about.html',...deps,'lib/nunito.woff2','lib/nunito-LICENSE.txt','lib/three-LICENSE.txt','lib/everyone-can-use-english-LICENSE.txt']);
+const files=new Set(['index.html','about.html',...deps,'lib/nunito.woff2','lib/noto-sc.woff2','lib/noto-sc-LICENSE.txt','lib/naive-icons-LICENSE.txt','lib/animal-island-ui-LICENSE.txt','lib/nunito-LICENSE.txt','lib/three-LICENSE.txt','lib/everyone-can-use-english-LICENSE.txt']);
 for(const item of Object.values(media))for(const name of item.files||[])files.add('assets/'+name);
 const digest=crypto.createHash('sha256');
 for(const name of Array.from(files).sort()){

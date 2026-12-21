@@ -27,7 +27,7 @@ function drawReading(play=false){
     ${r.done?`<div class="feedback correct"><div class="fb-copy"><strong>${icon('check',20)}${role?'接得好！':'读懂了！'}</strong><div>${detail}</div></div><button class="primary" data-act="next">${role?primary?'试试拼写':'试试拼句':'去接话'}</button></div>`:
     r.hint||r.wrong!==null?`<div class="feedback assist"><p>${detail}</p><button class="hint" data-act="play" data-key="${vo(role?6:0)}">${icon('speaker',18)}再听一遍</button></div>`:
     `<div class="feedback neutral"><button class="hint" data-act="hint">${icon('bulb',19)}给我提示</button></div>`}`;
-  if(play&&!r.done&&state.auto)speak(vo(role?6:0))
+  if(play&&!r.done&&state.auto&&!state.readInstead)speak(vo(role?6:0))
 }
 function readingAction(act,i){
   if(page!=='study'||phase()!==3)return false;
@@ -43,15 +43,15 @@ function readingAction(act,i){
   persist();drawReading();return true
 }
 function moveOutsideExtra(r){
-  r.done=false;r.hint=false;r.wrong=null;r.assisted=false;r.chosen=0;
+  r.listenedKey=null;r.done=false;r.hint=false;r.wrong=null;r.assisted=false;r.chosen=0;
   r.extra++;delete r.spelling;
   if(extraActive())openExtra();
   persist();go('study')
 }
 function hearTwo(r,w){
   const options=r.picks[r.step],l=unit();
-  return `<h1>你听到的是哪个词？</h1>
-    <div class="listen-word">${hear(w.key,28)}<button class="slower" data-act="slow" data-key="${w.key}">慢速听</button></div>
+  return `<h1>${state.readInstead?w.zh:'你听到的是哪个词？'}</h1>
+    <div class="listen-word"><button class="say" aria-label="重听题目" data-act="play" data-key="${w.key}">${icon('speaker',28)}</button><button class="slower" data-act="slow" data-key="${w.key}">慢速听</button></div>
     <div class="choices contrasts">${options.map((k,i)=>{
       const v=words[k],yes=k===w.key&&r.done;
       return `<button class="choice tone${v.tone} ${yes?'yes':r.wrong===k?'oops':''}" data-act="answer" data-key="${k}" ${r.done?'disabled':''}><span class="keycap">${yes?icon('check',19):i+1}</span><span class="object">${pic(k)}</span><strong lang="en">${v.en}</strong><span class="ipa-inline">${ipaOf(v.en)}</span></button>`

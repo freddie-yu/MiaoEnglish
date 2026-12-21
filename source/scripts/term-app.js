@@ -12,9 +12,12 @@ const count=wi=>weeks()[wi].days.filter((_,i)=>data().days[wi*7+i]).length;
 const total=()=>`${completed()} / 105`;
 const label=(i)=>primary()?`${J.title(i)} · 第 ${i+1} 周`:`第 ${i+1} 周 · 幼儿启蒙`;
 const age=()=>primary()?'四上同步':'亲子启蒙';
-const stock={book:'book',apple:'apple',milk:'milk',egg:'egg',bread:'bread',letter:'pencil', 'sports field':'ball',classroom:'backpack',library:'book','art room':'pencil','share a cake':'prize',fish:'fish',star:'star',seed:'green',evening:'moon',night:'moon',windy:'kite',breakfast:'bread',farm:'hen',warm:'red',cloudy:'blue',park:'kite','computer room':'desk','school building':'school'};
 function art(v,conceal=false){
- const asset=v.im||stock[v.en];
+ if(!v.im){
+   const art=WordArt.art(v)
+   if(art)return art
+   return pic(['reader','listen','face','prize'][v.slot])
+ }
  if(v.im&&v.week===13){
    const prop=['<i class="chair-back"></i><i class="wood"></i><i class="leg"></i>','<i class="wood"></i><i class="leg"></i>','<i class="crate"></i>','<i class="tree-trunk"></i><i class="tree-top"></i>'];
    return `<span class="where-art item-${v.en}">${pic(v.im)}${prop[v.slot]}</span>`
@@ -25,39 +28,21 @@ function art(v,conceal=false){
  }
  if(v.im&&v.week===17)return `<span class="mood-art">${pic(v.im)}<i>${['Zzz','♥',pic('apple'),'☹'][v.slot]}</i></span>`;
  if(v.im&&v.week===11)return `<span class="count-art n${v.slot+1}">${Array.from({length:v.slot+1},()=>pic(v.im)).join('')}</span>`;
- if(asset&&['book','apple','milk','egg','bread'].includes(v.en)||v.im)return pic(asset);
- if(conceal)return pic(['reader','listen','face','prize'][v.slot]);
- return `<div class="letter-art"><i>${v.en[0].toUpperCase()}</i>${pic(['reader','listen','face','prize'][v.slot])}</div>`
+ return pic(v.im)
 }
 function wordTile(v){
  const m=data().mem[v.id];
- return `<article class="term-tile tone${v.slot}"><button class="term-select" data-act="t-word" data-key="${v.id}"><span class="tile-figure">${art(v)}</span><b lang="en">${v.en}</b><span>${v.zh}</span></button>${hear('say'+v.id,21)}${m?`<span class="retain${m.weak?' weak':''}">${m.weak?'再练练':m.retained?'一周后答对':m.used?'隔天答对':'已练'}</span>`:''}</article>`
+ return `<article class="term-tile tone${v.slot}"><button class="term-select" data-act="t-word" data-key="${v.id}"><span class="tile-figure">${art(v)}</span><b lang="en">${v.en}</b><span>${v.zh}</span></button>${hear('say'+v.id,21,'',v.en)}${m?`<span class="retain${m.weak?' weak':''}">${m.weak?'再练练':m.retained?'一周后答对':m.used?'隔天答对':'已练'}</span>`:''}</article>`
 }
 function weekLine(w){
  return `<div class="term-days">${w.days.map((d,n)=>{
    const i=w.index*7+n,done=data().days[i],running=data().runs[i];
-   return `<button class="${done?'checked':''} ${i===current()?'selected':''}" data-act="t-day" data-idx="${i}"><i>${done?icon('check',17):String(n+1).padStart(2,'0')}</i><span><small>${running?'继续练习':done?'已完成':n===4?'作品日':tags[n]}</small><strong>${d.name}</strong></span></button>`
+   return `<button class="${done?'checked':''} ${i===current()?'selected':''}" ${i===current()?'aria-current="step"':''} aria-label="第 ${n+1} 天 · ${d.name} · ${running?'待继续':done?'已完成':'未完成'}" data-act="t-day" data-idx="${i}"><i>${done?icon('check',17):n+1}</i><span><small>${running?'继续练习':done?'已完成':n===4?'作品日':tags[n]}</small><strong>${d.name}</strong></span></button>`
  }).join('')}</div>`
 }
-function homeView(){
- const i=current(),{w,j,d,hrs}=dateInfo(i),s=data(),r=s.runs[i],due=J.openDue().length,finished=completed()===105;
- const classic=Object.keys(state.runs).length;
- return `<main class="wrap home term-home">
-  <section class="hero ${w.cover}"><div class="hero-content">
-   ${pic(w.cover,'banner')}
-   <div class="hero-meta">${btn('week',`${icon('open',18)}第 ${w.index+1} 周 · ${j<5?'第 '+(j+1)+' 天':'周末'} ${icon('down',15)}`,'lesson-tag','',w.index)}<span>${icon('clock',17)}${hrs} 分钟</span></div>
-   <h1 class="${w.title.length>5?'long':''}">${finished?'学期成果展':w.title}</h1>
-   <div class="sub-en" lang="en">${finished?'My English Show':w.en}</div>
-   <div class="hero-buttons">${btn(finished?'festival':'begin',icon('play',22)+(finished?'看我的作品':r?'继续学习':s.days[i]?'再练一次':'开始学习'),'primary start','',i)}${btn('plan',icon('open',20)+'全学期','spell-link')}</div>
-  </div></section>
-  ${primary()?Studio.entry(w.unit):''}
-  <div class="section-head term-header"><h2>${primary()?w.index?`Unit ${w.unit}`:'Starter':'本周任务'}<span class="tiny-split"></span>${w.work}</h2>${btn('week',`本周 ${count(w.index)} / 5 ${icon('down',16)}`,'text-btn','',w.index)}</div>
-  ${weekLine(w)}
-  <div class="doing"><span>${icon('focus',19)}${r?`已走完 ${r.pos} / ${r.tasks.length} 步`:`今天 · ${d.name}`}</span>${due?btn('review',icon('repeat',17)+`到期复习 ${due} 项`):`<span>${age()} · ${hrs} 分钟</span>`}</div>
-  <div class="section-head"><h2>本周英语 <span class="num">4</span></h2>${btn('shelf',icon('book',18)+'学期词库','text-btn','',w.index)}</div>
-  <div class="term-tiles">${w.items.map(wordTile).join('')}</div>
-  <section class="bridge-line"><span>${pic('listen')}<span><b>趣味小岛</b><small>${classic?'有一节课等你继续':'听音找物、拼句和星空剧场'}</small></span></span>${btn('islands','去探索','outline-btn')}</section><footer class="st-foot">进度保存在当前浏览器。${typeof embedded==='undefined'?'<a href="about.html">使用说明与素材来源</a>':''}</footer></main>`
-}
+// Dashboard uses the same dates and completion evidence as the lesson.
+function homeView(){return Today.homeView()}
+function growthFirst(){return Today.growthFirst()}
 function weekDialog(idx){
  const w=weeks()[idx],s=data();
  showModal(`<h2 id="dialog-title">${w.title}</h2><p class="week-desc">${label(idx)} · ${w.en}</p><div class="t-day-list">${Array.from({length:7},(_,j)=>{
@@ -80,13 +65,13 @@ function shelf(){
  let entries=idx<21?weeks()[idx].items:idx===21?J.list().filter(v=>data().mem[v.id]?.weak):J.list();
  return `<main class="wrap term-wrap"><header class="term-head"><div><h1>学期词库</h1><p>点开词卡听例句，也可以单独练拼写。</p></div>${btn('review','穿插复习','outline-btn')}</header>
  ${primary()?Studio.entry(idx>0&&idx<=20?Math.ceil(idx/2):1):''}
- <div class="term-tools"><select aria-label="选择学期周次" id="term-select">${weeks().map((w,n)=>`<option value="${n}" ${n===idx?'selected':''}>第 ${n+1} 周 · ${w.title}</option>`).join('')}<option value="21" ${idx===21?'selected':''}>还要练一练</option><option value="22" ${idx===22?'selected':''}>全部 84 项</option></select>${idx<21?btn('weekSpell','拼这四个','outline-btn','',idx):''}${btn('shelf','看易错词','text-btn','',21)}<button class="text-btn" data-act="book">趣味小岛词库</button></div>
+ <div class="term-tools"><select aria-label="选择学期周次" id="term-select">${weeks().map((w,n)=>`<option value="${n}" ${n===idx?'selected':''}>第 ${n+1} 周 · ${w.title}</option>`).join('')}<option value="21" ${idx===21?'selected':''}>还要练一练</option><option value="22" ${idx===22?'selected':''}>全部 84 项</option></select>${idx<21?btn('weekSpell','拼这四个','outline-btn','',idx):''}${btn('shelf','看易错词','text-btn','',21)}<button class="text-btn" data-act="book">经典六课词库</button></div>
  <div class="term-tiles">${entries.map(wordTile).join('')}</div>${entries.length?'':'<p class="week-desc">目前没有易错词。可以从上方选一周来练习。</p>'}</main>`
 }
 function wordCard(id){
  const v=word(id);
- showModal(`<div class="study-figure tone${v.slot}">${art(v)}</div><h2 id="dialog-title">${v.en} ${hear('say'+id,22)}</h2><p class="week-desc">${v.zh}　${ipaOf(v.clean)}</p>${partRow(v.clean)}
- <div class="two-lines">${v.sent.map((s,n)=>`<div><strong lang="en">${s}</strong>${hear('say'+id+'s'+n,18)}</div>`).join('')}</div>
+ showModal(`<div class="study-figure tone${v.slot}">${art(v)}</div><h2 id="dialog-title">${v.en} ${hear('say'+id,22,'',v.en)}</h2><p class="week-desc">${v.zh}　${ipaOf(v.clean)}</p>${partRow(v.clean)}
+ <div class="two-lines">${v.sent.map((s,n)=>`<div><strong lang="en">${s}</strong>${hear('say'+id+'s'+n,18,'','第 '+(n+1)+' 个例句')}</div>`).join('')}</div>
  <div class="t-actions">${btn('day','去第 '+(v.week+1)+' 周','text-btn','',v.week*7+v.slot)}${btn('single','拼一拼','primary',id)}</div>`,'term-card')
 }
 const fmt=ts=>new Date(ts).toLocaleDateString('zh-CN',{month:'numeric',day:'numeric'});
@@ -96,15 +81,19 @@ function stats(){
 }
 function summary(){
  const a=stats(),s=data();
- return `<section class="term-summary"><div><p class="overline">${pathLabels[route]} · ${J.mastered().length} 周完成</p><h2>过几天，还会用吗？</h2><div class="term-numbers">${[[total(),'主课'],[a.attempted,'已练表达'],[a.apply.length,'隔天换题答对'],[a.retained.length,'间隔 7 天答对']].map(([num,k])=>`<span><b>${num}</b>${k}</span>`).join('')}</div>
-  <div class="progress-garden">${weeks().map((w,i)=>`<button data-act="t-week" data-idx="${i}" aria-label="第 ${i+1} 周完成 ${count(i)} 天" style="--fill:${count(i)*20}%" class="${count(i)===5?'grew':''}">${count(i)===5?icon('star',14):i+1}</button>`).join('')}</div>
-  <p>${a.recovered.length?`一开始需要帮助，隔天换题答对了 ${a.recovered.slice(-4).map(id=>word(id).en).join('、')}。`:'隔天换题要在至少 24 小时后第一次就答对，且没用提示。学期数据和下方的小岛拓展分开记录。'}</p>
+ return `<section class="term-summary"><div><p class="overline">${pathLabels[route]} · ${J.mastered().length} 周完成</p><h2>过几天，还会用吗？</h2>${a.attempted||completed()?`<div class="term-numbers">${[[total(),'主课'],[a.attempted,'已练表达'],[a.apply.length,'隔天换题答对'],[a.retained.length,'间隔 7 天答对']].map(([num,k])=>`<span><b>${num}</b>${k}</span>`).join('')}</div>`:`<p class="empty-proof">先在今天的课里独立答对一次。明天同一个词会换个问法，看看你能不能再用上它。</p>`}
+  <details class="year-drawer"><summary>打开 21 周学习日历</summary><div class="progress-garden">${weeks().map((w,i)=>`<button data-act="t-week" data-idx="${i}" aria-label="第 ${i+1} 周完成 ${count(i)} 天" style="--fill:${count(i)*20}%" class="${count(i)===5?'grew':''}">${count(i)===5?icon('star',14):i+1}</button>`).join('')}</div></details>
+  <p>${!a.attempted?'':a.recovered.length?`一开始需要帮助，隔天换题答对了 ${a.recovered.slice(-4).map(id=>word(id).en).join('、')}。`:'隔天换题要在至少 24 小时后第一次就答对，且没用提示。学期数据和下方的小岛拓展分开记录。'}</p>
   ${oldAndNew()}<div class="t-actions">${btn('adult','查看练习详情')}${J.mastered().length?btn('festival','我的学期展','outline-btn'):''}${a.attempted?btn('review','穿插复习','outline-btn'):''}</div></div></section>`
 }
 const recordKind={gap:'补全新句',find:'听句选图',meaning:'听音选义',type:'拼写',isle:'小岛听辨'};
+function kindName(ev){
+ if(ev.selfRead)return ev.kind==='find'?(ev.line==null?'读词选图':'读句选图'):ev.kind==='meaning'?'读词选义':'自读练习';
+ return ev.kind==='find'&&ev.line==null?'听词选图':recordKind[ev.kind]
+}
 function evidence(ev){
  const v=word(ev.id);
- return `<div class="evidence"><time>${fmt(ev.at)}</time><span><b>${v.en}</b><small>${ev.gap?'相隔 '+ev.gap+' 天 · ':''}${ev.kind==='find'&&ev.line==null?'听词选图':recordKind[ev.kind]}${ev.line!=null?' · '+v.sent[ev.line]:''}</small></span><em class="${ev.ok?'okay':''}">${!ev.ok?'提示或重试':ev.proof?'一周后答对':ev.cold?'换题答对':'一次答对'}</em></div>`
+ return `<div class="evidence"><time>${fmt(ev.at)}</time><span><b>${v.en}</b><small>${ev.gap?'相隔 '+ev.gap+' 天 · ':''}${kindName(ev)}${ev.line!=null&&ev.kind!=='meaning'?' · '+v.sent[ev.line]:''}</small></span><em class="${ev.ok?'okay':''}">${!ev.ok?'提示或重试':ev.proof?'一周后答对':ev.cold?'换题答对':'一次答对'}</em></div>`
 }
 function oldAndNew(){
  const s=data();
@@ -142,41 +131,50 @@ function festivalMemory(rows){
 }
 function adults(){
  const a=stats(),s=data(),teaching=panel==='teach';
- const {w,d,i}=dateInfo(teaching&&preview[route]>=0?preview[route]:current());
+ const choice=teaching&&preview[route]>=0?preview[route]:Today.usefulTask().i
+ const info=dateInfo(choice),{w,d,i}=info,script=TalkTogether.script(info);
  const due=J.openDue(),needs=[...new Set([...a.weak,...due])];
  const recent=Object.values(s.days).filter(r=>r.reply).sort((a,b)=>b.at-a.at);
  const choices=[...new Set([...needs,...recent.map(r=>r.reply.target),...s.log.slice().reverse().map(e=>e.id),...w.items.map(v=>v.id)])];
- const id=choices.includes(pickIdx)?pickIdx:choices[0];
+ const id=choices.includes(pickIdx)?pickIdx:teaching?w.items[Math.min(i%7,3)].id:choices[0];
  const v=word(id),m=s.mem[id],line=(m?.line??0)===0?1:0;
  const ask=primary()?replyCards[id][1]+'。先播放问题，请孩子用英语回答。':'请孩子听后，从两张图中找出对应的东西。';
  const aim=primary()?[`听原声，找出和问题有关的一句话。`, `合书替换一个人物、地点或时间，再说一次。`,`把昨天卡住的表达放进本周任务，独立试一次。`]:['先听英语，再独立指向图片。','模仿一个动作，轮流下指令。','放下屏幕，在家里把听过的词用一次。'];
  const wins=a.delayed.filter(e=>e.ok).length;
  return `<main class="wrap adult-area">
   <div class="term-head"><div><h1>家长与老师</h1><p>${escapeText(state.name)} · ${age()} · 第 ${w.index+1} 周 · 仅本机记录</p></div><div class="tab-control">${['home','teach'].map((key,ix)=>`<button data-act="t-panel" data-key="${key}" aria-pressed="${key===panel}">${ix?'备课与观察':'家庭陪练'}</button>`).join('')}</div></div>
-  ${primary()?Studio.report(w.unit):''}
-  ${teaching?previewPicker(w,i):''}<div class="adult-grid">
-   <article><p class="overline">${teaching?'教学建议 · '+w.title:'今天只陪一个小任务'}</p><h2>${d.name}</h2><p>${d.doit}</p>
-   ${teaching?`<div class="teaching-steps">${aim.map((l,n)=>`<p><b>${primary()?[5,7,8][n]:[3,4,5][n]} 分钟</b>${l}</p>`).join('')}</div><p>本周作品 · ${w.work}</p>${teachingAudio(i,d)}`:`<div class="teacher-example">${play(dateInfo(i).demo,'听示范')}<span>${d.model}</span></div>`}
-   <div class="t-actions">${teaching?'':btn('week','调整课程','text-btn','',w.index)}${d.clip?btn('pages',`课本第 ${d.pp.join('、')} 页`,'outline-btn',d.pp.join(',')):''}${btn('day',i===current()?'开始本课':'将本课设为当前并开始','outline-btn','',i)}</div></article>
-   <article><label class="obs-label">陪练内容<select id="obs-item">${choices.map(key=>`<option value="${key}" ${key===id?'selected':''}>第 ${word(key).week+1} 周 · ${word(key).zh}</option>`).join('')}</select></label>
-   <p class="overline">${m?.weak?'这项还需要帮助':m?'合上课本，换一句试试':'第一次陪练'}</p><h2>${primary()?'听问句，自己答':'听音找物'}</h2><p>${ask}</p>
+  ${teaching?'<p class="view-hint">选周和任务只做预览，孩子的课程进度不变。</p>'+previewPicker(w,i):''}
+  <div class="adult-grid">
+   <article class="first-guidance"><p class="overline">${teaching?'课堂活动 · '+w.title:'今晚陪练 · 先试 2 分钟'}</p><h2>${d.name}</h2>
+   ${teaching?`<p class="observe-target"><b>观察目标</b> ${script.tryNext}</p><p>${d.doit===script.tryNext?'':d.doit}</p>`:`<div class="adult-script">
+    <div class="family-opening"><span>你先说</span>${play(script.sound,'听提问')}</div>
+    <b lang="en">${script.ask}</b>
+    <p><strong>${primary()?'换个条件再试':'等孩子试一试'}</strong>${script.tryNext}</p>
+    <details><summary>听听可以怎么答</summary><div class="teacher-example"><span lang="en">${script.model}</span>${play(script.demo,'听示例')}</div></details>
+   </div>`}
+   ${teaching?`${d.clip?btn('pages','四上 · 第 '+d.pp.join('、')+' 页','text-btn',d.pp.join(',')):''}<div class="teaching-steps">${aim.map((l,n)=>`<p><b>${primary()?[5,7,8][n]:[3,4,5][n]} 分钟</b>${l}</p>`).join('')}</div><p>本周作品 · ${w.work}</p>${teachingAudio(i,d)}`:''}
+   <div class="t-actions">${teaching?'':btn('week','调整课程','text-btn','',w.index)}${d.clip&&!teaching?btn('pages',`课本第 ${d.pp.join('、')} 页`,'outline-btn',d.pp.join(',')):''}${btn('day',i===current()?'开始本课':s.days[i]?'回顾这一课':'将本课设为当前并开始','outline-btn','',i)}</div></article>
+   <article><label class="obs-label">${teaching?'选择观察词':'陪练内容'}<select id="obs-item">${choices.map(key=>`<option value="${key}" ${key===id?'selected':''}>第 ${word(key).week+1} 周 · ${word(key).zh}</option>`).join('')}</select></label>
+   <p class="overline">${teaching?'课堂观察 · 只记在当前学生名下':m?.weak?'这项还需要帮助':m?'合上课本，换一句试试':'第一次陪练'}</p><h2>${primary()?'听问句，自己答':'听音找物'}</h2><p>${ask}</p>
     ${primary()?play('ask'+id,'播放问题'):`<div class="pair-figures">${[v,weeks()[v.week].items[(v.slot+1)%4]].sort((a,b)=>a.id.localeCompare(b.id)).map(x=>`<span>${art(x)}</span>`).join('')}</div>${play('say'+id+'s'+line,'播放问题')}`}
     <details><summary>讲完再揭晓</summary><p>${primary()?replyCards[id][2]:v.sent[line]}</p>${play(primary()?'tell'+id:'say'+id+'s'+line,'听示范')}</details>
     <p class="small">观察一次实际表达。记录与程序答题分开，随时可改。</p>
     <div class="observe-choices">${['自己说出','跟着提示说','下次再试'].map((txt,j)=>`<button data-act="t-observe" data-key="${id}" data-idx="${j}" aria-pressed="${s.observations[id]?.value===j}">${txt}</button>`).join('')}</div></article>
-   <article class="wide"><div class="term-head"><h2>隔了一周的第一次作答</h2>${btn('print','打印本页','outline-btn')}</div><p>${a.delayed.length?`有 ${a.delayed.length} 次练习满足条件，其中 ${wins} 次首次答对。`:'还没有相隔满 7 天的换题记录。'} 同一项距上次练习满 7 天，题目换了语境，才计入。${primary()?'补句和拼写分别标记。':'听懂选图与自己开口分开看。'}</p>
+   ${primary()?'<article class="wide studio-report-row">'+Studio.report(w.unit)+'</article>':''}
+   <article class="wide"><div class="term-head"><h2>隔周还会用吗？</h2>${btn('print','打印本页','outline-btn')}</div><p>${a.delayed.length?`有 ${a.delayed.length} 次练习满足条件，其中 ${wins} 次首次答对。`:'还没有相隔满 7 天的换题记录。'} 同一项距上次练习满 7 天，题目换了语境，才计入。${primary()?'补句和拼写分别标记。':'听懂选图与自己开口分开看。'}</p>
    <div class="metric-cards">${[[completed(),'完成主课'],[a.works.length,'自报做过生活任务'],[a.weak.length,'有过困难，待再试'],[a.recovered.length,'提示后隔天换题答对']].map(x=>`<div><strong>${x[0]}</strong>${x[1]}</div>`).join('')}</div>
    ${oldAndNew()}${primary()&&Object.values(s.days).some(r=>r.chapter!=null)?`<h3>蓝皮书的故事</h3><p>读完 ${Object.values(s.days).filter(r=>r.chapter!=null).length} 章，其中 ${Object.values(s.days).filter(r=>r.chapter).length} 章在最近一次阅读时首次答对。可自行选择听读。</p>`:''}
    <h3>近期练习</h3>${s.log.length?s.log.slice(-8).reverse().map(evidence).join(''):'<p>练过第一题，这里就有具体记录。</p>'}
    ${needs.length?`<h3>优先带进下次练习</h3><div class="needed">${needs.slice(0,12).map(id=>btn('word',word(id).en+' · '+(s.mem[id].weak?'再试':fmt(s.mem[id].due)),'outline-btn',id)).join('')}</div>`:''}
    <div class="t-actions">${btn('plan','查看 21 周')}${s.log.length?btn('review','练一组','outline-btn'):''}${btn('export','导出学习记录','outline-btn')}</div></article>
+   <article class="wide"><h2>趣味小岛 · 应用情况</h2>${Shore.ledger(true)}<p class="small">小岛上的独立应用和课内学习分开记录。用提示或答错的词会在之后的小岛里再出现。</p></article>
    <article class="wide"><h2>作品与观察</h2>
     ${recent.length?`<h3>生活接话 · 孩子自报</h3>${recent.slice(0,3).map(r=>`<div class="evidence"><time>${fmt(r.at)}</time><span><b>${word(r.reply.target).en}</b><small>${replyCards[r.reply.target][0]}</small></span><em class="${r.reply.outcome==='self'?'okay':''}">${({self:'自己回答',help:'看过示范',later:'下次再试'})[r.reply.outcome]}</em></div>`).join('')}`:''}
     <h3>成人观察</h3>
     ${Object.keys(s.observations).length?'':'<p>在上方记录一次孩子的实际表现。</p>'}
     ${Object.entries(s.observations).map(([id,o])=>`<p>${fmt(o.at)} · ${word(id).en} · ${['自己说出','跟着提示说','下次再试'][o.value]}</p>`).join('')}
     <h3>课后实践</h3><p class="small">点任务名称，重听示范或补记一次离屏实践。</p>
-    ${Object.values(s.days).filter(x=>x.real||x.note).sort((a,b)=>b.at-a.at).map((x,n)=>`${n===6?'<details><summary>更早的任务</summary>':''}<div class="evidence"><time>${fmt(x.at)}</time><span>${btn('workDetail',J.dInfo(x.i).name,'text-btn','',x.i)}<small>${escapeText(x.note||J.dInfo(x.i).doit)}</small></span><em>${({self:'自报完成',help:'一起完成',later:'留待实践'})[x.real]||'已记录'}</em></div>`).join('')||'<p>可以口头完成，也可以留下作品中的一句话。无录音和自动口语评分。</p>'}${Object.keys(s.days).length>6?'</details>':''}</article>
+    ${Object.values(s.days).filter(x=>x.real||x.note).sort((a,b)=>b.at-a.at).map((x,n)=>`${n===6?'<details><summary>更早的任务</summary>':''}<div class="evidence"><time>${fmt(x.at)}</time><span>${btn('workDetail',J.dInfo(x.i).name,'text-btn','',x.i)}<small>${escapeText(x.note||J.dInfo(x.i).doit)}</small></span><em>${({self:'自报完成',help:'一起完成',later:'留待实践'})[x.real]||'已记录'}</em></div>`).join('')||'<p>可以口头完成，也可以留下作品中的一句话。这里不保存录音，也不自动给口语打分。</p>'}${Object.keys(s.days).length>6?'</details>':''}</article>
   </div></main>`
 }
 function reader(list,n=0){
@@ -186,11 +184,11 @@ function reader(list,n=0){
  modal.scrollTop=0
 }
 function exportRecords(){
- const columns=['日期','路线','学习周','第几天','词条','具体练习','题型','距前次天数','首次答对','间隔7天换题','家长或老师观察','生活实践','孩子写的内容','接话自报'];
+ const columns=['日期','路线','学习周','第几天','词条','具体练习','题型','距前次天数','首次答对','间隔7天换题答对','家长或老师观察','生活实践','孩子写的内容','接话自报','练习方式','距前次已满24小时且换题答对'];
  const cells=[columns];
  for(const ev of data().log){
   const v=word(ev.id);
-  cells.push([new Date(ev.at).toLocaleString('zh-CN'),pathLabels[route],Math.floor(ev.i/7)+1,ev.i%7+1,v.en,ev.line==null?'':v.sent[ev.line],ev.kind==='find'&&ev.line==null?'听词选图':recordKind[ev.kind],ev.gap,ev.ok?'是':'否',ev.cold&&ev.gap>=7?'是':'否'])
+  cells.push([new Date(ev.at).toLocaleString('zh-CN'),pathLabels[route],Math.floor(ev.i/7)+1,ev.i%7+1,v.en,ev.line==null||ev.kind==='meaning'?'':v.sent[ev.line],kindName(ev),ev.gap,ev.ok?'是':'否',ev.ok&&ev.cold&&ev.gap>=7?'是':'否','','','','',ev.selfRead?'自读':['gap','type'].includes(ev.kind)?'文字':'听音',ev.cold&&ev.ok?'是':'否'])
  }
  for(const item of Object.values(data().days))cells.push([new Date(item.at).toLocaleString('zh-CN'),pathLabels[route],Math.floor(item.i/7)+1,item.i%7+1,'',J.dInfo(item.i).name,'生活任务','','','','',({self:'自己完成',help:'一起完成',later:'待实践'})[item.real],item.note]);
  for(const item of Object.values(data().days)){
@@ -214,6 +212,10 @@ function exportRecords(){
    const [b,i]=key.split('-').map(Number),book=StudioData.books[b];
    cells.push([new Date(at).toLocaleString('zh-CN'),pathLabels[route],b+2,'',book.title,book.quiz[i][0],'理解题已完成'])
   }
+ }
+ for(const {e,v,gap,detail,title} of Shore.practiceRows()){
+  const week=primary()?v.u*2+2:v.week+1;
+  cells.push([new Date(e.at).toLocaleString('zh-CN'),pathLabels[route],week,'',v.en,detail,title,gap,e.selfRead&&!e.help?'自读':e.ok?'是':'否',e.delayed&&gap>=7?'是':'否','','','','',e.selfRead?'自读':primary()?'文字':'听音',e.delayed?'是':'否'])
  }
  const csv=cells.map(row=>columns.map((_,col)=>row[col]).map(s=>'"'+String(s??'').replace(/^\s*(?=[=+\-@])/,"'").replaceAll('"','""')+'"').join(',')).join('\r\n');
  const link=document.createElement('a');
@@ -255,14 +257,22 @@ function action(a,k,i,b){
  switch(a){
    case 'plan':go('calendar');break;
    case 'week':weekDialog(i);break;
-   case 'day':s.cursor=i;persist();Lesson.start(i);break;
+   case 'day':
+     if(s.runs[s.cursor]&&s.cursor!==i){
+       const prev=s.cursor;
+       showModal(`<h2 id="dialog-title">要换一课吗？</h2><p>「${J.dInfo(prev).name}」还没完成。换课后可以从课表找回来。</p><div class="t-actions">${btn('begin','接着上次学','primary','',prev)}${btn('switchDay','去「'+J.dInfo(i).name+'」','outline-btn','',i)}</div>`);
+       return
+     }
+     s.cursor=i;persist();Lesson.start(i);break;
+   case 'switchDay':s.cursor=i;persist();Lesson.start(i);break;
+   case 'proof':Lesson.proof(i);break;
    case 'begin':Lesson.start(i);break;
    case 'adult':go('adults');break;
-   case 'islands':go('islands');break;
+   case 'islands':Shore.open();break;
    case 'leave':go('home');break;
    case 'shelf':shelfWeek=i;go('shelf');break;
-   case 'previewNow':preview[route]=-1;render();break;
-   case 'panel':panel=k;render();break;
+   case 'previewNow':pickIdx='';preview[route]=-1;render();break;
+   case 'panel':pickIdx='';panel=k;render();break;
    case 'amend':{
      const r=s.days[i];if(!r)break;
      r.real=k;r.note=q('#day-note',modal).value.trim();r.updatedAt=Date.now();
@@ -290,8 +300,8 @@ function action(a,k,i,b){
  }
 }
 document.addEventListener('change',e=>{if(e.target.id==='pick-week'||e.target.id==='pick-day'){
-   preview[route]=Number(q('#pick-week').value)*7+(e.target.id==='pick-week'?0:Number(q('#pick-day').value));render()
+   pickIdx='';preview[route]=Number(q('#pick-week').value)*7+(e.target.id==='pick-week'?0:Number(q('#pick-day').value));render()
  }if(e.target.id==='obs-item'){pickIdx=e.target.value;render()}if(e.target.id==='term-select'){shelfWeek=Number(e.target.value);render()}});
-return {renderPage,action,summary,portal,art,btn,play,slow,label,tags,stats,wordTile}
+return {renderPage,action,summary,portal,art,btn,play,slow,label,tags,stats,wordTile,count,weekLine,growthFirst}
 })();
 

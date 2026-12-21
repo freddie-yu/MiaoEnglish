@@ -19,6 +19,7 @@ for(const dir of ['audio','images','mouth']){
    if(/^tb\d+\.mp3$/.test(file))category='textaudio';
    if(/^text\d+\.webp$/.test(file))category='textpage';
    if(/^vocab/.test(file))category='vocabulary';
+   if(/^shore/.test(file))category=dir==='audio'?'shoresound':'shoreart';
    (groups[category]??=[]).push({name,data})
  }
 }
@@ -43,7 +44,7 @@ for(const [cat,files] of Object.entries(groups)){
   fs.writeFileSync(path.join(folder,fname),bytes);manifest[fname]={sha256:hash(bytes),files:entries}
  }
 }
-for(const f of ['three.min.js','nunito.woff2'])manifest[f]={sha256:hash(fs.readFileSync(path.join(folder,f)))};
+for(const f of ['three.min.js','nunito.woff2','noto-sc.woff2'])manifest[f]={sha256:hash(fs.readFileSync(path.join(folder,f)))};
 fs.writeFileSync(path.join(folder,'index.json'),JSON.stringify(manifest,null,2)+'\n');
 console.log('Wrote',chunks)
 

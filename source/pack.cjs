@@ -10,7 +10,7 @@ for(const [dir,mime] of [['images','image/webp'],['audio','audio/wav'],['mouth',
   const dict=assets[dir]={};
   for(const name of fs.readdirSync(path.join(folder,'assets',dir)))dict[name.split('.')[0]]=uri('assets/'+dir+'/'+name,name.endsWith('.mp3')?'audio/mpeg':mime)
 }
-html=html.replace('assets/images/face.webp',assets.images.face).replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,p)=>'<style>'+read(p).replace('lib/nunito.woff2',uri('lib/nunito.woff2','font/woff2'))+'</style>');
+html=html.replace('assets/images/face.webp',assets.images.face).replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,p)=>'<style>'+read(p).replace(/lib\/(?:nunito|noto-sc)\.woff2/g,f=>uri(f,'font/woff2'))+'</style>');
 html=html.replace(/<script src="([^"]+)"><\/script>/g,(_,p)=>{
   let code=read(p);
   if(p==='scripts/app.js'){
@@ -20,7 +20,8 @@ html=html.replace(/<script src="([^"]+)"><\/script>/g,(_,p)=>{
 });
 html=html.replace('<body>',()=>'<body>\n<script>const embedded='+JSON.stringify(assets)+';</script>');
 const provenance=JSON.parse(read('resources.json'));
-const credits=['Three.js',read('lib/three-LICENSE.txt'),'Nunito',read('lib/nunito-LICENSE.txt'),
+const credits=['Three.js',read('lib/three-LICENSE.txt'),'Nunito',read('lib/nunito-LICENSE.txt'),'Noto Sans SC (character subset)',read('lib/noto-sc-LICENSE.txt'),
+  'Naive Icons',read('lib/naive-icons-LICENSE.txt'),'Animal Island UI',read('lib/animal-island-ui-LICENSE.txt'),
   'ZuodaoTech / everyone-can-use-english · 一千小时 · https://github.com/'+provenance.repo+'/tree/'+provenance.commit+'/1000-hours',
   'See the source notes and resources.json for the original audio & SVG filenames, hashes and third-party attributions.',
   read('lib/everyone-can-use-english-LICENSE.txt')].join('\n');
